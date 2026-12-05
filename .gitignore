@@ -1,0 +1,10 @@
+# Local secrets and generated files
+.env
+.env*
+!.env.example
+.next/
+.open-next/
+node_modules/
+tsconfig.tsbuildinfo
+next-env.d.ts
+test-results/
