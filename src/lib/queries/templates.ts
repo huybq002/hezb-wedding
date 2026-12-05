@@ -1,0 +1,81 @@
+import type { Locale } from '../../i18n/routing.ts';
+import { fixtureCategories, fixtureTemplates, type RawTemplate } from '../fixtures/templates.ts';
+import { pickLocale, type LocalizedText } from '../i18n-content.ts';
+import { getPublicClient } from '../supabase/public.ts';
+import type { TemplateView } from '../../types/wedding.ts';
+
+export type TemplateFilter = { categorySlug?: string; colorLabel?: string };
+type CategoryRow = { slug: string; name: LocalizedText; sort_order: number };
+type TemplateRow = {
+  id: string; slug: string; name: LocalizedText; color_label: string; tags: string[];
+  html_portrait: string | null; html_landscape: string | null; thumbnail_url: string;
+  likes: number; views: number; is_featured: boolean;
+  category: { slug: string; name: LocalizedText } | null;
+};
+
+const columns = 'id, slug, name, color_label, tags, html_portrait, html_landscape, thumbnail_url, likes, views, is_featured, category:wedding_categories(slug, name)';
+
+function toView(row: RawTemplate, categories: Map<string, LocalizedText>, locale: Locale): TemplateView {
+  const categoryName = row.categorySlug ? categories.get(row.categorySlug) : undefined;
+  return {
+    id: row.id, slug: row.slug, name: pickLocale(row.name, locale),
+    category: row.categorySlug && categoryName ? { slug: row.categorySlug, name: pickLocale(categoryName, locale) } : null,
+    colorLabel: row.colorLabel, tags: row.tags, htmlPortrait: row.htmlPortrait, htmlLandscape: row.htmlLandscape,
+    thumbnailUrl: row.thumbnailUrl, likes: row.likes, views: row.views, isFeatured: row.isFeatured,
+  };
+}
+
+function fromRow(row: TemplateRow): { raw: RawTemplate; category: { slug: string; name: LocalizedText } | null } {
+  return {
+    category: row.category,
+    raw: {
+      id: row.id, slug: row.slug, name: row.name, categorySlug: row.category?.slug ?? null, colorLabel: row.color_label, tags: row.tags,
+      htmlPortrait: row.html_portrait, htmlLandscape: row.html_landscape, thumbnailUrl: row.thumbnail_url,
+      likes: row.likes, views: row.views, isFeatured: row.is_featured,
+    },
+  };
+}
+
+function fixtureViews(locale: Locale): TemplateView[] {
+  const categories = new Map(fixtureCategories.map((category) => [category.slug, category.name]));
+  return fixtureTemplates.map((template) => toView(template, categories, locale));
+}
+
+export async function listTemplates(filter: TemplateFilter = {}, locale: Locale = 'vi'): Promise<TemplateView[]> {
+  let views: TemplateView[] | null = null;
+  try {
+    const client = getPublicClient();
+    if (client) {
+      const { data, error } = await client.from('wedding_templates').select(columns).eq('is_published', true).order('sort_order').order('created_at', { ascending: false });
+      if (!error && data && data.length > 0) {
+        views = (data as unknown as TemplateRow[]).map((row) => {
+          const { raw, category } = fromRow(row);
+          return toView(raw, new Map(category ? [[category.slug, category.name]] : []), locale);
+        });
+      }
+    }
+  } catch {
+    views = null;
+  }
+  return (views ?? fixtureViews(locale)).filter((template) =>
+    (!filter.categorySlug || template.category?.slug === filter.categorySlug) &&
+    (!filter.colorLabel || template.colorLabel === filter.colorLabel));
+}
+
+export async function getTemplate(slug: string, locale: Locale = 'vi'): Promise<TemplateView | null> {
+  const all = await listTemplates({}, locale);
+  return all.find((template) => template.slug === slug) ?? null;
+}
+
+export async function listCategories(locale: Locale = 'vi'): Promise<{ slug: string; name: string }[]> {
+  try {
+    const client = getPublicClient();
+    if (client) {
+      const { data, error } = await client.from('wedding_categories').select('slug, name, sort_order').order('sort_order');
+      if (!error && data && data.length > 0) return (data as CategoryRow[]).map((row) => ({ slug: row.slug, name: pickLocale(row.name, locale) }));
+    }
+  } catch {
+    // fall through to fixtures
+  }
+  return fixtureCategories.map((category) => ({ slug: category.slug, name: pickLocale(category.name, locale) }));
+}
