@@ -1,20 +1,6 @@
 import type { LocalizedText } from '../i18n-content.ts';
+import { defaultTheme } from '../theme.ts';
 import type { ItemIcon, ItemKind, NavGroup, SectionKind, SiteSettings, StoredPayload } from '../../types/wedding.ts';
-
-export const defaultTheme: SiteSettings['theme'] = {
-  primary: '#6D5BF0',
-  primaryDeep: '#4F46E5',
-  accent: '#22D3EE',
-  ink: '#23264A',
-  muted: '#5B6478',
-  bg: '#FFFFFF',
-  surface: '#FFFFFF',
-  ice: '#DCEBFF',
-  mist: '#EEF3FF',
-  blush: '#FBE3EE',
-  onPrimary: '#FFFFFF',
-  radius: 16,
-};
 
 const t = (vi: string, en: string): LocalizedText => ({ vi, en });
 
@@ -58,7 +44,7 @@ const section = (key: string, kind: SectionKind, sortOrder: number, eyebrow: Loc
 });
 
 export const fixtureSections: RawSection[] = [
-  section('hero', 'hero', 10, t('Thiệp cưới online', 'Online wedding invitations'), t('Thiệp cưới online lung linh như ngày chung đôi', 'Online wedding invitations as lovely as your big day'), t('Phong thư mở ra, nhạc nền, đếm ngược và xác nhận tham dự. Xem mẫu thật ngay bên cạnh.', 'An opening envelope, music, countdown and RSVP. Preview real templates right beside this text.')),
+  section('hero', 'hero', 10, t('Thiệp cưới online', 'Online wedding invitations'), t('Mỗi tấm thiệp, *một lời hẹn ước* lung linh', 'Every invitation, *a promise* worth keeping'), t('Phong thư mở ra, nhạc nền, đếm ngược và xác nhận tham dự. Xem mẫu thật ngay bên cạnh.', 'An opening envelope, music, countdown and RSVP. Preview real templates right beside this text.')),
   section('products', 'products', 20, t('Sản phẩm', 'Products'), t('Mọi thứ cho ngày cưới của bạn', 'Everything for your wedding day'), t('Từ thiệp mời đến quản lý khách mời, gói gọn trong một đường dẫn.', 'From invitations to guest management, all behind a single link.')),
   section('popular_templates', 'popular_templates', 30, t('Thư viện mẫu', 'Template library'), t('Mẫu thiệp được yêu thích', 'Most loved templates'), t('Bấm vào mẫu để xem bản 9:16 trên điện thoại hoặc 16:9 trên máy tính.', 'Open a template to see the 9:16 phone view or the 16:9 desktop view.')),
   section('steps', 'steps', 40, t('Cách thực hiện', 'How it works'), t('3 bước để có thiệp của bạn', '3 steps to your invitation'), t('Đơn giản, nhanh và có người đồng hành.', 'Simple, quick and with someone beside you.')),

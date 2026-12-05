@@ -36,7 +36,7 @@ export type ItemPayloadRaw =
   | { kind: 'plan'; name: LocalizedText; price: LocalizedText; duration: LocalizedText; features: LocalizedText[]; highlighted: boolean; badge: LocalizedText };
 
 /** Payload as stored in jsonb: the `kind` discriminator lives on the item, not inside the payload. */
-export type StoredPayload<K extends ItemKind = ItemKind> = Omit<Extract<ItemPayloadRaw, { kind: K }>, 'kind'>;
+export type StoredPayload<K extends ItemKind = ItemKind> = K extends ItemKind ? Omit<Extract<ItemPayloadRaw, { kind: K }>, 'kind'> : never;
 export type ItemPayload = Resolved<StoredPayload>;
 
 export type SiteItem = { id: string; kind: ItemKind; sortOrder: number; payload: ItemPayload };

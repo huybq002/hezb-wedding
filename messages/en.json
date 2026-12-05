@@ -1,4 +1,48 @@
 {
-  "common": { "skipToContent": "Skip to main content", "brand": "Hezb Wedding", "langSwitch": "Switch language", "consult": "Get advice" },
-  "metadata": { "title": "Hezb Wedding - Sparkling online wedding invitations", "description": "Online wedding invitations with an opening envelope, music, countdown and RSVP. Hezb Wedding designs yours from start to finish." }
+  "common": {
+    "skipToContent": "Skip to main content",
+    "brand": "Hezb Wedding",
+    "langSwitch": "Switch language",
+    "consult": "Get advice"
+  },
+  "metadata": {
+    "title": "Hezb Wedding - Sparkling online wedding invitations",
+    "description": "Online wedding invitations with an opening envelope, music, countdown and RSVP. Hezb Wedding designs yours from start to finish."
+  },
+  "nav": {
+    "main": "Main menu",
+    "footer": "Footer"
+  },
+  "site": {
+    "consult": "Get advice",
+    "consultFree": "Get free advice",
+    "viewTemplates": "Browse templates",
+    "moreTemplates": "More templates",
+    "portrait": "9:16",
+    "landscape": "16:9",
+    "frameSwitch": "Choose preview frame",
+    "allCategories": "All",
+    "explore": "Explore",
+    "support": "Support",
+    "occasions": "By occasion",
+    "zalo": "Chat on Zalo",
+    "call": "Call us",
+    "leadSoon": "The advice form opens in the next step.",
+    "rsvpTitle": "Guests reply here",
+    "statusOk": "Attending",
+    "statusWait": "Awaiting reply",
+    "statusNo": "Not attending",
+    "openTemplate": "Open template",
+    "views": "views",
+    "likes": "likes",
+    "language": "Language",
+    "poweredBy": "Powered by Hezb"
+  },
+  "demo": {
+    "save": "Wedding invitation",
+    "names": "Minh & Anh",
+    "date": "02 – 03 · 01 · 2027",
+    "guestOne": "Nguyen Thu Ha · 2 guests",
+    "guestTwo": "Pham Gia Bao"
+  }
 }

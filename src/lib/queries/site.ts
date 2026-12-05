@@ -1,5 +1,7 @@
+import { cache } from 'react';
 import type { Locale } from '../../i18n/routing.ts';
-import { fixtureItems, fixtureNav, fixtureSections, fixtureSettings, defaultTheme, type RawItem, type RawNav, type RawSection, type RawSettings } from '../fixtures/site.ts';
+import { fixtureItems, fixtureNav, fixtureSections, fixtureSettings, type RawItem, type RawNav, type RawSection, type RawSettings } from '../fixtures/site.ts';
+import { defaultTheme } from '../theme.ts';
 import { emptyText, resolveDeep, type LocalizedText } from '../i18n-content.ts';
 import { getPublicClient } from '../supabase/public.ts';
 import type { ItemKind, NavGroup, SectionKind, SiteContent, SiteItem, StoredPayload } from '../../types/wedding.ts';
@@ -94,7 +96,7 @@ async function loadRaw(): Promise<RawSiteContent | null> {
   };
 }
 
-export async function getSiteContent(locale: Locale = 'vi'): Promise<SiteContent> {
+async function loadSiteContent(locale: Locale): Promise<SiteContent> {
   let raw: RawSiteContent | null = null;
   try {
     raw = await loadRaw();
@@ -103,3 +105,6 @@ export async function getSiteContent(locale: Locale = 'vi'): Promise<SiteContent
   }
   return buildSiteContent(raw ?? { settings: fixtureSettings, sections: [...fixtureSections], items: [...fixtureItems], nav: [...fixtureNav] }, locale);
 }
+
+/** Memoised per request so layout and page share one round trip. */
+export const getSiteContent: (locale?: Locale) => Promise<SiteContent> = cache((locale: Locale = 'vi') => loadSiteContent(locale));

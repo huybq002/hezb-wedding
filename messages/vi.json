@@ -1,4 +1,48 @@
 {
-  "common": { "skipToContent": "Bỏ qua đến nội dung chính", "brand": "Hezb Wedding", "langSwitch": "Đổi ngôn ngữ", "consult": "Nhận tư vấn" },
-  "metadata": { "title": "Hezb Wedding - Thiệp cưới online lung linh", "description": "Thiệp cưới online với phong thư, nhạc nền, đếm ngược và xác nhận tham dự. Hezb Wedding thiết kế riêng cho hai bạn." }
+  "common": {
+    "skipToContent": "Bỏ qua đến nội dung chính",
+    "brand": "Hezb Wedding",
+    "langSwitch": "Đổi ngôn ngữ",
+    "consult": "Nhận tư vấn"
+  },
+  "metadata": {
+    "title": "Hezb Wedding - Thiệp cưới online lung linh",
+    "description": "Thiệp cưới online với phong thư, nhạc nền, đếm ngược và xác nhận tham dự. Hezb Wedding thiết kế riêng cho hai bạn."
+  },
+  "nav": {
+    "main": "Menu chính",
+    "footer": "Chân trang"
+  },
+  "site": {
+    "consult": "Nhận tư vấn",
+    "consultFree": "Nhận tư vấn miễn phí",
+    "viewTemplates": "Xem mẫu thiệp",
+    "moreTemplates": "Xem thêm mẫu",
+    "portrait": "9:16",
+    "landscape": "16:9",
+    "frameSwitch": "Chọn khung xem",
+    "allCategories": "Tất cả",
+    "explore": "Khám phá",
+    "support": "Hỗ trợ",
+    "occasions": "Mẫu theo dịp",
+    "zalo": "Zalo tư vấn",
+    "call": "Gọi điện",
+    "leadSoon": "Biểu mẫu tư vấn sẽ mở ở bước tiếp theo.",
+    "rsvpTitle": "Khách xác nhận tham dự",
+    "statusOk": "Tham dự",
+    "statusWait": "Chờ phản hồi",
+    "statusNo": "Không tham dự",
+    "openTemplate": "Mở mẫu",
+    "views": "lượt xem",
+    "likes": "lượt thích",
+    "language": "Ngôn ngữ",
+    "poweredBy": "Powered by Hezb"
+  },
+  "demo": {
+    "save": "Thư mời cưới",
+    "names": "Minh & Anh",
+    "date": "02 – 03 · 01 · 2027",
+    "guestOne": "Nguyễn Thu Hà · 2 người",
+    "guestTwo": "Phạm Gia Bảo"
+  }
 }
