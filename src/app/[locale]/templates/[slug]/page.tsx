@@ -5,6 +5,7 @@ import { FrameToggle } from '@/components/site/FrameToggle';
 import { QrPreview } from '@/components/site/QrPreview';
 import { getMessages } from '@/lib/i18n';
 import { withLocale } from '@/lib/items';
+import { buildMetadata } from '@/lib/seo';
 import { getTemplate } from '@/lib/queries/templates';
 import { siteUrl, storageHost } from '@/lib/site-env';
 import { isLocale } from '@/i18n/routing';
@@ -15,7 +16,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
   const template = await getTemplate(slug, locale);
-  return template ? { title: template.name } : {};
+  if (!template) return {};
+  const messages = getMessages(locale);
+  const description = [template.name, template.category?.name, messages.metadata.description].filter(Boolean).join(' · ');
+  return buildMetadata({ title: template.name, description, path: `/${locale}/templates/${template.slug}`, image: template.thumbnailUrl.startsWith('https://') ? template.thumbnailUrl : undefined });
 }
 
 export default async function TemplatePage({ params }: Props) {

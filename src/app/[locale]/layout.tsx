@@ -4,6 +4,7 @@ import { FloatingContact } from '@/components/site/FloatingContact';
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
 import { getMessages } from '@/lib/i18n';
+import { buildMetadata } from '@/lib/seo';
 import { getSiteContent } from '@/lib/queries/site';
 import { themeToCss } from '@/lib/theme';
 import { isLocale, locales } from '@/i18n/routing';
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!isLocale(locale)) return {};
   const { settings } = await getSiteContent(locale);
   const messages = getMessages(locale);
-  return { title: settings.seoTitle || messages.metadata.title, description: settings.seoDescription || messages.metadata.description };
+  return buildMetadata({ title: settings.seoTitle || messages.metadata.title, description: settings.seoDescription || messages.metadata.description, path: `/${locale}`, image: settings.heroImageUrl.startsWith('https://') ? settings.heroImageUrl : undefined });
 }
 
 export default async function LocaleLayout({ children, params }: Readonly<{ children: React.ReactNode; params: Promise<{ locale: string }> }>) {

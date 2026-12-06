@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { LeadForm } from '@/components/site/LeadForm';
 import { getMessages } from '@/lib/i18n';
+import { buildMetadata } from '@/lib/seo';
 import { listTemplates } from '@/lib/queries/templates';
 import { isLocale } from '@/i18n/routing';
 
@@ -10,7 +11,9 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getMessages(locale).lead.pageTitle } : {};
+  if (!isLocale(locale)) return {};
+  const messages = getMessages(locale);
+  return buildMetadata({ title: messages.lead.pageTitle, description: messages.lead.pageSub, path: `/${locale}/contact` });
 }
 
 export default async function ContactPage({ params }: Props) {

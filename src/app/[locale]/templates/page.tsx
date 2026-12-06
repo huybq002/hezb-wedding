@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { TemplateGrid } from '@/components/site/TemplateGrid';
 import { getMessages } from '@/lib/i18n';
 import { withLocale } from '@/lib/items';
+import { buildMetadata } from '@/lib/seo';
 import { listCategories, listTemplates } from '@/lib/queries/templates';
 import { isLocale } from '@/i18n/routing';
 
@@ -10,7 +11,9 @@ type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ cate
 
 export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
   const { locale } = await params;
-  return isLocale(locale) ? { title: getMessages(locale).site.galleryTitle } : {};
+  if (!isLocale(locale)) return {};
+  const messages = getMessages(locale);
+  return buildMetadata({ title: messages.site.galleryTitle, description: messages.metadata.description, path: `/${locale}/templates` });
 }
 
 export default async function TemplatesPage({ params, searchParams }: Props) {
