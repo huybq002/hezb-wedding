@@ -113,7 +113,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; }
 summary { cursor: pointer; font-weight: 700; } details p { color: var(--muted); margin: 10px 0 0; font-size: 15px; }
 .cta { margin: 0 24px; border-radius: 36px; padding: 64px 28px; text-align: center; color: var(--on-primary); background: linear-gradient(135deg, var(--primary), var(--primary-deep)); position: relative; overflow: hidden; }
-.cta h2 { color: var(--on-primary); } .cta p { color: var(--on-primary); opacity: .92; }
+.cta h2 { color: var(--on-primary); } .cta p { color: var(--on-primary); }
 .cta .heart { color: #fff; }
 footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px; }
 .fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; } .site-footer h3 { margin: 0 0 10px; color: var(--ink); font-size: 15px; } .site-footer a { display: block; padding: 3px 0; }
@@ -146,17 +146,17 @@ footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px;
 .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .lead-full { grid-column: 1 / -1; }
 .lead-field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-.lead-form input:not([type='checkbox']), .lead-form select, .lead-form textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid transparent; font: inherit; color: var(--ink); background: #fff; }
+.lead-form input:not([type='checkbox']), .lead-form select, .lead-form textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid transparent; font: inherit; color: #0F172A; background: #fff; }
 .lead-form [aria-invalid='true'] { border-color: #FFD1D9; }
 .lead-form .field-error { margin: 6px 0 0; padding: 4px 10px; border-radius: 8px; background: #fff; color: #9B1C40; font-size: 13px; font-weight: 600; }
 .lead-consent { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 6px; font-size: 14px; }
 .lead-consent input { margin-top: 4px; width: 18px; height: 18px; }
-.lead-submit { margin-top: 14px; background: #fff; color: var(--primary-deep); border: 0; }
+.lead-submit { margin-top: 14px; background: #fff; color: #3730A3; border: 0; }
 .lead-submit:disabled { opacity: .7; cursor: progress; }
-.lead-privacy { font-size: 12px; opacity: .92; margin: 12px 0 0; }
-.lead-success { background: #fff; color: var(--ink); border-radius: 20px; padding: 24px; max-width: 520px; margin: 26px auto 0; }
+.lead-privacy { font-size: 12px; margin: 12px 0 0; }
+.lead-success { background: #fff; color: #0F172A; border-radius: 20px; padding: 24px; max-width: 520px; margin: 26px auto 0; }
 .lead-success h3 { margin: 0 0 6px; }
-.lead-success p { color: var(--muted); margin: 0; opacity: 1; }
+.lead-success p { color: #475569; margin: 0; opacity: 1; }
 
 /* ---- Admin ---- */
 .muted { color: var(--muted); }
@@ -237,3 +237,6 @@ footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px;
 
 .counters { display: flex; align-items: center; gap: 14px; margin: 14px 0; color: var(--muted); font-size: 14px; }
 .counters button[aria-pressed='true'] { color: var(--primary-deep); border-color: var(--primary-deep); }
+
+/* Focus ring on the gradient CTA must contrast with it (primary on primary is ~1:1). */
+.cta a:focus-visible, .cta button:focus-visible, .cta input:focus-visible, .cta select:focus-visible, .cta textarea:focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px rgba(15,23,42,.55); }

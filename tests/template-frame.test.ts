@@ -51,3 +51,17 @@ test('scaleToFit scales down and never up', () => {
   assert.equal(scaleToFit(360, 500), 1);
   assert.equal(scaleToFit(360, 0), 1);
 });
+
+test('CSP is injected into the real head, not <header> or a commented head', async () => {
+  const { buildSrcdoc } = await import('../src/lib/template-frame.ts');
+  const a = buildSrcdoc('<html><body><header class="x">hi</header></body></html>', 'h.test');
+  assert.ok(a.indexOf('Content-Security-Policy') < a.indexOf('<body'), 'CSP before body');
+  const b = buildSrcdoc('<html><!-- <head> --><head><title>t</title></head><body></body></html>', 'h.test');
+  assert.ok(b.indexOf('Content-Security-Policy') < b.indexOf('<title>'));
+  assert.equal((b.match(/Content-Security-Policy/g) ?? []).length, 1);
+});
+
+test('sanitizer strips refresh meta written with spaces around =', async () => {
+  const { sanitizeTemplateHtml } = await import('../src/lib/template-frame.ts');
+  assert.equal(sanitizeTemplateHtml('<meta http-equiv = "refresh" content="0;url=x">a'), 'a');
+});

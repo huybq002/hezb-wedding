@@ -16,7 +16,7 @@ export function validateTemplateHtml(html: string): { ok: true } | { ok: false; 
 
 /** Removes tags that could redirect the frame or rebase its URLs. */
 export function sanitizeTemplateHtml(html: string): string {
-  return html.replace(/<base[^>]*>/gi, '').replace(/<meta[^>]*http-equiv=["']?refresh["']?[^>]*>/gi, '');
+  return html.replace(/<base[^>]*>/gi, '').replace(/<meta[^>]*http-equiv\s*=\s*["']?\s*refresh["']?[^>]*>/gi, '');
 }
 
 function cspMeta(storageHost: string): string {
@@ -37,10 +37,11 @@ function cspMeta(storageHost: string): string {
 
 /** Builds the iframe srcdoc: sanitised HTML with the CSP meta as the first element of head. */
 export function buildSrcdoc(html: string, storageHost: string): string {
-  const clean = sanitizeTemplateHtml(html);
+  // Drop comments first so a commented-out <head> cannot capture the CSP; match <head> exactly, never <header>.
+  const clean = sanitizeTemplateHtml(html).replace(/<!--[\s\S]*?-->/g, '');
   const meta = cspMeta(storageHost);
-  if (/<head[^>]*>/i.test(clean)) return clean.replace(/<head[^>]*>/i, (open) => `${open}${meta}`);
-  if (/<html[^>]*>/i.test(clean)) return clean.replace(/<html[^>]*>/i, (open) => `${open}<head>${meta}</head>`);
+  if (/<head(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<head(?=[\s>/])[^>]*>/i, (open) => `${open}${meta}`);
+  if (/<html(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<html(?=[\s>/])[^>]*>/i, (open) => `${open}<head>${meta}</head>`);
   return `<!doctype html><html><head>${meta}</head><body>${clean}</body></html>`;
 }
 

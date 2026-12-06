@@ -65,9 +65,10 @@ async function loadRaw(): Promise<RawSiteContent | null> {
     client.from('wedding_items').select('section_id, kind, sort_order, payload').eq('is_published', true).order('sort_order'),
     client.from('wedding_nav_links').select('grp, label, href, sort_order').eq('enabled', true).order('sort_order'),
   ]);
-  if (settingsRes.error || sectionsRes.error || itemsRes.error || navRes.error) return null;
+  // Fixtures are only for a missing backend. A failing or empty backend must never show demo content as if it were real.
+  const failure = settingsRes.error ?? sectionsRes.error ?? itemsRes.error ?? navRes.error;
+  if (failure) throw new Error(`wedding content query failed: ${failure.message}`);
   const sectionRows = (sectionsRes.data ?? []) as SectionRow[];
-  if (sectionRows.length === 0) return null;
   const row = settingsRes.data as SettingsRow | null;
   const settings: RawSettings = row
     ? {
@@ -97,12 +98,7 @@ async function loadRaw(): Promise<RawSiteContent | null> {
 }
 
 async function loadSiteContent(locale: Locale): Promise<SiteContent> {
-  let raw: RawSiteContent | null = null;
-  try {
-    raw = await loadRaw();
-  } catch {
-    raw = null;
-  }
+  const raw = await loadRaw();
   return buildSiteContent(raw ?? { settings: fixtureSettings, sections: [...fixtureSections], items: [...fixtureItems], nav: [...fixtureNav] }, locale);
 }
 

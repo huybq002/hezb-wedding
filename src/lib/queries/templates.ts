@@ -42,20 +42,16 @@ function fixtureViews(locale: Locale): TemplateView[] {
 }
 
 export async function listTemplates(filter: TemplateFilter = {}, locale: Locale = 'vi'): Promise<TemplateView[]> {
+  // Fixtures only stand in for a missing backend; an empty or failing backend is shown (or raised) as it is.
   let views: TemplateView[] | null = null;
-  try {
-    const client = getPublicClient();
-    if (client) {
-      const { data, error } = await client.from('wedding_templates').select(columns).eq('is_published', true).order('sort_order').order('created_at', { ascending: false });
-      if (!error && data && data.length > 0) {
-        views = (data as unknown as TemplateRow[]).map((row) => {
-          const { raw, category } = fromRow(row);
-          return toView(raw, new Map(category ? [[category.slug, category.name]] : []), locale);
-        });
-      }
-    }
-  } catch {
-    views = null;
+  const client = getPublicClient();
+  if (client) {
+    const { data, error } = await client.from('wedding_templates').select(columns).eq('is_published', true).order('sort_order').order('created_at', { ascending: false });
+    if (error) throw new Error(`wedding templates query failed: ${error.message}`);
+    views = ((data ?? []) as unknown as TemplateRow[]).map((row) => {
+      const { raw, category } = fromRow(row);
+      return toView(raw, new Map(category ? [[category.slug, category.name]] : []), locale);
+    });
   }
   return (views ?? fixtureViews(locale)).filter((template) =>
     (!filter.categorySlug || template.category?.slug === filter.categorySlug) &&
@@ -68,14 +64,9 @@ export async function getTemplate(slug: string, locale: Locale = 'vi'): Promise<
 }
 
 export async function listCategories(locale: Locale = 'vi'): Promise<{ slug: string; name: string }[]> {
-  try {
-    const client = getPublicClient();
-    if (client) {
-      const { data, error } = await client.from('wedding_categories').select('slug, name, sort_order').order('sort_order');
-      if (!error && data && data.length > 0) return (data as CategoryRow[]).map((row) => ({ slug: row.slug, name: pickLocale(row.name, locale) }));
-    }
-  } catch {
-    // fall through to fixtures
-  }
-  return fixtureCategories.map((category) => ({ slug: category.slug, name: pickLocale(category.name, locale) }));
+  const client = getPublicClient();
+  if (!client) return fixtureCategories.map((category) => ({ slug: category.slug, name: pickLocale(category.name, locale) }));
+  const { data, error } = await client.from('wedding_categories').select('slug, name, sort_order').order('sort_order');
+  if (error) throw new Error(`wedding categories query failed: ${error.message}`);
+  return ((data ?? []) as CategoryRow[]).map((row) => ({ slug: row.slug, name: pickLocale(row.name, locale) }));
 }
