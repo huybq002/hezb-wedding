@@ -113,7 +113,8 @@
       "navigation": "Menu",
       "settings": "Settings",
       "website": "View website",
-      "logout": "Sign out"
+      "logout": "Sign out",
+      "plans": "Pricing"
     },
     "leads": {
       "search": "Search name, contact, message",
@@ -192,6 +193,168 @@
       "confirmDelete": "Delete category {name}? Its templates will have no category.",
       "empty": "No categories yet.",
       "caption": "Template categories"
+    },
+    "site": "Website content",
+    "themePage": {
+      "presets": "Colour presets",
+      "colors": {
+        "primary": "Primary",
+        "primaryDeep": "Primary deep (links)",
+        "accent": "Accent",
+        "ink": "Text",
+        "muted": "Muted text",
+        "bg": "Page background",
+        "surface": "Card background",
+        "ice": "Pale blue",
+        "mist": "Band background",
+        "blush": "Pale pink",
+        "onPrimary": "Text on primary"
+      },
+      "radius": "Corner radius (px)",
+      "preview": "Preview",
+      "previewHeading": "Sparkling online wedding invitations",
+      "previewBody": "This is how text and buttons will look on the website.",
+      "previewButton": "Get advice",
+      "contrastTitle": "Contrast is below the AA standard (4.5:1)",
+      "acknowledge": "I understand text may be hard to read and still want to save",
+      "save": "Save colours",
+      "saving": "Saving…",
+      "saved": "Saved. The website updates right away.",
+      "unsaved": "You have unsaved changes. Press Ctrl+S to save.",
+      "pairs": {
+        "text-bg": "Text on page background",
+        "text-surface": "Text on card background",
+        "onPrimary-primary": "Text on primary button",
+        "link-bg": "Link on page background"
+      }
+    },
+    "settingsPage": {
+      "heroImage": "Hero image",
+      "zalo": "Zalo link",
+      "phone": "Phone number",
+      "showZalo": "Show floating Zalo button",
+      "showPhone": "Show floating call button",
+      "hearts": "Enable floating hearts",
+      "envelope": "Enable opening envelope",
+      "seoTitle": "SEO title",
+      "seoDescription": "SEO description",
+      "copyright": "Copyright line",
+      "save": "Save settings",
+      "saving": "Saving…",
+      "saved": "Saved.",
+      "unsaved": "You have unsaved changes. Press Ctrl+S to save."
+    },
+    "contentPage": {
+      "intro": "Every home page section can be switched on or off, reordered and edited. Wrap a phrase in *…* to highlight it in a title.",
+      "manager": {
+        "sectionKinds": {
+          "hero": "Hero",
+          "products": "Products",
+          "popular_templates": "Popular templates",
+          "steps": "Steps",
+          "why": "Why us",
+          "plans": "Pricing",
+          "faq": "FAQ",
+          "cta": "Contact"
+        },
+        "enabled": "Visible",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "eyebrow": "Small label",
+        "title": "Title",
+        "subtitle": "Description",
+        "highlightHint": "Use *phrase* to highlight.",
+        "save": "Save section",
+        "saving": "Saving…",
+        "saved": "Saved.",
+        "empty": "No data yet. Apply the migration and seed in Supabase.",
+        "items": {
+          "kinds": {
+            "hero_point": "Highlights",
+            "product": "Products",
+            "step": "Steps",
+            "why": "Reasons",
+            "rsvp_row": "Sample guest rows",
+            "testimonial": "Testimonials",
+            "faq": "Questions",
+            "plan": "Plans"
+          },
+          "fields": {
+            "text": "Text",
+            "title": "Title",
+            "body": "Description",
+            "icon": "Icon",
+            "link": "Link",
+            "badge": "Badge",
+            "tagLabel": "Step tag",
+            "guest": "Guest name",
+            "status": "Status",
+            "note": "Note",
+            "name": "Name",
+            "quote": "Quote",
+            "avatarUrl": "Avatar (link)",
+            "question": "Question",
+            "answer": "Answer",
+            "price": "Price",
+            "duration": "Duration",
+            "features": "Features",
+            "highlighted": "Highlighted plan"
+          },
+          "add": "Add",
+          "edit": "Edit",
+          "save": "Save",
+          "saving": "Saving…",
+          "cancel": "Cancel",
+          "remove": "Delete",
+          "moveUp": "Move up",
+          "moveDown": "Move down",
+          "published": "Visible",
+          "hidden": "hidden",
+          "confirmDelete": "Delete “{name}”? This cannot be undone.",
+          "empty": "Nothing here yet.",
+          "listHint": "one per line",
+          "statuses": {
+            "ok": "Attending",
+            "wait": "Awaiting reply",
+            "no": "Not attending"
+          },
+          "icons": {
+            "heart": "Heart",
+            "mail": "Mail",
+            "music": "Music",
+            "calendar": "Calendar",
+            "map-pin": "Map pin",
+            "gift": "Gift",
+            "camera": "Camera",
+            "users": "Guests",
+            "sparkles": "Sparkles",
+            "clock": "Clock",
+            "palette": "Palette",
+            "share": "Share",
+            "check-circle": "Check",
+            "message-circle": "Message"
+          }
+        }
+      }
+    },
+    "navPage": {
+      "groups": {
+        "header": "Header menu",
+        "footer_explore": "Footer · Explore",
+        "footer_support": "Footer · Support",
+        "footer_occasions": "Footer · Occasions"
+      },
+      "labelVi": "Label (VI)",
+      "labelEn": "Label (EN)",
+      "href": "Link (/templates, #faq, https://…)",
+      "enabled": "Visible",
+      "save": "Save",
+      "add": "Add",
+      "remove": "Delete",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "confirmDelete": "Delete link “{name}”?",
+      "empty": "No links yet."
     }
   }
 }

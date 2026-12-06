@@ -30,3 +30,13 @@ export function themeToCss(theme: ThemeTokens): string {
   parts.push(`--radius:${radius}px`);
   return `:root{${parts.join(';')}}`;
 }
+
+export type ThemePreset = { id: string; name: string; theme: ThemeTokens; intentionalLowContrast?: boolean };
+
+export const themePresets: ThemePreset[] = [
+  { id: 'sky-veil', name: 'Sky Veil', theme: defaultTheme },
+  { id: 'blush-rose', name: 'Blush Rose', theme: { primary: '#B83A63', primaryDeep: '#8F2447', accent: '#F28CB1', ink: '#3B1D2B', muted: '#6B4A58', bg: '#FFFFFF', surface: '#FFFFFF', ice: '#FDE8EF', mist: '#FFF3F6', blush: '#FBE3EE', onPrimary: '#FFFFFF', radius: 18 } },
+  { id: 'sage-garden', name: 'Sage Garden', theme: { primary: '#2F7D5B', primaryDeep: '#1F5C42', accent: '#E6A06B', ink: '#1F3A2E', muted: '#4F6B5D', bg: '#FFFFFF', surface: '#FFFFFF', ice: '#E4F3E8', mist: '#F1F8F3', blush: '#FFE9DC', onPrimary: '#FFFFFF', radius: 16 } },
+  { id: 'golden-hour', name: 'Golden Hour', theme: { primary: '#8A6420', primaryDeep: '#6B4E17', accent: '#E8C27A', ink: '#3A2B0F', muted: '#6A5A3A', bg: '#FFFFFF', surface: '#FFFFFF', ice: '#F6EBCF', mist: '#FBF5E6', blush: '#FBE3D4', onPrimary: '#FFFFFF', radius: 14 } },
+  { id: 'midnight-stars', name: 'Midnight Stars', theme: { primary: '#A99BFF', primaryDeep: '#C8D2FF', accent: '#22D3EE', ink: '#EEF3FF', muted: '#B9C2E8', bg: '#0F1230', surface: '#1B1F45', ice: '#262B63', mist: '#171B3D', blush: '#3A2F78', onPrimary: '#0F1230', radius: 18 } },
+];

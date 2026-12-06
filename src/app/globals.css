@@ -215,3 +215,22 @@ footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px;
 .image-dropzone { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 76px; padding: 14px 16px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--muted); background: var(--mist); font-size: 13px; text-align: center; cursor: pointer; }
 .image-dropzone:hover, .image-dropzone:focus-visible, .image-dropzone.is-dragging { border-color: var(--primary); color: var(--ink); }
 .image-dropzone.is-busy { opacity: .7; cursor: progress; }
+
+/* ---- Admin content editors ---- */
+.loc-field { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 14px; margin: 0 0 14px; }
+.loc-field legend { font-size: 13px; font-weight: 700; padding: 0 6px; }
+.loc-row { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; margin-top: 8px; }
+.loc-row label { font-size: 12px; font-weight: 800; color: var(--muted); padding-top: 10px; }
+.loc-row input, .loc-row textarea, .item-form input:not([type='checkbox']), .item-form select, .item-form textarea, .nav-row input:not([type='checkbox']) { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; color: var(--ink); background: var(--surface); }
+.item-form { display: grid; gap: 10px; margin: 12px 0; padding: 16px; border: 1px dashed var(--line); border-radius: 12px; background: var(--mist); }
+.item-list { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
+.item-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.section-card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; background: var(--surface); }
+.section-card summary { cursor: pointer; }
+.section-tools { margin: 12px 0; align-items: center; }
+.item-editor h3, .nav-editor h2 { font-size: 16px; margin: 14px 0 6px; }
+.nav-list { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+.nav-row { display: grid; grid-template-columns: 1fr 1fr 1.4fr auto auto; gap: 8px; align-items: center; }
+.color-row { display: flex; gap: 8px; } .color-row input[type='color'] { width: 46px; height: 40px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
+@media (max-width: 860px) { .nav-row { grid-template-columns: 1fr; } }

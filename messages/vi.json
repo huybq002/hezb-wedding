@@ -113,7 +113,8 @@
       "navigation": "Menu",
       "settings": "Cài đặt",
       "website": "Xem website",
-      "logout": "Đăng xuất"
+      "logout": "Đăng xuất",
+      "plans": "Bảng giá"
     },
     "leads": {
       "search": "Tìm theo tên, liên hệ, lời nhắn",
@@ -192,6 +193,168 @@
       "confirmDelete": "Xóa danh mục {name}? Các mẫu thuộc danh mục sẽ không còn danh mục.",
       "empty": "Chưa có danh mục.",
       "caption": "Danh mục mẫu"
+    },
+    "site": "Nội dung website",
+    "themePage": {
+      "presets": "Bộ màu có sẵn",
+      "colors": {
+        "primary": "Màu chính",
+        "primaryDeep": "Màu chính đậm (liên kết)",
+        "accent": "Màu nhấn",
+        "ink": "Màu chữ",
+        "muted": "Chữ phụ",
+        "bg": "Nền trang",
+        "surface": "Nền thẻ",
+        "ice": "Xanh nhạt",
+        "mist": "Nền dải",
+        "blush": "Hồng nhạt",
+        "onPrimary": "Chữ trên màu chính"
+      },
+      "radius": "Độ bo góc (px)",
+      "preview": "Xem trước",
+      "previewHeading": "Thiệp cưới online lung linh",
+      "previewBody": "Đây là cách chữ và nút sẽ hiện trên website.",
+      "previewButton": "Nhận tư vấn",
+      "contrastTitle": "Độ tương phản chưa đạt chuẩn AA (4.5:1)",
+      "acknowledge": "Tôi hiểu chữ có thể khó đọc và vẫn muốn lưu",
+      "save": "Lưu màu sắc",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu. Website cập nhật ngay.",
+      "unsaved": "Có thay đổi chưa lưu. Nhấn Ctrl+S để lưu.",
+      "pairs": {
+        "text-bg": "Chữ trên nền trang",
+        "text-surface": "Chữ trên nền thẻ",
+        "onPrimary-primary": "Chữ trên nút màu chính",
+        "link-bg": "Liên kết trên nền trang"
+      }
+    },
+    "settingsPage": {
+      "heroImage": "Ảnh phần đầu trang",
+      "zalo": "Link Zalo",
+      "phone": "Số điện thoại",
+      "showZalo": "Hiện nút Zalo nổi",
+      "showPhone": "Hiện nút gọi nổi",
+      "hearts": "Bật hiệu ứng trái tim bay",
+      "envelope": "Bật hiệu ứng phong thư mở",
+      "seoTitle": "Tiêu đề SEO",
+      "seoDescription": "Mô tả SEO",
+      "copyright": "Dòng bản quyền",
+      "save": "Lưu cài đặt",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu.",
+      "unsaved": "Có thay đổi chưa lưu. Nhấn Ctrl+S để lưu."
+    },
+    "contentPage": {
+      "intro": "Mỗi phần của trang chủ có thể bật/tắt, đổi thứ tự và sửa nội dung. Dùng dấu *…* quanh cụm từ cần nhấn mạnh trong tiêu đề.",
+      "manager": {
+        "sectionKinds": {
+          "hero": "Đầu trang",
+          "products": "Sản phẩm",
+          "popular_templates": "Mẫu phổ biến",
+          "steps": "Các bước",
+          "why": "Vì sao chọn",
+          "plans": "Bảng giá",
+          "faq": "Hỏi đáp",
+          "cta": "Liên hệ"
+        },
+        "enabled": "Hiển thị",
+        "moveUp": "Lên",
+        "moveDown": "Xuống",
+        "eyebrow": "Nhãn nhỏ",
+        "title": "Tiêu đề",
+        "subtitle": "Mô tả",
+        "highlightHint": "Dùng *cụm từ* để làm nổi bật.",
+        "save": "Lưu phần này",
+        "saving": "Đang lưu…",
+        "saved": "Đã lưu.",
+        "empty": "Chưa có dữ liệu. Hãy áp dụng migration và seed trong Supabase.",
+        "items": {
+          "kinds": {
+            "hero_point": "Điểm nổi bật",
+            "product": "Sản phẩm",
+            "step": "Bước",
+            "why": "Lý do chọn",
+            "rsvp_row": "Dòng khách mẫu",
+            "testimonial": "Cảm nhận",
+            "faq": "Câu hỏi",
+            "plan": "Gói dịch vụ"
+          },
+          "fields": {
+            "text": "Nội dung",
+            "title": "Tiêu đề",
+            "body": "Mô tả",
+            "icon": "Biểu tượng",
+            "link": "Liên kết",
+            "badge": "Nhãn",
+            "tagLabel": "Nhãn bước",
+            "guest": "Tên khách",
+            "status": "Trạng thái",
+            "note": "Ghi chú",
+            "name": "Tên",
+            "quote": "Lời nhận xét",
+            "avatarUrl": "Ảnh đại diện (link)",
+            "question": "Câu hỏi",
+            "answer": "Trả lời",
+            "price": "Giá",
+            "duration": "Thời hạn",
+            "features": "Tính năng",
+            "highlighted": "Gói nổi bật"
+          },
+          "add": "Thêm",
+          "edit": "Sửa",
+          "save": "Lưu",
+          "saving": "Đang lưu…",
+          "cancel": "Hủy",
+          "remove": "Xóa",
+          "moveUp": "Lên",
+          "moveDown": "Xuống",
+          "published": "Hiển thị",
+          "hidden": "ẩn",
+          "confirmDelete": "Xóa “{name}”? Không thể hoàn tác.",
+          "empty": "Chưa có mục nào.",
+          "listHint": "mỗi dòng một mục",
+          "statuses": {
+            "ok": "Tham dự",
+            "wait": "Chờ phản hồi",
+            "no": "Không tham dự"
+          },
+          "icons": {
+            "heart": "Trái tim",
+            "mail": "Thư",
+            "music": "Nhạc",
+            "calendar": "Lịch",
+            "map-pin": "Bản đồ",
+            "gift": "Quà",
+            "camera": "Máy ảnh",
+            "users": "Khách mời",
+            "sparkles": "Lấp lánh",
+            "clock": "Đồng hồ",
+            "palette": "Bảng màu",
+            "share": "Chia sẻ",
+            "check-circle": "Dấu tích",
+            "message-circle": "Tin nhắn"
+          }
+        }
+      }
+    },
+    "navPage": {
+      "groups": {
+        "header": "Menu đầu trang",
+        "footer_explore": "Chân trang · Khám phá",
+        "footer_support": "Chân trang · Hỗ trợ",
+        "footer_occasions": "Chân trang · Theo dịp"
+      },
+      "labelVi": "Tên (VI)",
+      "labelEn": "Tên (EN)",
+      "href": "Liên kết (/templates, #faq, https://…)",
+      "enabled": "Hiện",
+      "save": "Lưu",
+      "add": "Thêm",
+      "remove": "Xóa",
+      "moveUp": "Lên",
+      "moveDown": "Xuống",
+      "confirmDelete": "Xóa liên kết “{name}”?",
+      "empty": "Chưa có liên kết."
     }
   }
 }

@@ -1,3 +1,5 @@
+import { defaultTheme } from '../theme.ts';
+import type { ItemKind, NavGroup, SectionKind, ThemeTokens } from '../../types/wedding.ts';
 import { getServerClient } from '../supabase/server.ts';
 import type { LeadStatus } from '../validators/lead.ts';
 
@@ -110,4 +112,56 @@ export async function getAdminCategories(): Promise<AdminCategory[]> {
   if (!client) return [];
   const { data, error } = await client.from('wedding_categories').select('id, slug, name, sort_order').order('sort_order');
   return error || !data ? [] : (data as unknown as CategoryRow[]).map((row) => ({ id: row.id, slug: row.slug, name: row.name, sortOrder: row.sort_order }));
+}
+
+export type AdminSettings = {
+  theme: ThemeTokens; heroImageUrl: string; zaloUrl: string; phone: string; showZalo: boolean; showPhone: boolean; heartsEnabled: boolean; envelopeEnabled: boolean;
+  seoTitle: { vi: string; en: string }; seoDescription: { vi: string; en: string }; copyright: { vi: string; en: string };
+};
+export type AdminItem = { id: string; sectionId: string; kind: ItemKind; sortOrder: number; isPublished: boolean; payload: Record<string, unknown> };
+export type AdminSection = {
+  id: string; key: string; kind: SectionKind; enabled: boolean; sortOrder: number;
+  eyebrow: { vi: string; en: string }; title: { vi: string; en: string }; subtitle: { vi: string; en: string }; items: AdminItem[];
+};
+export type AdminNavLink = { id: string; group: NavGroup; label: { vi: string; en: string }; href: string; sortOrder: number; enabled: boolean };
+
+const blank = { vi: '', en: '' };
+
+export async function getAdminSettings(): Promise<AdminSettings> {
+  const fallback: AdminSettings = { theme: defaultTheme, heroImageUrl: '', zaloUrl: '', phone: '', showZalo: true, showPhone: true, heartsEnabled: true, envelopeEnabled: true, seoTitle: blank, seoDescription: blank, copyright: blank };
+  const client = await getServerClient();
+  if (!client) return fallback;
+  const { data, error } = await client.from('wedding_settings').select('*').eq('id', 1).maybeSingle();
+  if (error || !data) return fallback;
+  const row = data as {
+    theme: Partial<ThemeTokens> | null; hero_image_url: string; zalo_url: string; phone: string; show_zalo: boolean; show_phone: boolean;
+    hearts_enabled: boolean; envelope_enabled: boolean; seo_title: { vi: string; en: string }; seo_description: { vi: string; en: string }; copyright: { vi: string; en: string };
+  };
+  return {
+    theme: { ...defaultTheme, ...(row.theme ?? {}) }, heroImageUrl: row.hero_image_url, zaloUrl: row.zalo_url, phone: row.phone, showZalo: row.show_zalo, showPhone: row.show_phone,
+    heartsEnabled: row.hearts_enabled, envelopeEnabled: row.envelope_enabled, seoTitle: row.seo_title ?? blank, seoDescription: row.seo_description ?? blank, copyright: row.copyright ?? blank,
+  };
+}
+
+export async function getAdminSections(): Promise<AdminSection[]> {
+  const client = await getServerClient();
+  if (!client) return [];
+  const [sections, items] = await Promise.all([
+    client.from('wedding_sections').select('*').order('sort_order'),
+    client.from('wedding_items').select('id, section_id, kind, sort_order, is_published, payload').order('sort_order'),
+  ]);
+  if (sections.error || !sections.data) return [];
+  const itemRows = (items.data ?? []) as { id: string; section_id: string; kind: ItemKind; sort_order: number; is_published: boolean; payload: Record<string, unknown> }[];
+  return (sections.data as { id: string; key: string; kind: SectionKind; enabled: boolean; sort_order: number; eyebrow: { vi: string; en: string }; title: { vi: string; en: string }; subtitle: { vi: string; en: string } }[]).map((row) => ({
+    id: row.id, key: row.key, kind: row.kind, enabled: row.enabled, sortOrder: row.sort_order, eyebrow: row.eyebrow, title: row.title, subtitle: row.subtitle,
+    items: itemRows.filter((item) => item.section_id === row.id).map((item) => ({ id: item.id, sectionId: item.section_id, kind: item.kind, sortOrder: item.sort_order, isPublished: item.is_published, payload: item.payload })),
+  }));
+}
+
+export async function getAdminNav(): Promise<AdminNavLink[]> {
+  const client = await getServerClient();
+  if (!client) return [];
+  const { data, error } = await client.from('wedding_nav_links').select('id, grp, label, href, sort_order, enabled').order('sort_order');
+  if (error || !data) return [];
+  return (data as { id: string; grp: NavGroup; label: { vi: string; en: string }; href: string; sort_order: number; enabled: boolean }[]).map((row) => ({ id: row.id, group: row.grp, label: row.label, href: row.href, sortOrder: row.sort_order, enabled: row.enabled }));
 }
