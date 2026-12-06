@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "sky-veil",
+    "name": {
+      "vi": "Mây trời",
+      "en": "Sky Veil"
+    },
+    "category": "wedding",
+    "colorLabel": "blue",
+    "tags": [
+      "light",
+      "envelope",
+      "hearts"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "blush-pearl",
+    "name": {
+      "vi": "Ngọc hồng",
+      "en": "Blush Pearl"
+    },
+    "category": "wedding",
+    "colorLabel": "pink",
+    "tags": [
+      "romantic",
+      "petals"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "golden-hour",
+    "name": {
+      "vi": "Hoàng hôn vàng",
+      "en": "Golden Hour"
+    },
+    "category": "wedding",
+    "colorLabel": "gold",
+    "tags": [
+      "warm",
+      "sparkle"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "sage-garden",
+    "name": {
+      "vi": "Vườn xanh",
+      "en": "Sage Garden"
+    },
+    "category": "engagement",
+    "colorLabel": "green",
+    "tags": [
+      "garden",
+      "leaves"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "midnight-stars",
+    "name": {
+      "vi": "Đêm sao",
+      "en": "Midnight Stars"
+    },
+    "category": "wedding",
+    "colorLabel": "navy",
+    "tags": [
+      "dark",
+      "stars"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "lilac-dream",
+    "name": {
+      "vi": "Giấc mơ tím",
+      "en": "Lilac Dream"
+    },
+    "category": "engagement",
+    "colorLabel": "purple",
+    "tags": [
+      "soft",
+      "bokeh"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "rose-ribbon",
+    "name": {
+      "vi": "Ruy băng hồng",
+      "en": "Rose Ribbon"
+    },
+    "category": "wedding",
+    "colorLabel": "red",
+    "tags": [
+      "ribbon",
+      "classic"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "ocean-breeze",
+    "name": {
+      "vi": "Gió biển",
+      "en": "Ocean Breeze"
+    },
+    "category": "wedding",
+    "colorLabel": "teal",
+    "tags": [
+      "wave",
+      "beach"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "vintage-letter",
+    "name": {
+      "vi": "Thư xưa",
+      "en": "Vintage Letter"
+    },
+    "category": "engagement",
+    "colorLabel": "brown",
+    "tags": [
+      "vintage",
+      "stamp"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "confetti-joy",
+    "name": {
+      "vi": "Pháo giấy",
+      "en": "Confetti Joy"
+    },
+    "category": "wedding",
+    "colorLabel": "multi",
+    "tags": [
+      "party",
+      "confetti"
+    ],
+    "featured": false
+  }
+]

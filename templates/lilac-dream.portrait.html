@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mẫu thử · lilac-dream</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+:root{--bg:#EBDFFB;--bg2:#F8F3FF;--ink:#3B2A66;--accent:#A58AE6;--btn:#5B3FB0;--btnfg:#FFFFFF}
+body{position:relative;background:linear-gradient(165deg,var(--bg),var(--bg2));color:var(--ink);font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;display:grid;place-items:center}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.card{position:relative;z-index:2;text-align:center;background:rgba(255,255,255,.72);border-radius:22px;padding:34px 24px;width:88%;box-shadow:0 18px 50px rgba(0,0,0,.12)}
+.demo{display:inline-block;margin-bottom:12px;padding:3px 12px;border:1px solid currentColor;border-radius:999px;font:600 12px 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.eyebrow{margin:0 0 8px;font:600 13px 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+h1{margin:0;font:700 40px/1.1 'Cambria','Times New Roman',serif;font-style:italic}
+h1 .amp{display:block;font:400 22px 'Cambria','Times New Roman',serif;opacity:.8;margin:4px 0}
+.date{margin:16px 0 4px;font:700 18px 'Cambria','Times New Roman',serif}
+.place{margin:0 0 14px;font:400 14px 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+.msg{margin:0 0 18px;font:italic 400 15px/1.5 'Cambria','Times New Roman',serif;min-height:3em}
+button.rsvp{border:0;border-radius:999px;padding:11px 26px;background:var(--btn);color:var(--btnfg);font:700 14px 'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;cursor:pointer}
+button.rsvp:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.b{position:absolute;left:var(--x);top:var(--y);width:var(--z);height:var(--z);border-radius:50%;background:radial-gradient(circle,var(--accent) 0,transparent 68%);opacity:0;animation:bok var(--d) ease-in-out var(--w) infinite;will-change:transform,opacity}
+@keyframes bok{0%,100%{opacity:.15;transform:translate3d(0,0,0) scale(.9)}50%{opacity:.6;transform:translate3d(var(--dx),-30px,0) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fx>*{display:none}.env{display:none}.rb{transform:scaleX(1)}.knot,.stamp{opacity:1;transform:none}.tw span{opacity:1}}</style></head>
+<body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<main class="card"><span class="demo">Mẫu thử</span><p class="eyebrow">Trân trọng kính mời</p><h1>Minh Anh<span class="amp">&amp;</span>Gia Huy</h1><p class="date">Chủ nhật · 14.03.2027</p><p class="place">Nhà hàng Hoa Sen, Hà Nội</p><p class="msg">Sự hiện diện của bạn là niềm vui lớn nhất của chúng mình.</p><button class="rsvp" id="rsvp" type="button">Xác nhận tham dự</button></main>
+<script>(function(){var seed=87109;function r(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+var W=360,H=640;var fx=document.getElementById('fx')||document.querySelector('.fx');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var btn=document.getElementById('rsvp');btn.addEventListener('click',function(){btn.textContent='Cảm ơn bạn! (Mẫu thử)'});
+if(!reduce){for(var i=0;i<12;i++){var b=document.createElement('span');b.className='b';b.style.cssText='--x:'+(r()*90)+'%;--y:'+(r()*90)+'%;--z:'+(60+r()*120)+'px;--d:'+(6+r()*6)+'s;--w:-'+(r()*10)+'s;--dx:'+((r()-.5)*60)+'px';fx.appendChild(b)}}})();</script>
+</body></html>
