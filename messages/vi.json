@@ -136,6 +136,62 @@
         "won": "Chốt",
         "lost": "Không chốt"
       }
+    },
+    "library": "Thư viện mẫu",
+    "templatesPage": {
+      "add": "Thêm mẫu",
+      "table": {
+        "caption": "Danh sách mẫu thiệp",
+        "name": "Mẫu",
+        "published": "Hiển thị",
+        "featured": "Nổi bật",
+        "stats": "Xem / Thích",
+        "actions": "Thao tác",
+        "edit": "Sửa",
+        "remove": "Xóa",
+        "moveUp": "Lên",
+        "moveDown": "Xuống",
+        "confirmDelete": "Xóa mẫu {name}? Không thể hoàn tác.",
+        "empty": "Chưa có mẫu nào."
+      },
+      "editor": {
+        "slug": "Đường dẫn (slug)",
+        "nameVi": "Tên tiếng Việt",
+        "nameEn": "Tên tiếng Anh",
+        "category": "Danh mục",
+        "noCategory": "Không có",
+        "color": "Màu chủ đạo",
+        "tags": "Thẻ",
+        "tagsHint": "Phân tách bằng dấu phẩy",
+        "htmlPortrait": "HTML khung dọc 9:16",
+        "htmlLandscape": "HTML khung ngang 16:9",
+        "previewPortrait": "Xem trước 9:16",
+        "previewLandscape": "Xem trước 16:9",
+        "missingOrientation": "Mẫu chưa đủ hai khung. Khách sẽ chỉ thấy khung có nội dung.",
+        "thumbnail": "Ảnh đại diện",
+        "published": "Hiển thị trên website",
+        "featured": "Mẫu nổi bật (hiện ở trang chủ)",
+        "sortOrder": "Thứ tự",
+        "save": "Lưu mẫu",
+        "saving": "Đang lưu…",
+        "saved": "Đã lưu.",
+        "unsaved": "Có thay đổi chưa lưu. Nhấn Ctrl+S để lưu.",
+        "cancel": "Hủy",
+        "noPreview": "Chưa có HTML cho khung này."
+      }
+    },
+    "categoriesPage": {
+      "slug": "Slug",
+      "nameVi": "Tên tiếng Việt",
+      "nameEn": "Tên tiếng Anh",
+      "add": "Thêm",
+      "save": "Lưu",
+      "remove": "Xóa",
+      "moveUp": "Lên",
+      "moveDown": "Xuống",
+      "confirmDelete": "Xóa danh mục {name}? Các mẫu thuộc danh mục sẽ không còn danh mục.",
+      "empty": "Chưa có danh mục.",
+      "caption": "Danh mục mẫu"
     }
   }
 }

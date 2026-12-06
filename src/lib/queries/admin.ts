@@ -66,3 +66,48 @@ export async function getDashboardCounts(): Promise<DashboardCounts> {
   ]);
   return { newLeads, totalLeads, templates, publishedTemplates };
 }
+
+export type AdminTemplate = {
+  id: string; slug: string; name: { vi: string; en: string }; categoryId: string | null; colorLabel: string; tags: string[];
+  htmlPortrait: string | null; htmlLandscape: string | null; thumbnailUrl: string; likes: number; views: number;
+  isFeatured: boolean; isPublished: boolean; sortOrder: number;
+};
+export type AdminCategory = { id: string; slug: string; name: { vi: string; en: string }; sortOrder: number };
+
+type TemplateRow = {
+  id: string; slug: string; name: { vi: string; en: string }; category_id: string | null; color_label: string; tags: string[];
+  html_portrait: string | null; html_landscape: string | null; thumbnail_url: string; likes: number; views: number;
+  is_featured: boolean; is_published: boolean; sort_order: number;
+};
+type CategoryRow = { id: string; slug: string; name: { vi: string; en: string }; sort_order: number };
+
+const templateColumns = 'id, slug, name, category_id, color_label, tags, html_portrait, html_landscape, thumbnail_url, likes, views, is_featured, is_published, sort_order';
+
+function toAdminTemplate(row: TemplateRow): AdminTemplate {
+  return {
+    id: row.id, slug: row.slug, name: row.name, categoryId: row.category_id, colorLabel: row.color_label, tags: row.tags,
+    htmlPortrait: row.html_portrait, htmlLandscape: row.html_landscape, thumbnailUrl: row.thumbnail_url, likes: row.likes, views: row.views,
+    isFeatured: row.is_featured, isPublished: row.is_published, sortOrder: row.sort_order,
+  };
+}
+
+export async function getAdminTemplates(): Promise<AdminTemplate[]> {
+  const client = await getServerClient();
+  if (!client) return [];
+  const { data, error } = await client.from('wedding_templates').select(templateColumns).order('sort_order').order('created_at', { ascending: false });
+  return error || !data ? [] : (data as unknown as TemplateRow[]).map(toAdminTemplate);
+}
+
+export async function getAdminTemplate(id: string): Promise<AdminTemplate | null> {
+  const client = await getServerClient();
+  if (!client) return null;
+  const { data, error } = await client.from('wedding_templates').select(templateColumns).eq('id', id).maybeSingle();
+  return error || !data ? null : toAdminTemplate(data as unknown as TemplateRow);
+}
+
+export async function getAdminCategories(): Promise<AdminCategory[]> {
+  const client = await getServerClient();
+  if (!client) return [];
+  const { data, error } = await client.from('wedding_categories').select('id, slug, name, sort_order').order('sort_order');
+  return error || !data ? [] : (data as unknown as CategoryRow[]).map((row) => ({ id: row.id, slug: row.slug, name: row.name, sortOrder: row.sort_order }));
+}

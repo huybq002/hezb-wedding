@@ -136,6 +136,62 @@
         "won": "Won",
         "lost": "Lost"
       }
+    },
+    "library": "Template library",
+    "templatesPage": {
+      "add": "Add template",
+      "table": {
+        "caption": "Templates",
+        "name": "Template",
+        "published": "Published",
+        "featured": "Featured",
+        "stats": "Views / Likes",
+        "actions": "Actions",
+        "edit": "Edit",
+        "remove": "Delete",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "confirmDelete": "Delete template {name}? This cannot be undone.",
+        "empty": "No templates yet."
+      },
+      "editor": {
+        "slug": "URL slug",
+        "nameVi": "Vietnamese name",
+        "nameEn": "English name",
+        "category": "Category",
+        "noCategory": "None",
+        "color": "Main colour",
+        "tags": "Tags",
+        "tagsHint": "Separate with commas",
+        "htmlPortrait": "HTML for 9:16 portrait",
+        "htmlLandscape": "HTML for 16:9 landscape",
+        "previewPortrait": "9:16 preview",
+        "previewLandscape": "16:9 preview",
+        "missingOrientation": "This template is missing a frame. Visitors will only see the frame that has content.",
+        "thumbnail": "Thumbnail",
+        "published": "Show on the website",
+        "featured": "Featured (shown on the home page)",
+        "sortOrder": "Order",
+        "save": "Save template",
+        "saving": "Saving…",
+        "saved": "Saved.",
+        "unsaved": "You have unsaved changes. Press Ctrl+S to save.",
+        "cancel": "Cancel",
+        "noPreview": "No HTML for this frame yet."
+      }
+    },
+    "categoriesPage": {
+      "slug": "Slug",
+      "nameVi": "Vietnamese name",
+      "nameEn": "English name",
+      "add": "Add",
+      "save": "Save",
+      "remove": "Delete",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "confirmDelete": "Delete category {name}? Its templates will have no category.",
+      "empty": "No categories yet.",
+      "caption": "Template categories"
     }
   }
 }
