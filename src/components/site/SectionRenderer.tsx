@@ -24,7 +24,7 @@ export function SectionRenderer({ sections, templates, settings, locale }: Secti
           case 'why': return <Why key={section.id} section={section} locale={locale} />;
           case 'plans': return <Plans key={section.id} section={section} locale={locale} />;
           case 'faq': return <Faq key={section.id} section={section} />;
-          case 'cta': return <Cta key={section.id} section={section} settings={settings} locale={locale} />;
+          case 'cta': return <Cta key={section.id} section={section} settings={settings} locale={locale} templates={templates} />;
         }
       })}
     </>

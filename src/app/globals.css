@@ -140,3 +140,20 @@ footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px;
 .qrbox { margin-top: 28px; display: flex; gap: 14px; align-items: center; color: var(--muted); font-size: 13px; }
 .qr { width: 120px; height: 120px; border: 1px solid var(--line); border-radius: 12px; flex: none; }
 @media (max-width: 860px) { .td { grid-template-columns: 1fr; } }
+
+/* ---- Lead form ---- */
+.lead-form { max-width: 760px; margin: 26px auto 0; text-align: left; }
+.lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.lead-full { grid-column: 1 / -1; }
+.lead-field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.lead-form input:not([type='checkbox']), .lead-form select, .lead-form textarea { width: 100%; padding: 12px 14px; border-radius: 14px; border: 2px solid transparent; font: inherit; color: var(--ink); background: #fff; }
+.lead-form [aria-invalid='true'] { border-color: #FFD1D9; }
+.lead-form .field-error { margin: 6px 0 0; padding: 4px 10px; border-radius: 8px; background: #fff; color: #9B1C40; font-size: 13px; font-weight: 600; }
+.lead-consent { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 6px; font-size: 14px; }
+.lead-consent input { margin-top: 4px; width: 18px; height: 18px; }
+.lead-submit { margin-top: 14px; background: #fff; color: var(--primary-deep); border: 0; }
+.lead-submit:disabled { opacity: .7; cursor: progress; }
+.lead-privacy { font-size: 12px; opacity: .92; margin: 12px 0 0; }
+.lead-success { background: #fff; color: var(--ink); border-radius: 20px; padding: 24px; max-width: 520px; margin: 26px auto 0; }
+.lead-success h3 { margin: 0 0 6px; }
+.lead-success p { color: var(--muted); margin: 0; opacity: 1; }

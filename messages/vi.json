@@ -27,7 +27,6 @@
     "occasions": "Mẫu theo dịp",
     "zalo": "Zalo tư vấn",
     "call": "Gọi điện",
-    "leadSoon": "Biểu mẫu tư vấn sẽ mở ở bước tiếp theo.",
     "rsvpTitle": "Khách xác nhận tham dự",
     "statusOk": "Tham dự",
     "statusWait": "Chờ phản hồi",
@@ -62,5 +61,34 @@
     "purple": "Tím",
     "dark": "Tối",
     "white": "Trắng"
+  },
+  "lead": {
+    "pageTitle": "Nhận tư vấn miễn phí",
+    "pageSub": "Để lại thông tin, chúng tôi sẽ liên hệ lại sớm.",
+    "name": "Họ tên",
+    "contact": "Số điện thoại hoặc link Zalo",
+    "contactHint": "0901 234 567",
+    "weddingDate": "Ngày cưới dự kiến",
+    "template": "Mẫu bạn quan tâm",
+    "templateAny": "Chưa chọn, cần tư vấn",
+    "message": "Lời nhắn (không bắt buộc)",
+    "consent": "Tôi đồng ý để Hezb Wedding liên hệ tư vấn qua thông tin trên.",
+    "privacy": "Thông tin chỉ dùng để tư vấn thiệp cưới và không chia sẻ cho bên thứ ba.",
+    "submit": "Gửi yêu cầu tư vấn",
+    "sending": "Đang gửi…",
+    "successTitle": "Đã nhận thông tin của bạn",
+    "successBody": "Cảm ơn bạn. Chúng tôi sẽ liên hệ lại sớm nhất có thể.",
+    "errors": {
+      "name_required": "Vui lòng nhập họ tên.",
+      "name_too_long": "Họ tên quá dài.",
+      "contact_invalid": "Nhập số điện thoại Việt Nam (0901 234 567 hoặc +84…) hoặc link https://zalo.me/…",
+      "date_invalid": "Ngày không hợp lệ.",
+      "message_too_long": "Lời nhắn tối đa 2000 ký tự.",
+      "consent_required": "Vui lòng đồng ý để chúng tôi liên hệ.",
+      "invalid": "Vui lòng kiểm tra lại thông tin.",
+      "rate_limited": "Bạn gửi quá nhanh. Vui lòng đợi một phút rồi thử lại.",
+      "turnstile": "Vui lòng hoàn tất bước xác minh chống spam.",
+      "save_failed": "Chưa gửi được lúc này. Vui lòng thử lại sau."
+    }
   }
 }

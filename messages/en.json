@@ -27,7 +27,6 @@
     "occasions": "By occasion",
     "zalo": "Chat on Zalo",
     "call": "Call us",
-    "leadSoon": "The advice form opens in the next step.",
     "rsvpTitle": "Guests reply here",
     "statusOk": "Attending",
     "statusWait": "Awaiting reply",
@@ -62,5 +61,34 @@
     "purple": "Purple",
     "dark": "Dark",
     "white": "White"
+  },
+  "lead": {
+    "pageTitle": "Get free advice",
+    "pageSub": "Leave your details and we will get back to you soon.",
+    "name": "Full name",
+    "contact": "Phone number or Zalo link",
+    "contactHint": "0901 234 567",
+    "weddingDate": "Planned wedding date",
+    "template": "Template you like",
+    "templateAny": "Not sure yet, need advice",
+    "message": "Message (optional)",
+    "consent": "I agree that Hezb Wedding may contact me about this request.",
+    "privacy": "Your details are used only to advise on your invitation and are never shared with third parties.",
+    "submit": "Request advice",
+    "sending": "Sending…",
+    "successTitle": "We got your details",
+    "successBody": "Thank you. We will contact you as soon as we can.",
+    "errors": {
+      "name_required": "Please enter your name.",
+      "name_too_long": "The name is too long.",
+      "contact_invalid": "Enter a Vietnamese phone number (0901 234 567 or +84…) or a https://zalo.me/… link.",
+      "date_invalid": "The date is not valid.",
+      "message_too_long": "The message can be at most 2000 characters.",
+      "consent_required": "Please agree so we can contact you.",
+      "invalid": "Please check your details.",
+      "rate_limited": "You are sending too fast. Please wait a minute and try again.",
+      "turnstile": "Please complete the anti-spam check.",
+      "save_failed": "We could not send this right now. Please try again later."
+    }
   }
 }
