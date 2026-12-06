@@ -90,5 +90,52 @@
       "turnstile": "Vui lòng hoàn tất bước xác minh chống spam.",
       "save_failed": "Chưa gửi được lúc này. Vui lòng thử lại sau."
     }
+  },
+  "admin": {
+    "email": "Email",
+    "password": "Mật khẩu",
+    "signIn": "Đăng nhập quản trị",
+    "signingIn": "Đang đăng nhập…",
+    "loginHint": "Dùng tài khoản quản trị Hezb.",
+    "inbox": "Hộp thư",
+    "openInbox": "Mở danh sách khách hàng",
+    "statNew": "Khách mới",
+    "statLeads": "Tổng yêu cầu",
+    "statTemplates": "Mẫu thiệp",
+    "statPublished": "Mẫu đang hiển thị",
+    "nav": {
+      "dashboard": "Tổng quan",
+      "leads": "Khách hàng",
+      "templates": "Mẫu thiệp",
+      "categories": "Danh mục",
+      "content": "Nội dung trang",
+      "theme": "Màu sắc",
+      "navigation": "Menu",
+      "settings": "Cài đặt",
+      "website": "Xem website",
+      "logout": "Đăng xuất"
+    },
+    "leads": {
+      "search": "Tìm theo tên, liên hệ, lời nhắn",
+      "filterStatus": "Lọc theo trạng thái",
+      "allStatuses": "Mọi trạng thái",
+      "exportCsv": "Tải CSV",
+      "empty": "Chưa có yêu cầu nào.",
+      "caption": "Danh sách yêu cầu tư vấn",
+      "customer": "Khách hàng",
+      "interest": "Quan tâm",
+      "statusCol": "Trạng thái",
+      "note": "Ghi chú",
+      "date": "Ngày gửi",
+      "actions": "Thao tác",
+      "delete": "Xóa",
+      "confirmDelete": "Xóa yêu cầu của {name}? Không thể hoàn tác.",
+      "status": {
+        "new": "Mới",
+        "contacted": "Đã liên hệ",
+        "won": "Chốt",
+        "lost": "Không chốt"
+      }
+    }
   }
 }

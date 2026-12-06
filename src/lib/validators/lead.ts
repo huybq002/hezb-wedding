@@ -35,3 +35,12 @@ export const leadSchema = z.object({
 });
 
 export type LeadInput = z.infer<typeof leadSchema>;
+
+export const leadStatuses = ['new', 'contacted', 'won', 'lost'] as const;
+export type LeadStatus = (typeof leadStatuses)[number];
+
+export const leadUpdateSchema = z.object({
+  id: z.string().uuid(),
+  status: z.enum(leadStatuses),
+  note: z.string().max(4000),
+});

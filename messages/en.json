@@ -90,5 +90,52 @@
       "turnstile": "Please complete the anti-spam check.",
       "save_failed": "We could not send this right now. Please try again later."
     }
+  },
+  "admin": {
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Admin sign in",
+    "signingIn": "Signing in…",
+    "loginHint": "Use your Hezb administrator account.",
+    "inbox": "Inbox",
+    "openInbox": "Open the customer list",
+    "statNew": "New leads",
+    "statLeads": "All requests",
+    "statTemplates": "Templates",
+    "statPublished": "Published templates",
+    "nav": {
+      "dashboard": "Dashboard",
+      "leads": "Leads",
+      "templates": "Templates",
+      "categories": "Categories",
+      "content": "Page content",
+      "theme": "Colours",
+      "navigation": "Menu",
+      "settings": "Settings",
+      "website": "View website",
+      "logout": "Sign out"
+    },
+    "leads": {
+      "search": "Search name, contact, message",
+      "filterStatus": "Filter by status",
+      "allStatuses": "All statuses",
+      "exportCsv": "Download CSV",
+      "empty": "No requests yet.",
+      "caption": "Consultation requests",
+      "customer": "Customer",
+      "interest": "Interested in",
+      "statusCol": "Status",
+      "note": "Note",
+      "date": "Sent",
+      "actions": "Actions",
+      "delete": "Delete",
+      "confirmDelete": "Delete the request from {name}? This cannot be undone.",
+      "status": {
+        "new": "New",
+        "contacted": "Contacted",
+        "won": "Won",
+        "lost": "Lost"
+      }
+    }
   }
 }
