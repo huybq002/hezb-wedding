@@ -234,3 +234,6 @@ footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px;
 .color-row { display: flex; gap: 8px; } .color-row input[type='color'] { width: 46px; height: 40px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; }
 @media (max-width: 860px) { .nav-row { grid-template-columns: 1fr; } }
+
+.counters { display: flex; align-items: center; gap: 14px; margin: 14px 0; color: var(--muted); font-size: 14px; }
+.counters button[aria-pressed='true'] { color: var(--primary-deep); border-color: var(--primary-deep); }

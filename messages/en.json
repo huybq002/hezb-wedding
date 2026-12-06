@@ -44,7 +44,8 @@
     "backToGallery": "All templates",
     "consultThis": "Ask about this template",
     "scanToOpen": "Scan to open the preview on your phone",
-    "noPreview": "This template has no preview for this frame."
+    "noPreview": "This template has no preview for this frame.",
+    "likeTemplate": "Like this template"
   },
   "demo": {
     "save": "Wedding invitation",

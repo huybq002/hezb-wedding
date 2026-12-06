@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { CounterButtons } from '@/components/site/CounterButtons';
 import { FrameToggle } from '@/components/site/FrameToggle';
 import { QrPreview } from '@/components/site/QrPreview';
 import { getMessages } from '@/lib/i18n';
@@ -34,6 +35,7 @@ export default async function TemplatePage({ params }: Props) {
           <div className="ctas">
             <a className="btn primary" href={`${withLocale(locale, '/')}?template=${template.slug}#contact`}>{messages.site.consultThis}</a>
           </div>
+          <CounterButtons slug={template.slug} views={template.views} likes={template.likes} locale={locale} labels={{ views: messages.site.views, likes: messages.site.likes, like: messages.site.likeTemplate }} />
           <div className="qrbox">
             <QrPreview url={`${siteUrl()}${withLocale(locale, `/templates/${template.slug}`)}`} label={messages.site.scanToOpen} />
             <p>{messages.site.scanToOpen}</p>

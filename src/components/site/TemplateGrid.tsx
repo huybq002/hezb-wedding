@@ -1,11 +1,11 @@
 import type { Locale } from '@/i18n/routing';
 import { getMessages } from '@/lib/i18n';
+import { formatCount } from '@/lib/counters';
 import { withLocale } from '@/lib/items';
 import type { TemplateView } from '@/types/wedding';
 
 export function TemplateGrid({ templates, locale }: { templates: TemplateView[]; locale: Locale }) {
   const messages = getMessages(locale);
-  const number = new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US', { notation: 'compact' });
   return (
     <ul className="tgrid">
       {templates.map((template) => (
@@ -19,7 +19,7 @@ export function TemplateGrid({ templates, locale }: { templates: TemplateView[];
                 <span className="n">{template.name}</span>
               )}
             </div>
-            <div className="meta"><b>{template.name}</b><span>{number.format(template.views)} {messages.site.views}</span></div>
+            <div className="meta"><b>{template.name}</b><span>{formatCount(template.views, locale)} {messages.site.views}</span></div>
           </a>
         </li>
       ))}
