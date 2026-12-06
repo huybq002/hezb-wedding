@@ -123,3 +123,20 @@ footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px;
 .fab .zalo { background: #0060E6; } .fab .tel { background: var(--primary-deep); }
 @media (max-width: 860px) { .hero .grid, .why { grid-template-columns: 1fr; } .menu { display: none; } .stage { height: 400px; } .laptop { width: 330px; } .laptop .screen { height: 210px; } .fgrid { grid-template-columns: 1fr 1fr; } }
 .nav-logo { height: 40px; width: auto; display: block; }
+
+/* ---- Template frames ---- */
+.tf-box { position: relative; width: 100%; overflow: hidden; background: #fff; }
+.tf-box iframe { border: 0; transform-origin: top left; position: absolute; left: 0; top: 0; background: #fff; }
+.tf-empty { display: grid; place-items: center; min-height: 160px; padding: 20px; text-align: center; color: var(--muted); background: var(--mist); }
+.frame-fill .tf-box { height: 100%; }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 24px; list-style: none; padding: 0; margin: 30px 0 0; }
+.tgrid .tpl { flex: none; }
+.td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 40px; align-items: start; }
+.ft-stage { display: flex; justify-content: center; margin-top: 18px; }
+.ft-phone { width: min(100%, 300px); padding: 10px; border-radius: 34px; background: var(--ink); box-shadow: 0 24px 50px rgba(79, 70, 229, .3); }
+.ft-phone .tf-box { border-radius: 24px; }
+.ft-laptop { width: 100%; padding: 10px 10px 0; border-radius: 16px 16px 4px 4px; background: var(--ink); box-shadow: var(--shadow); }
+.ft-laptop .tf-box { border-radius: 8px 8px 0 0; }
+.qrbox { margin-top: 28px; display: flex; gap: 14px; align-items: center; color: var(--muted); font-size: 13px; }
+.qr { width: 120px; height: 120px; border: 1px solid var(--line); border-radius: 12px; flex: none; }
+@media (max-width: 860px) { .td { grid-template-columns: 1fr; } }

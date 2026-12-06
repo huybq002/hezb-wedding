@@ -36,7 +36,16 @@
     "views": "views",
     "likes": "likes",
     "language": "Language",
-    "poweredBy": "Powered by Hezb"
+    "poweredBy": "Powered by Hezb",
+    "galleryTitle": "Template library",
+    "gallerySub": "Pick a template and preview it the way guests will see it.",
+    "filterCategory": "Filter by occasion",
+    "filterColor": "Filter by colour",
+    "noTemplates": "No templates match this filter yet.",
+    "backToGallery": "All templates",
+    "consultThis": "Ask about this template",
+    "scanToOpen": "Scan to open the preview on your phone",
+    "noPreview": "This template has no preview for this frame."
   },
   "demo": {
     "save": "Wedding invitation",
@@ -44,5 +53,14 @@
     "date": "02 – 03 · 01 · 2027",
     "guestOne": "Nguyen Thu Ha · 2 guests",
     "guestTwo": "Pham Gia Bao"
+  },
+  "colors": {
+    "blue": "Blue",
+    "pink": "Pink",
+    "green": "Green",
+    "gold": "Gold",
+    "purple": "Purple",
+    "dark": "Dark",
+    "white": "White"
   }
 }

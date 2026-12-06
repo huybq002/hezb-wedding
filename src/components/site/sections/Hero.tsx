@@ -1,12 +1,13 @@
 import type { Locale } from '@/i18n/routing';
 import { getMessages } from '@/lib/i18n';
 import { payloadsOf } from '@/lib/items';
-import type { SiteSection, SiteSettings } from '@/types/wedding';
+import { storageHost } from '@/lib/site-env';
+import type { SiteSection, SiteSettings, TemplateView } from '@/types/wedding';
 import { DeviceFrames } from '../DeviceFrames';
 import { HeartsLayer } from '../HeartsLayer';
 import { RichTitle } from '../RichTitle';
 
-export function Hero({ section, settings, locale }: { section: SiteSection; settings: SiteSettings; locale: Locale }) {
+export function Hero({ section, settings, locale, featured }: { section: SiteSection; settings: SiteSettings; locale: Locale; featured?: TemplateView }) {
   const messages = getMessages(locale);
   const points = payloadsOf(section, 'hero_point');
   return (
@@ -23,7 +24,7 @@ export function Hero({ section, settings, locale }: { section: SiteSection; sett
           </div>
           <ul className="ticks">{points.map((point, index) => <li key={index}>{point.text}</li>)}</ul>
         </div>
-        <DeviceFrames mode="portrait" locale={locale} showEnvelope={settings.envelopeEnabled} heroImageUrl={settings.heroImageUrl} />
+        <DeviceFrames mode="portrait" portrait={featured?.htmlPortrait} landscape={featured?.htmlLandscape} storageHost={storageHost()} locale={locale} showEnvelope={settings.envelopeEnabled} heroImageUrl={settings.heroImageUrl} />
       </div>
     </header>
   );

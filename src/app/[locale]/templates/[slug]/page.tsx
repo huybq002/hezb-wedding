@@ -1,0 +1,52 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { FrameToggle } from '@/components/site/FrameToggle';
+import { QrPreview } from '@/components/site/QrPreview';
+import { getMessages } from '@/lib/i18n';
+import { withLocale } from '@/lib/items';
+import { getTemplate } from '@/lib/queries/templates';
+import { siteUrl, storageHost } from '@/lib/site-env';
+import { isLocale } from '@/i18n/routing';
+
+type Props = { params: Promise<{ locale: string; slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) return {};
+  const template = await getTemplate(slug, locale);
+  return template ? { title: template.name } : {};
+}
+
+export default async function TemplatePage({ params }: Props) {
+  const { locale, slug } = await params;
+  if (!isLocale(locale)) notFound();
+  const template = await getTemplate(slug, locale);
+  if (!template) notFound();
+  const messages = getMessages(locale);
+  const colorNames = messages.colors as Record<string, string>;
+  return (
+    <section className="section" style={{ paddingTop: 130 }}>
+      <div className="wrap td">
+        <div>
+          <a className="more" href={withLocale(locale, '/templates')}>← {messages.site.backToGallery}</a>
+          <h1 className="serif">{template.name}</h1>
+          <p className="sub">{[template.category?.name, template.colorLabel ? (colorNames[template.colorLabel] ?? template.colorLabel) : ''].filter(Boolean).join(' · ')}</p>
+          <div className="ctas">
+            <a className="btn primary" href={`${withLocale(locale, '/')}?template=${template.slug}#contact`}>{messages.site.consultThis}</a>
+          </div>
+          <div className="qrbox">
+            <QrPreview url={`${siteUrl()}${withLocale(locale, `/templates/${template.slug}`)}`} label={messages.site.scanToOpen} />
+            <p>{messages.site.scanToOpen}</p>
+          </div>
+        </div>
+        <FrameToggle
+          htmlPortrait={template.htmlPortrait}
+          htmlLandscape={template.htmlLandscape}
+          storageHost={storageHost()}
+          title={template.name}
+          labels={{ portrait: messages.site.portrait, landscape: messages.site.landscape, noPreview: messages.site.noPreview, group: messages.site.frameSwitch }}
+        />
+      </div>
+    </section>
+  );
+}

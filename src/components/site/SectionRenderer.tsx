@@ -17,7 +17,7 @@ export function SectionRenderer({ sections, templates, settings, locale }: Secti
     <>
       {sections.map((section) => {
         switch (section.kind) {
-          case 'hero': return <Hero key={section.id} section={section} settings={settings} locale={locale} />;
+          case 'hero': return <Hero key={section.id} section={section} settings={settings} locale={locale} featured={templates.find((template) => template.isFeatured) ?? templates[0]} />;
           case 'products': return <Products key={section.id} section={section} locale={locale} />;
           case 'popular_templates': return <PopularTemplates key={section.id} section={section} templates={templates} locale={locale} />;
           case 'steps': return <Steps key={section.id} section={section} />;

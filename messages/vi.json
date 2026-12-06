@@ -36,7 +36,16 @@
     "views": "lượt xem",
     "likes": "lượt thích",
     "language": "Ngôn ngữ",
-    "poweredBy": "Powered by Hezb"
+    "poweredBy": "Powered by Hezb",
+    "galleryTitle": "Thư viện mẫu thiệp",
+    "gallerySub": "Chọn mẫu bạn thích, xem như khách mời sẽ thấy.",
+    "filterCategory": "Lọc theo dịp",
+    "filterColor": "Lọc theo màu",
+    "noTemplates": "Chưa có mẫu phù hợp bộ lọc này.",
+    "backToGallery": "Tất cả mẫu",
+    "consultThis": "Tư vấn mẫu này",
+    "scanToOpen": "Quét mã để mở bản xem trước trên điện thoại",
+    "noPreview": "Mẫu này chưa có bản xem trước cho khung này."
   },
   "demo": {
     "save": "Thư mời cưới",
@@ -44,5 +53,14 @@
     "date": "02 – 03 · 01 · 2027",
     "guestOne": "Nguyễn Thu Hà · 2 người",
     "guestTwo": "Phạm Gia Bảo"
+  },
+  "colors": {
+    "blue": "Xanh dương",
+    "pink": "Hồng",
+    "green": "Xanh lá",
+    "gold": "Vàng kim",
+    "purple": "Tím",
+    "dark": "Tối",
+    "white": "Trắng"
   }
 }
