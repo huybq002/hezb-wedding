@@ -57,11 +57,9 @@ test('social card is a 1200x630 JPEG', () => {
   assert.fail('no frame header found');
 });
 
-test('workflows run from the wedding folder and deploy is manual-only', () => {
-  const ci = read('../.github/workflows/wedding-ci.yml');
-  const deploy = read('../.github/workflows/wedding-deploy.yml');
-  assert.ok(ci.includes('working-directory: wedding'));
-  assert.ok(deploy.includes('working-directory: wedding') && deploy.includes('workflow_dispatch'));
+test('deploy is manual-only and uses the Cloudflare secrets', () => {
+  const deploy = read('.github/workflows/deploy.yml');
+  assert.ok(deploy.includes('workflow_dispatch'));
   assert.equal(deploy.includes('pull_request'), false);
   assert.ok(deploy.includes('CLOUDFLARE_API_TOKEN') && deploy.includes('CLOUDFLARE_ACCOUNT_ID'));
 });

@@ -33,7 +33,7 @@ test('manifest lists exactly the ten slugs with required fields', () => {
 });
 
 test('generated seed has ten idempotent template inserts and sanitised HTML', () => {
-  const seed = readFileSync(new URL('../../supabase/seed_wedding.sql', import.meta.url), 'utf8');
+  const seed = readFileSync(new URL('../supabase/seed_wedding.sql', import.meta.url), 'utf8');
   const inserts = seed.match(/insert into public[.]wedding_templates/g) ?? [];
   assert.equal(inserts.length, 10);
   assert.equal((seed.match(/on conflict [(]slug[)] do update/g) ?? []).length >= 11, true, 'templates and categories are idempotent');

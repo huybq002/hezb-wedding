@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 // No backslash escapes on purpose: character classes keep these patterns safe to write through any shell.
-const sql = await readFile(new URL('../../supabase/migrations/0005_wedding.sql', import.meta.url), 'utf8');
+const sql = await readFile(new URL('../supabase/0005_wedding.reference.sql', import.meta.url), 'utf8');
 const tables = ['wedding_settings', 'wedding_categories', 'wedding_templates', 'wedding_sections', 'wedding_items', 'wedding_nav_links', 'wedding_leads'];
 const re = (source) => new RegExp(source);
 
