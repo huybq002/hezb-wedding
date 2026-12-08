@@ -8,6 +8,7 @@ import type { AdminItem } from '@/lib/queries/admin';
 import { itemIcons } from '@/lib/validators/items';
 import type { ItemKind } from '@/types/wedding';
 import { LocalizedField } from './LocalizedField';
+import { confirmDialog } from '@/lib/confirm-dialog';
 
 type FieldKind = 'text' | 'long' | 'icon' | 'link' | 'url' | 'status' | 'bool' | 'list';
 type Field = { name: string; kind: FieldKind; localized?: boolean };
@@ -149,7 +150,7 @@ export function ItemEditor({ sectionId, kinds, items, labels }: { sectionId: str
                       <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.moveUp}: ${summary(kind, item.payload)}`} onClick={() => run(() => reorderItem(item.id, 'up'))}><ArrowUp size={14} /></button>
                       <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.moveDown}: ${summary(kind, item.payload)}`} onClick={() => run(() => reorderItem(item.id, 'down'))}><ArrowDown size={14} /></button>
                       <button type="button" className="btn sm" aria-label={`${labels.edit}: ${summary(kind, item.payload)}`} onClick={() => setEditing({ kind, item })}><Pencil size={14} /></button>
-                      <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.remove}: ${summary(kind, item.payload)}`} onClick={() => { if (window.confirm(labels.confirmDelete.replace('{name}', summary(kind, item.payload)))) run(() => deleteItem(item.id)); }}><Trash2 size={14} /></button>
+                      <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.remove}: ${summary(kind, item.payload)}`} onClick={async () => { if (await confirmDialog(labels.confirmDelete.replace('{name}', summary(kind, item.payload)))) run(() => deleteItem(item.id)); }}><Trash2 size={14} /></button>
                     </span>
                   </li>
                 ))}

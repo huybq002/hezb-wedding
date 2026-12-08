@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { deleteTemplate, reorderTemplate, toggleTemplate } from '@/lib/actions/templates';
 import type { AdminTemplate } from '@/lib/queries/admin';
+import { confirmDialog } from '@/lib/confirm-dialog';
 
 type Labels = { caption: string; name: string; published: string; featured: string; stats: string; actions: string; edit: string; remove: string; moveUp: string; moveDown: string; confirmDelete: string; empty: string };
 
@@ -43,7 +44,7 @@ export function TemplateTable({ templates, labels }: { templates: AdminTemplate[
                     <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.moveUp} ${template.name.vi}`} onClick={() => run(() => reorderTemplate(template.id, 'up'))}><ArrowUp size={14} /></button>
                     <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.moveDown} ${template.name.vi}`} onClick={() => run(() => reorderTemplate(template.id, 'down'))}><ArrowDown size={14} /></button>
                     <Link className="btn sm" href={`/admin/templates/${template.id}`} aria-label={`${labels.edit} ${template.name.vi}`}><Pencil size={14} /></Link>
-                    <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.remove} ${template.name.vi}`} onClick={() => { if (window.confirm(labels.confirmDelete.replace('{name}', template.name.vi))) run(() => deleteTemplate(template.id)); }}><Trash2 size={14} /></button>
+                    <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.remove} ${template.name.vi}`} onClick={async () => { if (await confirmDialog(labels.confirmDelete.replace('{name}', template.name.vi))) run(() => deleteTemplate(template.id)); }}><Trash2 size={14} /></button>
                   </div>
                 </td>
               </tr>

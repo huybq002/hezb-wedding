@@ -356,6 +356,10 @@
       "moveDown": "Xuống",
       "confirmDelete": "Xóa liên kết “{name}”?",
       "empty": "Chưa có liên kết."
+    },
+    "dialog": {
+      "cancel": "Hủy",
+      "confirm": "Xóa"
     }
   }
 }

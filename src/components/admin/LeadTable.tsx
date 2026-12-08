@@ -6,6 +6,7 @@ import { useMemo, useState, useTransition } from 'react';
 import { deleteLead, exportLeadsCsv, updateLead } from '@/lib/actions/leads';
 import type { AdminLead } from '@/lib/queries/admin';
 import { leadStatuses, type LeadStatus } from '@/lib/validators/lead';
+import { confirmDialog } from '@/lib/confirm-dialog';
 
 type Labels = {
   search: string; filterStatus: string; allStatuses: string; exportCsv: string; empty: string; caption: string; customer: string; interest: string;
@@ -34,8 +35,8 @@ export function LeadTable({ leads, labels }: { leads: AdminLead[]; labels: Label
     });
   }
 
-  function remove(lead: AdminLead) {
-    if (!window.confirm(labels.confirmDelete.replace('{name}', lead.name))) return;
+  async function remove(lead: AdminLead) {
+    if (!await confirmDialog(labels.confirmDelete.replace('{name}', lead.name))) return;
     startTransition(async () => {
       const result = await deleteLead(lead.id);
       if (!result.ok) setError(result.message);

@@ -6,6 +6,7 @@ import { useState, useTransition } from 'react';
 import { deleteNavLink, reorderNavLink, saveNavLink } from '@/lib/actions/nav';
 import type { AdminNavLink } from '@/lib/queries/admin';
 import type { NavGroup } from '@/types/wedding';
+import { confirmDialog } from '@/lib/confirm-dialog';
 
 const groups: NavGroup[] = ['header', 'footer_explore', 'footer_support', 'footer_occasions'];
 
@@ -41,7 +42,7 @@ function LinkRow({ link, group, nextOrder, labels, onError }: { link: AdminNavLi
           <>
             <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.moveUp}: ${link.label.vi}`} onClick={() => run(() => reorderNavLink(link.id, 'up'))}><ArrowUp size={14} /></button>
             <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.moveDown}: ${link.label.vi}`} onClick={() => run(() => reorderNavLink(link.id, 'down'))}><ArrowDown size={14} /></button>
-            <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.remove}: ${link.label.vi}`} onClick={() => { if (window.confirm(labels.confirmDelete.replace('{name}', link.label.vi))) run(() => deleteNavLink(link.id)); }}><Trash2 size={14} /></button>
+            <button type="button" className="btn sm" disabled={pending} aria-label={`${labels.remove}: ${link.label.vi}`} onClick={async () => { if (await confirmDialog(labels.confirmDelete.replace('{name}', link.label.vi))) run(() => deleteNavLink(link.id)); }}><Trash2 size={14} /></button>
           </>
         ) : null}
       </span>

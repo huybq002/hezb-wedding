@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { deleteCategory, reorderCategory, saveCategory } from '@/lib/actions/categories';
 import type { AdminCategory } from '@/lib/queries/admin';
+import { confirmDialog } from '@/lib/confirm-dialog';
 
 type Labels = { slug: string; nameVi: string; nameEn: string; add: string; save: string; remove: string; moveUp: string; moveDown: string; confirmDelete: string; empty: string; caption: string };
 
@@ -64,7 +65,7 @@ export function CategoryManager({ categories, labels }: { categories: AdminCateg
                       <div className="admin-actions">
                         <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.moveUp} ${category.name.vi}`} onClick={() => run(() => reorderCategory(category.id, 'up'))}><ArrowUp size={14} /></button>
                         <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.moveDown} ${category.name.vi}`} onClick={() => run(() => reorderCategory(category.id, 'down'))}><ArrowDown size={14} /></button>
-                        <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.remove} ${category.name.vi}`} onClick={() => { if (window.confirm(labels.confirmDelete.replace('{name}', category.name.vi))) run(() => deleteCategory(category.id)); }}><Trash2 size={14} /></button>
+                        <button className="btn sm" type="button" disabled={pending} aria-label={`${labels.remove} ${category.name.vi}`} onClick={async () => { if (await confirmDialog(labels.confirmDelete.replace('{name}', category.name.vi))) run(() => deleteCategory(category.id)); }}><Trash2 size={14} /></button>
                       </div>
                     </td></tr>
                   </tbody></table>

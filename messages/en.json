@@ -356,6 +356,10 @@
       "moveDown": "Move down",
       "confirmDelete": "Delete link “{name}”?",
       "empty": "No links yet."
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "confirm": "Delete"
     }
   }
 }

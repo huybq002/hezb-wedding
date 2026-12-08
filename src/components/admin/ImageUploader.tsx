@@ -34,11 +34,11 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
         const previousPaths = storagePathsFromPublicUrls([previous], bucket);
         if (previousPaths.length) {
           const cleanup = await client.storage.from(bucket).remove(previousPaths);
-          if (cleanup.error) setError('The new image was uploaded, but the previous image could not be removed.');
+          if (cleanup.error) setError('Đã tải ảnh mới nhưng chưa xoá được ảnh cũ.');
         }
       }
     } catch (uploadError) {
-      setError(uploadError instanceof Error ? uploadError.message : 'Unable to upload this image.');
+      setError(uploadError instanceof Error ? uploadError.message : 'Không tải được ảnh này.');
     } finally { setBusy(false); }
   };
 
@@ -50,7 +50,7 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
       try {
         const [file] = sources.files.length ? sources.files : await imageUrlsToFiles(sources.urls.slice(0, 1));
         if (file) await upload.current(file);
-      } catch (pasteError) { setError(pasteError instanceof Error ? pasteError.message : 'Unable to read the pasted image.'); }
+      } catch (pasteError) { setError(pasteError instanceof Error ? pasteError.message : 'Không đọc được ảnh vừa dán.'); }
     })();
   }
 
@@ -72,13 +72,13 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
       if (client && value !== persistedValue) { const paths = storagePathsFromPublicUrls([value], bucket); if (paths.length) { const result = await client.storage.from(bucket).remove(paths); if (result.error) throw new Error(result.error.message); } }
       onUploaded('');
     } catch (removeError) {
-      setError(removeError instanceof Error ? removeError.message : 'The image could not be removed.');
+      setError(removeError instanceof Error ? removeError.message : 'Không xoá được ảnh.');
     } finally { setBusy(false); }
   }
 
   function pick(files: FileList | null | undefined) {
     const file = Array.from(files ?? []).find((item) => item.type.startsWith('image/'));
-    if (file) void upload.current(file); else if (files?.length) setError('Use JPEG, PNG, WebP or AVIF.');
+    if (file) void upload.current(file); else if (files?.length) setError('Chỉ nhận JPEG, PNG, WebP hoặc AVIF.');
   }
 
   return <div className="image-uploader">
@@ -97,10 +97,10 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
       onDrop={(event) => { event.preventDefault(); setDragging(false); pick(event.dataTransfer.files); }}
     >
       <ImagePlus size={20} aria-hidden="true" />
-      <span>{busy ? 'Optimizing and uploading...' : 'Click to choose, drag an image here, or paste with Ctrl+V'}</span>
+      <span>{busy ? 'Đang tối ưu và tải lên…' : 'Bấm để chọn, kéo thả ảnh vào đây hoặc dán bằng Ctrl+V'}</span>
     </div>
     <input id={inputId} ref={inputRef} type="file" accept={acceptedImageTypes.join(',')} hidden disabled={busy} onChange={(event) => { pick(event.target.files); event.currentTarget.value = ''; }} />
     {error ? <p className="field-error" role="alert">{error}</p> : null}
-    <small>JPEG, PNG, WebP or AVIF, up to 20 MB before optimization; stored at 5 MB or less.</small>
+    <small>JPEG, PNG, WebP hoặc AVIF, tối đa 20 MB; ảnh được nén còn dưới 5 MB.</small>
   </div>;
 }

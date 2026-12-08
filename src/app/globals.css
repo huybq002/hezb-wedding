@@ -240,3 +240,64 @@ footer.site-footer { padding: 60px 0 30px; color: var(--muted); font-size: 14px;
 
 /* Focus ring on the gradient CTA must contrast with it (primary on primary is ~1:1). */
 .cta a:focus-visible, .cta button:focus-visible, .cta input:focus-visible, .cta select:focus-visible, .cta textarea:focus-visible { outline-color: #fff; box-shadow: 0 0 0 6px rgba(15,23,42,.55); }
+
+/* ---- Modern controls. Element selectors keep specificity low so contextual rules still win. ---- */
+:root { interpolate-size: allow-keywords; }
+select { appearance: none; width: 100%; min-height: 42px; padding: 10px 40px 10px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; color: var(--ink); background-color: var(--surface); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+select:not([multiple]) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+select:hover, .loc-row input:hover, .form-field input:hover, .item-form input:hover { border-color: var(--primary); }
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select:not([multiple]) { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-right: 14px; background-image: none; }
+  select::picker-icon { content: ''; width: 8px; height: 8px; flex: none; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); opacity: .6; transition: transform .2s; }
+  select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+  select::picker(select) { min-width: anchor-size(width); max-height: 320px; margin-block: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 18px 44px rgba(15, 23, 42, .16); opacity: 0; translate: 0 -6px; transition: opacity .18s, translate .18s, overlay .18s allow-discrete, display .18s allow-discrete; }
+  select:open::picker(select) { opacity: 1; translate: 0 0; }
+  @starting-style { select:open::picker(select) { opacity: 0; translate: 0 -6px; } }
+  select option { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: var(--ink); cursor: pointer; }
+  select option::checkmark { order: 1; margin-left: auto; }
+  select option:hover, select option:focus-visible { background: var(--mist); outline: none; }
+  select option:checked { font-weight: 700; color: var(--primary-deep); }
+  /* The lead form sits on a fixed white surface, whatever the theme. */
+  .lead-form select::picker(select) { background: #fff; }
+  .lead-form select option { color: #0F172A; }
+  .lead-form select option:hover, .lead-form select option:focus-visible { background: #EEF2FF; }
+}
+
+input, textarea { transition: border-color .2s, box-shadow .2s; }
+.admin-check input[type='checkbox'], .admin-table input[type='checkbox'] { appearance: none; flex: none; width: 38px; height: 22px; margin: 0; border-radius: 99px; background: #94A3B8; position: relative; cursor: pointer; transition: background .2s; }
+.admin-check input[type='checkbox']::before, .admin-table input[type='checkbox']::before { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(15, 23, 42, .3); transition: translate .2s; }
+.admin-check input[type='checkbox']:checked, .admin-table input[type='checkbox']:checked { background: var(--primary-deep); }
+.admin-check input[type='checkbox']:checked::before, .admin-table input[type='checkbox']:checked::before { translate: 16px 0; }
+.lead-consent input { accent-color: #3730A3; }
+
+.btn:active { transform: translateY(0) scale(.98); }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.btn.danger { background: #BE123C; border-color: transparent; color: #fff; }
+.chips a { transition: background .2s, color .2s; }
+.chips a[aria-current='page'] { background: var(--primary-deep); border-color: transparent; color: var(--on-primary); }
+.tpl .shot { transition: translate .25s, box-shadow .25s; }
+.tpl a:hover .shot { translate: 0 -6px; box-shadow: 0 22px 44px rgba(15, 23, 42, .18); }
+
+summary { list-style: none; display: flex; align-items: center; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; width: 8px; height: 8px; flex: none; margin-left: auto; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; opacity: .6; transition: rotate .25s; }
+details[open] > summary::after { rotate: 225deg; }
+details::details-content { block-size: 0; overflow: clip; transition: block-size .25s, content-visibility .25s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+
+dialog.confirm { width: min(420px, calc(100vw - 32px)); padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 70px rgba(15, 23, 42, .28); }
+dialog.confirm::backdrop { background: rgba(15, 23, 42, .45); backdrop-filter: blur(3px); }
+dialog.confirm p { margin: 0 0 18px; line-height: 1.5; }
+dialog.confirm form { display: flex; justify-content: flex-end; gap: 10px; }
+dialog.confirm[open] { animation: pop-in .18s ease-out; }
+@keyframes pop-in { from { opacity: 0; translate: 0 8px; scale: .97; } }
+
+.burger { display: none; place-items: center; width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+.mobile-menu { position: fixed; inset: 78px 14px auto auto; margin: 0; min-width: 220px; padding: 8px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 18px 44px rgba(15, 23, 42, .16); }
+.mobile-menu:popover-open { display: grid; gap: 2px; animation: pop-in .18s ease-out; }
+.mobile-menu a { padding: 12px 14px; border-radius: 12px; font-weight: 600; color: var(--ink); }
+.mobile-menu a:hover { background: var(--mist); }
+@media (max-width: 860px) { .burger { display: grid; } .nav { gap: 10px; } .nav .btn.primary { margin-left: auto; } }
+@media (max-width: 680px) { .admin-shell { grid-template-columns: minmax(0, 1fr); } .admin-sidebar { min-width: 0; } }
+.nav .btn { white-space: nowrap; }
