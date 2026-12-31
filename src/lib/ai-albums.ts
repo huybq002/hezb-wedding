@@ -96,6 +96,11 @@ export const aiAlbums = [
     name: { vi: 'Nhật Bản · Shiromuku', en: 'Japan · Shiromuku Vows' },
     description: { vi: 'Kimono cưới shiromuku màu trắng ngà và montsuki hakama, giữa khoảng sân đền gỗ mộc mạc. Ánh sáng tự nhiên và khoảnh khắc sâu lắng.', en: 'Ivory shiromuku and montsuki hakama in a quiet wooden shrine courtyard, with subtle natural light and intimate moments.' },
   },
+  {
+    slug: 'swiss-alpine', photoCount: 15, featured: [1, 3, 12], tone: 'moss',
+    name: { vi: 'Thụy Sĩ · Lời thề giữa Alps', en: 'Switzerland · Alpine Vows' },
+    description: { vi: 'Váy ren màu ngà và vest xám than giữa thung lũng Lauterbrunnen, hồ Brienz và những chalet gỗ. Nhiếp ảnh phóng sự với ánh sáng tự nhiên, chuyển động nhẹ và không khí bình yên của vùng Alps.', en: 'Ivory lace and charcoal tailoring amid the Lauterbrunnen valley, Lake Brienz and timber chalets. A documentary wedding story with natural light and authentic movement in the Swiss Alps.' },
+  },
 ] as const;
 
 export type AiAlbum = (typeof aiAlbums)[number];
