@@ -11,6 +11,7 @@ test('each signature theme has album, families, two events, guestbook and non-pa
   const source=read('templates/'+t.slug+'.portrait.html');
   const out=enrichSignatureInvitation(source);
   assert.equal(signatureDirection(out),t.theme);
+  assert.match(out,/class="inv-extra inv-album-[a-z]+" id="inv-album"/);
   assert.equal((out.match(/class="inv-shot"/g)||[]).length,15);
   for(const id of ['inv-story','inv-album','inv-venue','inv-gifts','inv-guestbook'])assert.ok(out.includes('id="'+id+'"'));
   assert.match(out,/Chưa cấu hình/);assert.doesNotMatch(out,/Gửi lời chúc thử/);
