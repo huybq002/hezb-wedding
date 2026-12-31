@@ -81,6 +81,21 @@ export const aiAlbums = [
     name: { vi: 'Hỷ sắc · Áo dài son', en: 'Heritage · Crimson Silk' },
     description: { vi: 'Áo dài thêu rồng phượng, sắc đỏ son và vàng dưới mái nhà cổ. Vẻ đẹp Việt với chuyển động trẻ trung.', en: 'Dragon and phoenix embroidery, crimson silk and golden lanterns under historic roofs. A joyful Vietnamese heritage story.' },
   },
+  {
+    slug: 'scottish-highland', photoCount: 2, featured: [1, 2], tone: 'moss',
+    name: { vi: 'Scotland · Lời thề vùng cao', en: 'Scotland · Highland Vows' },
+    description: { vi: 'Kilt tartan, áo khoác lễ Highland và váy cưới ren trắng. Khoảnh khắc tự nhiên tại nhà nguyện đá giữa vùng cao Scotland.', en: 'Tartan kilt, Highland formal jacket, and ivory lace wedding dress. Candid moments near a Scottish Highland stone chapel.' },
+  },
+  {
+    slug: 'korean-hanbok', photoCount: 2, featured: [1, 2], tone: 'ruby',
+    name: { vi: 'Hàn Quốc · Hanbok ngày cưới', en: 'Korea · Hanbok Ceremony' },
+    description: { vi: 'Hanbok cưới truyền thống với hwarot thêu hoa và lễ phục chú rể, dưới mái nhà hanok. Chất ảnh phóng sự nhẹ nhàng.', en: 'Traditional embroidered bridal hwarot and groom’s ceremonial attire in a hanok courtyard, captured in a gentle documentary style.' },
+  },
+  {
+    slug: 'japanese-shiromuku', photoCount: 2, featured: [1, 2], tone: 'ink',
+    name: { vi: 'Nhật Bản · Shiromuku', en: 'Japan · Shiromuku Vows' },
+    description: { vi: 'Kimono cưới shiromuku màu trắng ngà và montsuki hakama, giữa khoảng sân đền gỗ mộc mạc. Ánh sáng tự nhiên và khoảnh khắc sâu lắng.', en: 'Ivory shiromuku and montsuki hakama in a quiet wooden shrine courtyard, with subtle natural light and intimate moments.' },
+  },
 ] as const;
 
 export type AiAlbum = (typeof aiAlbums)[number];
