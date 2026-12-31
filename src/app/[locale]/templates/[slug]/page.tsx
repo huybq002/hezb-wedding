@@ -30,12 +30,14 @@ export default async function TemplatePage({ params }: Props) {
   const messages = getMessages(locale);
   const colorNames = messages.colors as Record<string, string>;
   return (
-    <section className="section" style={{ paddingTop: 130 }}>
+    <section className="section template-detail">
       <div className="wrap td">
-        <div>
+        <div className="td-heading">
           <a className="more" href={withLocale(locale, '/templates')}>← {messages.site.backToGallery}</a>
           <h1 className="serif">{template.name}</h1>
           <p className="sub">{[template.category?.name, template.colorLabel ? (colorNames[template.colorLabel] ?? template.colorLabel) : ''].filter(Boolean).join(' · ')}</p>
+        </div>
+        <div className="td-info">
           <div className="ctas">
             <a className="btn primary" href={`${withLocale(locale, '/')}?template=${template.slug}#contact`}>{messages.site.consultThis}</a>
           </div>

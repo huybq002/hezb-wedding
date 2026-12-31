@@ -6,6 +6,7 @@ import { saveTemplate } from '@/lib/actions/templates';
 import type { AdminCategory, AdminTemplate } from '@/lib/queries/admin';
 import { TemplateFrame } from '@/components/site/TemplateFrame';
 import { ImageUploader } from './ImageUploader';
+import { replaceTemplateCover, templateCover } from '@/lib/template-cover';
 import { useFormGuard } from './use-form-guard';
 
 type Labels = {
@@ -20,6 +21,7 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
   const router = useRouter();
   const guard = useFormGuard();
   const [pending, startTransition] = useTransition();
+  const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
   const [slug, setSlug] = useState(template?.slug ?? '');
@@ -34,6 +36,7 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
   const [published, setPublished] = useState(template?.isPublished ?? false);
   const [featured, setFeatured] = useState(template?.isFeatured ?? false);
   const [sortOrder, setSortOrder] = useState(template?.sortOrder ?? 0);
+  const cover = templateCover(portrait) || templateCover(landscape);
   const missing = portrait.trim() === '' || landscape.trim() === '';
 
   function change<T>(setter: (value: T) => void) {
@@ -42,6 +45,7 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (uploading) return;
     setMessage('');
     startTransition(async () => {
       const result = await saveTemplate({
@@ -82,7 +86,14 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
         <div className="form-field"><label htmlFor="tpl-tags">{labels.tags}</label><input id="tpl-tags" value={tags} onChange={(event) => change(setTags)(event.target.value)} aria-describedby="tpl-tags-hint" /><small id="tpl-tags-hint" className="muted">{labels.tagsHint}</small></div>
         <div className="form-field"><label htmlFor="tpl-order">{labels.sortOrder}</label><input id="tpl-order" type="number" min={0} value={sortOrder} onChange={(event) => change(setSortOrder)(Number(event.target.value))} /></div>
       </div>
-      <ImageUploader bucket="wedding-media" label={labels.thumbnail} value={thumbnail} persistedValue={template?.thumbnailUrl ?? ''} onUploaded={change(setThumbnail)} />
+      {cover ? <div className="form-field"><ImageUploader bucket="wedding-media" label="Ảnh bìa thiệp (cả điện thoại và máy tính)" value={cover} persistedValue={templateCover(template?.htmlPortrait ?? '') || templateCover(template?.htmlLandscape ?? '')} onBusyChange={setUploading} cleanupUnsaved={false} pasteAnywhere={false} allowRemove={false} onUploaded={(url) => {
+        if (!url) return;
+        setPortrait((html) => replaceTemplateCover(html, url));
+        setLandscape((html) => replaceTemplateCover(html, url));
+        setThumbnail(url);
+        guard.markDirty();
+      }} /><small>Ảnh mới được áp dụng cho cả hai phiên bản và được lưu khi bấm Lưu.</small></div> : null}
+      <ImageUploader bucket="wedding-media" label={labels.thumbnail} value={thumbnail} persistedValue={template?.thumbnailUrl ?? ''} onUploaded={change(setThumbnail)} onBusyChange={setUploading} pasteAnywhere={!cover} cleanupUnsaved={!cover} />
       {missing ? <p className="admin-note" role="note">{labels.missingOrientation}</p> : null}
       <div className="admin-html">
         <div>
@@ -101,7 +112,7 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
         <label className="admin-check"><input type="checkbox" checked={featured} onChange={(event) => change(setFeatured)(event.target.checked)} />{labels.featured}</label>
       </div>
       <div className="admin-actions">
-        <button className="btn primary" type="submit" disabled={pending}>{pending ? labels.saving : labels.save}</button>
+        <button className="btn primary" type="submit" disabled={pending || uploading}>{pending ? labels.saving : labels.save}</button>
         <button className="btn" type="button" onClick={() => router.push('/admin/templates')}>{labels.cancel}</button>
       </div>
     </form>

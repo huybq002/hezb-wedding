@@ -1,3 +1,4 @@
+import { storageHost } from '@/lib/site-env';
 import type { Locale } from '@/i18n/routing';
 import { getMessages } from '@/lib/i18n';
 import { withLocale } from '@/lib/items';
@@ -19,9 +20,10 @@ export function PopularTemplates({ section, templates, locale }: { section: Site
         </div>
         <TemplateRail
           locale={locale}
+          storageHost={storageHost()}
           labels={{ portrait: messages.site.portrait, landscape: messages.site.landscape, switchLabel: messages.site.frameSwitch, more: messages.site.moreTemplates, views: messages.site.views }}
           moreHref={withLocale(locale, '/templates')}
-          items={templates.map((template) => ({ slug: template.slug, name: template.name, thumbnailUrl: template.thumbnailUrl, views: template.views, href: withLocale(locale, `/templates/${template.slug}`) }))}
+          items={templates.map((template) => ({ slug: template.slug, name: template.name, htmlPortrait: template.tags.includes('photo') ? template.htmlPortrait : null, htmlLandscape: template.tags.includes('photo') ? template.htmlLandscape : null, thumbnailUrl: template.thumbnailUrl, views: template.views, href: withLocale(locale, `/templates/${template.slug}`) }))}
         />
         <ul className="chips">
           {[...categories].map(([slug, name]) => <li key={slug}><a href={`${withLocale(locale, '/templates')}?category=${slug}`}>{name}</a></li>)}

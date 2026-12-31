@@ -18,8 +18,8 @@
     "consultFree": "Nhận tư vấn miễn phí",
     "viewTemplates": "Xem mẫu thiệp",
     "moreTemplates": "Xem thêm mẫu",
-    "portrait": "9:16",
-    "landscape": "16:9",
+    "portrait": "Điện thoại · 9:16",
+    "landscape": "Máy tính · 16:9",
     "frameSwitch": "Chọn khung xem",
     "allCategories": "Tất cả",
     "explore": "Khám phá",
@@ -42,10 +42,11 @@
     "filterColor": "Lọc theo màu",
     "noTemplates": "Chưa có mẫu phù hợp bộ lọc này.",
     "backToGallery": "Tất cả mẫu",
-    "consultThis": "Tư vấn mẫu này",
+    "consultThis": "Chọn mẫu này",
     "scanToOpen": "Quét mã để mở bản xem trước trên điện thoại",
     "noPreview": "Mẫu này chưa có bản xem trước cho khung này.",
-    "likeTemplate": "Thích mẫu này"
+    "likeTemplate": "Thích mẫu này",
+    "allColors": "Tất cả màu"
   },
   "demo": {
     "save": "Thư mời cưới",
@@ -61,7 +62,12 @@
     "gold": "Vàng kim",
     "purple": "Tím",
     "dark": "Tối",
-    "white": "Trắng"
+    "white": "Trắng",
+    "red": "Đỏ",
+    "navy": "Xanh navy",
+    "teal": "Xanh ngọc",
+    "brown": "Nâu",
+    "multi": "Đa sắc"
   },
   "lead": {
     "pageTitle": "Nhận tư vấn miễn phí",

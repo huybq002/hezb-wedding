@@ -1,3 +1,5 @@
+import { TemplatePoster } from './TemplatePoster';
+import { storageHost } from '@/lib/site-env';
 import type { Locale } from '@/i18n/routing';
 import { getMessages } from '@/lib/i18n';
 import { formatCount } from '@/lib/counters';
@@ -12,7 +14,9 @@ export function TemplateGrid({ templates, locale }: { templates: TemplateView[];
         <li key={template.slug} className="tpl">
           <a href={withLocale(locale, `/templates/${template.slug}`)}>
             <div className="shot">
-              {template.thumbnailUrl ? (
+              {template.tags.includes('photo') && template.htmlPortrait ? (
+                <TemplatePoster html={template.htmlPortrait} mode="portrait" storageHost={storageHost()} />
+              ) : template.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={template.thumbnailUrl} alt="" loading="lazy" />
               ) : (
@@ -20,6 +24,7 @@ export function TemplateGrid({ templates, locale }: { templates: TemplateView[];
               )}
             </div>
             <div className="meta"><b>{template.name}</b><span>{formatCount(template.views, locale)} {messages.site.views}</span></div>
+            <span className="template-open">{messages.site.openTemplate} <span aria-hidden="true">→</span></span>
           </a>
         </li>
       ))}

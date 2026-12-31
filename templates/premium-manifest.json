@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "ivory-editorial",
+    "name": {
+      "vi": "Dấu yêu ngà",
+      "en": "Ivory Editorial"
+    },
+    "category": "wedding",
+    "colorLabel": "white",
+    "tags": [
+      "editorial",
+      "elegant",
+      "photo"
+    ],
+    "featured": true,
+    "photo": "/images/templates/ivory.webp",
+    "thumbnailUrl": "/images/templates/ivory.webp"
+  },
+  {
+    "slug": "crimson-heritage",
+    "name": {
+      "vi": "Hỷ duyên",
+      "en": "Crimson Heritage"
+    },
+    "category": "wedding",
+    "colorLabel": "red",
+    "tags": [
+      "traditional",
+      "ao-dai",
+      "photo"
+    ],
+    "featured": true,
+    "photo": "/images/templates/crimson.webp",
+    "thumbnailUrl": "/images/templates/crimson.webp"
+  },
+  {
+    "slug": "garden-vows",
+    "name": {
+      "vi": "Vườn lời thề",
+      "en": "Garden Vows"
+    },
+    "category": "wedding",
+    "colorLabel": "green",
+    "tags": [
+      "garden",
+      "romantic",
+      "photo"
+    ],
+    "featured": true,
+    "photo": "/images/templates/garden.webp",
+    "thumbnailUrl": "/images/templates/garden.webp"
+  },
+  {
+    "slug": "coastal-cinema",
+    "name": {
+      "vi": "Khúc tình biển",
+      "en": "Coastal Cinema"
+    },
+    "category": "wedding",
+    "colorLabel": "blue",
+    "tags": [
+      "beach",
+      "cinematic",
+      "photo"
+    ],
+    "featured": true,
+    "photo": "/images/templates/coast.webp",
+    "thumbnailUrl": "/images/templates/coast.webp"
+  },
+  {
+    "slug": "monochrome-muse",
+    "name": {
+      "vi": "Tình khúc tối giản",
+      "en": "Monochrome Muse"
+    },
+    "category": "wedding",
+    "colorLabel": "dark",
+    "tags": [
+      "minimal",
+      "modern",
+      "photo"
+    ],
+    "featured": false,
+    "photo": "/images/templates/mono.webp",
+    "thumbnailUrl": "/images/templates/mono.webp"
+  },
+  {
+    "slug": "amber-romance",
+    "name": {
+      "vi": "Mùa thương vàng",
+      "en": "Amber Romance"
+    },
+    "category": "wedding",
+    "colorLabel": "gold",
+    "tags": [
+      "vintage",
+      "warm",
+      "photo"
+    ],
+    "featured": false,
+    "photo": "/images/templates/amber.webp",
+    "thumbnailUrl": "/images/templates/amber.webp"
+  }
+]

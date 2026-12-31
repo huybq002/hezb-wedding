@@ -30,18 +30,19 @@ export default async function TemplatesPage({ params, searchParams }: Props) {
   const base = withLocale(locale, '/templates');
   const colorNames = messages.colors as Record<string, string>;
   return (
-    <section className="section" style={{ paddingTop: 130 }}>
+    <section className="section template-gallery">
       <div className="wrap">
         <h1 className="serif">{messages.site.galleryTitle}</h1>
         <p className="sub">{messages.site.gallerySub}</p>
         <nav aria-label={messages.site.filterCategory}>
           <ul className="chips">
-            <li><a href={base} aria-current={!category ? 'page' : undefined}>{messages.site.allCategories}</a></li>
+            <li><a href={color ? `${base}?color=${encodeURIComponent(color)}` : base} aria-current={!category ? 'page' : undefined}>{messages.site.allCategories}</a></li>
             {categories.map((item) => <li key={item.slug}><a href={`${base}?category=${item.slug}${color ? `&color=${color}` : ''}`} aria-current={category === item.slug ? 'page' : undefined}>{item.name}</a></li>)}
           </ul>
         </nav>
         <nav aria-label={messages.site.filterColor}>
           <ul className="chips">
+            <li><a href={category ? `${base}?category=${encodeURIComponent(category)}` : base} aria-current={!color ? 'page' : undefined}>{messages.site.allColors}</a></li>
             {colors.map((item) => <li key={item}><a href={`${base}?color=${item}${category ? `&category=${category}` : ''}`} aria-current={color === item ? 'page' : undefined}>{colorNames[item] ?? item}</a></li>)}
           </ul>
         </nav>
