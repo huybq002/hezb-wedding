@@ -1,9 +1,11 @@
 import { z } from 'zod';
-import { seasonModes, seasonIntensities } from '../seasons.ts';
+import { seasonModes, seasonIntensities, isSeasonImageUrl } from '../seasons.ts';
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit hex colour such as #6D5BF0');
 const localized = z.object({ vi: z.string().max(500), en: z.string().max(500) }).strict();
 const url = z.string().trim().max(500).refine((value) => value === '' || /^https?:[/][/]/.test(value) || value.startsWith('/'), 'Use an https link');
+
+const seasonImage = z.string().trim().max(500).refine((value) => value === '' || isSeasonImageUrl(value), 'Use a valid HTTPS image link or a local path').optional();
 
 export const themeSchema = z.object({
   primary: hex, primaryDeep: hex, accent: hex, ink: hex, muted: hex, bg: hex, surface: hex, ice: hex, mist: hex, blush: hex, onPrimary: hex,
@@ -11,6 +13,7 @@ export const themeSchema = z.object({
   seasonMode: z.enum(seasonModes).optional(),
   seasonIntensity: z.enum(seasonIntensities).optional(),
   seasonPalette: z.boolean().optional(),
+  seasonImages: z.object({ spring: seasonImage, summer: seasonImage, autumn: seasonImage, winter: seasonImage }).strict().optional(),
 }).strict();
 
 export const settingsSchema = z.object({

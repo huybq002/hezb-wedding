@@ -21,3 +21,27 @@ test('existing JSON theme remains compatible; invalid values get safe defaults',
   assert.equal(themeSchema.safeParse({ ...defaultTheme, seasonMode: 'invalid' }).success, false);
   assert.equal(seasonSettings({ seasonMode: 'invalid' } as never).seasonMode, 'auto');
 });
+
+test('each season has a distinct bundled image and image overrides are independent', async () => {
+  const { seasons, defaultSeasonImages, resolveSeasonImage, parseSeasonPreview } = await import('../src/lib/seasons.ts');
+  const theme = { ...defaultTheme, seasonImages: { spring: 'https://example.com/spring.webp', summer: '' } };
+  assert.equal(new Set(Object.values(defaultSeasonImages)).size, 4);
+  for (const season of seasons) {
+    const actual = resolveSeasonImage(season, theme, '/images/normal.webp');
+    assert.equal(actual, season === 'spring' ? theme.seasonImages.spring : defaultSeasonImages[season]);
+    assert.equal(parseSeasonPreview(season), season);
+  }
+  assert.equal(resolveSeasonImage('off', theme, '/images/normal.webp'), '/images/normal.webp');
+  assert.equal(parseSeasonPreview(['spring']), undefined);
+  assert.equal(parseSeasonPreview('unknown'), undefined);
+});
+
+test('season image settings survive database JSON round-trip and reject unsafe URLs', () => {
+  const theme = { ...defaultTheme, seasonMode: 'autumn', seasonImages: { spring: '/images/spring.webp', summer: 'https://example.com/summer.webp', autumn: '', winter: '/images/winter.webp' } };
+  const stored = JSON.parse(JSON.stringify(theme));
+  assert.deepEqual(themeSchema.parse(stored), theme);
+  for (const url of ['javascript:alert(1)', '//example.com/a', 'https://user:pass@example.com/a', 'data:image/png;base64,AA', 'http://example.com/a']) {
+    assert.equal(themeSchema.safeParse({ ...theme, seasonImages: { spring: url } }).success, false);
+  }
+  assert.equal(themeSchema.safeParse({ ...theme, seasonImages: { extra: '/images/a.webp' } }).success, false);
+});

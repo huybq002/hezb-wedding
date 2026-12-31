@@ -254,7 +254,16 @@
         "subtle": "Subtle",
         "standard": "More visible",
         "none": "No motion"
-      }
+      },
+      "seasonalImages": "Four seasonal backgrounds",
+      "seasonalImagesHint": "Select a season, upload a photo or enter its URL. A blank value uses the default AI wedding photo. Save appearance to publish.",
+      "seasonalUpload": "Upload background for this season",
+      "seasonalUrl": "Or HTTPS image URL",
+      "seasonalDefault": "Default image",
+      "seasonalCustom": "Custom image",
+      "seasonalReset": "Restore default image",
+      "seasonalPreviewLink": "Preview saved site for this season",
+      "seasonalImageInvalid": "Invalid image URL. Use HTTPS or a local path."
     },
     "settingsPage": {
       "heroImage": "Hero image",

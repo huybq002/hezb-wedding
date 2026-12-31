@@ -12,7 +12,7 @@ function isEditable(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 }
 
-export function ImageUploader({ bucket, label = 'Image', value = '', persistedValue = '', onUploaded }: { bucket: Bucket; label?: string; value?: string; persistedValue?: string; onUploaded: (url: string) => void }) {
+export function ImageUploader({ bucket, label = 'Image', value = '', persistedValue = '', onUploaded, onBusyChange, cleanupUnsaved = true, pasteAnywhere = true }: { bucket: Bucket; label?: string; value?: string; persistedValue?: string; onUploaded: (url: string) => void; onBusyChange?: (busy: boolean) => void; cleanupUnsaved?: boolean; pasteAnywhere?: boolean }) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
@@ -23,14 +23,15 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
   const upload = useRef<(file: File) => Promise<void>>(async () => undefined);
 
   upload.current = async (file: File) => {
+    if (busy) return;
     setError('');
-    setBusy(true);
+    setBusy(true); onBusyChange?.(true);
     try {
       const previous = valueRef.current;
       const url = await uploadOptimizedImage(bucket, file);
       onUploaded(url);
       const client = getBrowserClient();
-      if (client && previous && previous !== persistedValue) {
+      if (client && cleanupUnsaved && previous && previous !== persistedValue) {
         const previousPaths = storagePathsFromPublicUrls([previous], bucket);
         if (previousPaths.length) {
           const cleanup = await client.storage.from(bucket).remove(previousPaths);
@@ -39,10 +40,11 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
       }
     } catch (uploadError) {
       setError(uploadError instanceof Error ? uploadError.message : 'Không tải được ảnh này.');
-    } finally { setBusy(false); }
+    } finally { setBusy(false); onBusyChange?.(false); }
   };
 
   function pasteSources(event: ClipboardEvent | React.ClipboardEvent): Promise<void> | void {
+    if (busy) return;
     const sources = clipboardImages(event.clipboardData);
     if (!sources.files.length && !sources.urls.length) return;
     event.preventDefault();
@@ -60,30 +62,31 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
       if (isEditable(event.target)) return;
       void pasteSources(event);
     }
+    if (!pasteAnywhere) return;
     document.addEventListener('paste', onPaste);
     return () => document.removeEventListener('paste', onPaste);
-  }, []);
+  }, [pasteAnywhere]);
 
   async function remove() {
-    if (!value) return;
+    if (!value || busy) return;
     const client = getBrowserClient();
-    setBusy(true); setError('');
+    setBusy(true); onBusyChange?.(true); setError('');
     try {
-      if (client && value !== persistedValue) { const paths = storagePathsFromPublicUrls([value], bucket); if (paths.length) { const result = await client.storage.from(bucket).remove(paths); if (result.error) throw new Error(result.error.message); } }
+      if (client && cleanupUnsaved && value !== persistedValue) { const paths = storagePathsFromPublicUrls([value], bucket); if (paths.length) { const result = await client.storage.from(bucket).remove(paths); if (result.error) throw new Error(result.error.message); } }
       onUploaded('');
     } catch (removeError) {
       setError(removeError instanceof Error ? removeError.message : 'Không xoá được ảnh.');
-    } finally { setBusy(false); }
+    } finally { setBusy(false); onBusyChange?.(false); }
   }
 
   function pick(files: FileList | null | undefined) {
     const file = Array.from(files ?? []).find((item) => item.type.startsWith('image/'));
-    if (file) void upload.current(file); else if (files?.length) setError('Chỉ nhận JPEG, PNG, WebP hoặc AVIF.');
+    if (file && !busy) void upload.current(file); else if (files?.length) setError('Chỉ nhận JPEG, PNG, WebP hoặc AVIF.');
   }
 
   return <div className="image-uploader">
     {value ? <div className="image-uploader-preview" style={{ backgroundImage: `url(${value})` }} aria-label="Current uploaded image" role="img" /> : null}
-    <div className="image-uploader-actions"><label htmlFor={inputId}>{label}</label>{value ? <button className="icon-button" type="button" onClick={() => { void remove(); }} aria-label="Remove image" title="Remove image"><Trash2 size={15} /></button> : null}</div>
+    <div className="image-uploader-actions"><label htmlFor={inputId}>{label}</label>{value ? <button className="icon-button" type="button" disabled={busy} onClick={() => { void remove(); }} aria-label="Remove image" title="Remove image"><Trash2 size={15} /></button> : null}</div>
     <div
       className={`image-dropzone${dragging ? ' is-dragging' : ''}${busy ? ' is-busy' : ''}`}
       role="button"

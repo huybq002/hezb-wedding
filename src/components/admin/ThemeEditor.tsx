@@ -4,16 +4,18 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
 import { saveTheme } from '@/lib/actions/settings';
 import { checkTheme } from '@/lib/contrast';
-import { resolveSeason, seasonSettings, seasonModes, seasonSwatches } from '@/lib/seasons';
+import { resolveSeason, seasonSettings, seasonModes, seasonSwatches, seasons, seasonImageSettings, resolveSeasonImage, isSeasonImageUrl } from '@/lib/seasons';
 import type { Season, SeasonIntensity, SeasonMode } from '@/lib/seasons';
 import { SeasonLayer } from '@/components/site/SeasonLayer';
 import { themePresets, themeToCss } from '@/lib/theme';
 import type { ThemeTokens } from '@/types/wedding';
+import { ImageUploader } from './ImageUploader';
 import { useFormGuard } from './use-form-guard';
 
 type Labels = {
   presets: string; colors: Record<string, string>; radius: string; preview: string; previewHeading: string; previewButton: string; previewBody: string;
   seasonTitle: string; seasonHint: string; seasonMode: string; seasonIntensity: string; seasonPalette: string; seasonActive: string; seasonOptions: Record<SeasonMode, string>; seasonDescriptions: Record<SeasonMode, string>; intensityOptions: Record<SeasonIntensity, string>;
+  seasonalImages: string; seasonalImagesHint: string; seasonalUpload: string; seasonalUrl: string; seasonalDefault: string; seasonalCustom: string; seasonalReset: string; seasonalPreviewLink: string; seasonalImageInvalid: string;
   contrastTitle: string; acknowledge: string; save: string; saving: string; saved: string; unsaved: string; pairs: Record<string, string>;
 };
 
@@ -23,13 +25,17 @@ export function ThemeEditor({ initial, labels, heroImageUrl }: { initial: ThemeT
   const router = useRouter();
   const guard = useFormGuard();
   const [pending, startTransition] = useTransition();
-  const [theme, setTheme] = useState<ThemeTokens>({ ...initial, ...seasonSettings(initial) });
+  const [theme, setTheme] = useState<ThemeTokens>({ ...initial, ...seasonSettings(initial), seasonImages: seasonImageSettings(initial) });
+  const [editSeason, setEditSeason] = useState<Season>(resolveSeason(initial.seasonMode) === 'off' ? 'spring' : resolveSeason(initial.seasonMode) as Season);
+  const [uploading, setUploading] = useState(false);
   const [acknowledged, setAcknowledged] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
   const issues = useMemo(() => checkTheme(theme), [theme]);
   const appearance = seasonSettings(theme);
   const activeSeason = resolveSeason(appearance.seasonMode);
+  const customImages = theme.seasonImages ?? {};
+  const invalidImage = seasons.some((season) => !!customImages[season] && !isSeasonImageUrl(customImages[season]));
   const previewCss = themeToCss(theme).replace(':root', '.theme-preview');
 
   function update(patch: Partial<ThemeTokens>) {
@@ -38,8 +44,14 @@ export function ThemeEditor({ initial, labels, heroImageUrl }: { initial: ThemeT
     guard.markDirty();
   }
 
+  function updateImage(season: Season, url: string) {
+    setTheme((current) => ({ ...current, seasonImages: { ...current.seasonImages, [season]: url } }));
+    guard.markDirty();
+  }
+
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (uploading || pending || invalidImage) return;
     setMessage('');
     startTransition(async () => {
       const result = await saveTheme(theme, acknowledged);
@@ -56,7 +68,7 @@ export function ThemeEditor({ initial, labels, heroImageUrl }: { initial: ThemeT
       <section aria-labelledby="preset-title">
         <h2 id="preset-title">{labels.presets}</h2>
         <div className="admin-actions">
-          {themePresets.map((preset) => <button key={preset.id} type="button" className="btn sm" onClick={() => { setTheme({ ...preset.theme, ...appearance }); setAcknowledged(false); guard.markDirty(); }}><span className="swatch" style={{ background: preset.theme.primary }} aria-hidden="true" />{preset.name}</button>)}
+          {themePresets.map((preset) => <button key={preset.id} type="button" className="btn sm" onClick={() => { setTheme({ ...preset.theme, ...appearance, seasonImages: { ...customImages } }); setAcknowledged(false); guard.markDirty(); }}><span className="swatch" style={{ background: preset.theme.primary }} aria-hidden="true" />{preset.name}</button>)}
         </div>
       </section>
       <section className="season-settings" aria-labelledby="season-title">
@@ -85,7 +97,7 @@ export function ThemeEditor({ initial, labels, heroImageUrl }: { initial: ThemeT
         </div>
         <div className="season-preview seasonal-hero" data-season={activeSeason} data-season-palette={appearance.seasonPalette}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={heroImageUrl || '/images/wedding-hero.webp'} alt="" loading="lazy" />
+          <img src={resolveSeasonImage(activeSeason, theme, heroImageUrl)} alt="" loading="lazy" />
           <div className="season-preview-overlay" aria-hidden="true" />
           <SeasonLayer season={activeSeason} intensity={appearance.seasonIntensity} />
           <div className="season-preview-copy">
@@ -94,6 +106,33 @@ export function ThemeEditor({ initial, labels, heroImageUrl }: { initial: ThemeT
             <span className="season-preview-button">{labels.previewButton}</span>
           </div>
         </div>
+      </section>
+      <section className="season-settings" aria-labelledby="season-image-title">
+        <h2 id="season-image-title">{labels.seasonalImages}</h2>
+        <p className="muted">{labels.seasonalImagesHint}</p>
+        <fieldset className="season-image-grid" disabled={uploading || pending}>
+          <legend className="sr-only">{labels.seasonalImages}</legend>
+          {seasons.map((season) => (
+            <button key={season} type="button" className="season-image-card" aria-pressed={editSeason === season} onClick={() => setEditSeason(season)}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={resolveSeasonImage(season, theme, heroImageUrl)} alt="" loading="lazy" />
+              <span><strong>{labels.seasonOptions[season]}</strong><small>{isSeasonImageUrl(customImages[season]) ? labels.seasonalCustom : labels.seasonalDefault}</small></span>
+            </button>
+          ))}
+        </fieldset>
+        <fieldset className="season-image-editor" disabled={pending}>
+          <legend>{labels.seasonOptions[editSeason]}</legend>
+          <ImageUploader key={editSeason} bucket="wedding-media" label={labels.seasonalUpload} value={isSeasonImageUrl(customImages[editSeason]) ? customImages[editSeason] : ''} persistedValue={initial.seasonImages?.[editSeason] ?? ''} onUploaded={(url) => updateImage(editSeason, url)} onBusyChange={setUploading} cleanupUnsaved={false} pasteAnywhere={false} />
+          <div className="form-field">
+            <label htmlFor="season-image-url">{labels.seasonalUrl}</label>
+            <input id="season-image-url" value={customImages[editSeason] ?? ''} onChange={(event) => updateImage(editSeason, event.target.value)} disabled={uploading} placeholder="https://..." />
+          </div>
+          {invalidImage ? <p className="field-error" role="alert">{labels.seasonalImageInvalid}</p> : null}
+          <div className="admin-actions">
+            <button type="button" className="btn sm" disabled={uploading || !customImages[editSeason]} onClick={() => updateImage(editSeason, '')}>{labels.seasonalReset}</button>
+            <a className="btn sm" href={`/vi?previewSeason=${editSeason}`} target="_blank" rel="noreferrer">{labels.seasonalPreviewLink} ↗</a>
+          </div>
+        </fieldset>
       </section>
       <div className="admin-grid">
         {colorKeys.map((key) => (
@@ -126,7 +165,7 @@ export function ThemeEditor({ initial, labels, heroImageUrl }: { initial: ThemeT
           <label className="admin-check"><input type="checkbox" checked={acknowledged} onChange={(event) => setAcknowledged(event.target.checked)} />{labels.acknowledge}</label>
         </div>
       ) : null}
-      <div className="admin-actions"><button className="btn primary" type="submit" disabled={pending || (issues.length > 0 && !acknowledged)}>{pending ? labels.saving : labels.save}</button></div>
+      <div className="admin-actions"><button className="btn primary" type="submit" disabled={pending || uploading || invalidImage || (issues.length > 0 && !acknowledged)}>{pending ? labels.saving : labels.save}</button></div>
     </form>
   );
 }

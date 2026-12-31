@@ -24,8 +24,10 @@ export async function saveTheme(input: unknown, acknowledgedContrast: boolean): 
   }
   const client = await getServerClient();
   if (client) {
-    const { error } = await client.from('wedding_settings').upsert({ id: 1, theme: parsed.data });
+    const { data, error } = await client.from('wedding_settings').upsert({ id: 1, theme: parsed.data }).select('theme').single();
     if (error) return { ok: false, message: error.message };
+    const stored = themeSchema.safeParse(data?.theme);
+    if (!stored.success || JSON.stringify(stored.data) !== JSON.stringify(parsed.data)) return { ok: false, message: 'Saved appearance could not be verified. Reload and try again.' };
   }
   revalidateSite();
   return { ok: true };
