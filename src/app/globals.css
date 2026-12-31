@@ -301,3 +301,32 @@ dialog.confirm[open] { animation: pop-in .18s ease-out; }
 @media (max-width: 860px) { .burger { display: grid; } .nav { gap: 10px; } .nav .btn.primary { margin-left: auto; } }
 @media (max-width: 680px) { .admin-shell { grid-template-columns: minmax(0, 1fr); } .admin-sidebar { min-width: 0; } }
 .nav .btn { white-space: nowrap; }
+
+/* Editorial wedding photography */
+.hero { padding-top: 145px; padding-bottom: 100px; background: radial-gradient(ellipse at 8% 15%, rgba(225, 216, 255, .65), transparent 42%), linear-gradient(125deg, #f9f7f5 0%, #f7f4fb 55%, #efedf8 100%); }
+.hero .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; }
+.hero h1 { letter-spacing: -.035em; }
+.hero .chip { background: rgba(255,255,255,.7); }
+.hero-visual { position: relative; min-width: 0; height: 520px; }
+.hero-photo { position: absolute; inset: 0 0 35px 35px; border-radius: 220px 220px 16px 16px; background: #e7dfd3 url('/images/wedding-garden.webp') 66% center / cover; box-shadow: 0 22px 60px rgba(65, 54, 58, .18); }
+.hero-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.55); }
+.hero-photo-label { position: absolute; top: 24px; left: 0; z-index: 2; padding: 11px 15px; background: rgba(255,255,255,.93); color: #60556c; font-size: 9px; font-weight: 700; letter-spacing: .13em; box-shadow: 0 8px 30px rgba(50,40,50,.1); }
+.hero-photo-label span { margin: 0 5px; color: var(--primary-deep); }
+.hero-devices { position: absolute; z-index: 2; right: -15px; bottom: 0; width: 430px; transform: scale(.58); transform-origin: bottom right; }
+.hero-devices .stage { width: 430px; }
+.why-visual { position: relative; min-height: 470px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 0 25px 75px; }
+.why-photo { position: absolute; inset: 0 45px 0 0; border-radius: 200px 200px 20px 20px; background: #e6d1ca url('/images/wedding-coast.webp') center 40% / cover; box-shadow: 0 20px 50px rgba(65,54,58,.14); }
+.why-visual .rsvp { position: relative; width: min(100%, 300px); background: rgba(255,255,255,.96); }
+@media (max-width: 860px) {
+  .hero .grid { grid-template-columns: 1fr; gap: 42px; }
+  .hero-visual { width: min(100%, 560px); margin: 0 auto; }
+  .why-visual { width: min(100%, 520px); margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  .hero { padding: 125px 0 70px; }
+  .hero-visual { height: 400px; }
+  .hero-photo { inset: 0 0 30px 20px; }
+  .hero-devices { right: -6px; transform: scale(.46); }
+  .why-visual { min-height: 400px; padding-left: 45px; }
+  .why-photo { right: 25px; }
+}
