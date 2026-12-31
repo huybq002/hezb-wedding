@@ -4,26 +4,32 @@ import { useRouter } from 'next/navigation';
 import { useMemo, useState, useTransition } from 'react';
 import { saveTheme } from '@/lib/actions/settings';
 import { checkTheme } from '@/lib/contrast';
+import { resolveSeason, seasonSettings, seasonModes, seasonSwatches } from '@/lib/seasons';
+import type { Season, SeasonIntensity, SeasonMode } from '@/lib/seasons';
+import { SeasonLayer } from '@/components/site/SeasonLayer';
 import { themePresets, themeToCss } from '@/lib/theme';
 import type { ThemeTokens } from '@/types/wedding';
 import { useFormGuard } from './use-form-guard';
 
 type Labels = {
   presets: string; colors: Record<string, string>; radius: string; preview: string; previewHeading: string; previewButton: string; previewBody: string;
+  seasonTitle: string; seasonHint: string; seasonMode: string; seasonIntensity: string; seasonPalette: string; seasonActive: string; seasonOptions: Record<SeasonMode, string>; seasonDescriptions: Record<SeasonMode, string>; intensityOptions: Record<SeasonIntensity, string>;
   contrastTitle: string; acknowledge: string; save: string; saving: string; saved: string; unsaved: string; pairs: Record<string, string>;
 };
 
 const colorKeys = ['primary', 'primaryDeep', 'accent', 'ink', 'muted', 'bg', 'surface', 'ice', 'mist', 'blush', 'onPrimary'] as const;
 
-export function ThemeEditor({ initial, labels }: { initial: ThemeTokens; labels: Labels }) {
+export function ThemeEditor({ initial, labels, heroImageUrl }: { initial: ThemeTokens; labels: Labels; heroImageUrl: string }) {
   const router = useRouter();
   const guard = useFormGuard();
   const [pending, startTransition] = useTransition();
-  const [theme, setTheme] = useState(initial);
+  const [theme, setTheme] = useState<ThemeTokens>({ ...initial, ...seasonSettings(initial) });
   const [acknowledged, setAcknowledged] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
   const issues = useMemo(() => checkTheme(theme), [theme]);
+  const appearance = seasonSettings(theme);
+  const activeSeason = resolveSeason(appearance.seasonMode);
   const previewCss = themeToCss(theme).replace(':root', '.theme-preview');
 
   function update(patch: Partial<ThemeTokens>) {
@@ -50,7 +56,43 @@ export function ThemeEditor({ initial, labels }: { initial: ThemeTokens; labels:
       <section aria-labelledby="preset-title">
         <h2 id="preset-title">{labels.presets}</h2>
         <div className="admin-actions">
-          {themePresets.map((preset) => <button key={preset.id} type="button" className="btn sm" onClick={() => { setTheme(preset.theme); setAcknowledged(false); guard.markDirty(); }}><span className="swatch" style={{ background: preset.theme.primary }} aria-hidden="true" />{preset.name}</button>)}
+          {themePresets.map((preset) => <button key={preset.id} type="button" className="btn sm" onClick={() => { setTheme({ ...preset.theme, ...appearance }); setAcknowledged(false); guard.markDirty(); }}><span className="swatch" style={{ background: preset.theme.primary }} aria-hidden="true" />{preset.name}</button>)}
+        </div>
+      </section>
+      <section className="season-settings" aria-labelledby="season-title">
+        <h2 id="season-title">{labels.seasonTitle}</h2>
+        <p className="muted">{labels.seasonHint}</p>
+        <fieldset className="season-choices">
+          <legend className="sr-only">{labels.seasonMode}</legend>
+          {seasonModes.map((mode) => {
+            const swatch = mode === 'auto' || mode === 'off' ? null : seasonSwatches[mode as Season];
+            return (
+              <label key={mode} className="season-option">
+                <input type="radio" name="season-mode" value={mode} checked={appearance.seasonMode === mode} onChange={() => update({ seasonMode: mode })} />
+                <span className="season-swatch" style={swatch ? { background: `linear-gradient(140deg, ${swatch.light}, ${swatch.dark})` } : undefined} data-mode={mode} aria-hidden="true" />
+                <span><strong>{labels.seasonOptions[mode]}</strong><small>{labels.seasonDescriptions[mode]}</small></span>
+              </label>
+            );
+          })}
+        </fieldset>
+        <div className="admin-grid season-controls">
+          <div className="form-field"><label htmlFor="season-intensity">{labels.seasonIntensity}</label>
+            <select id="season-intensity" value={appearance.seasonIntensity} onChange={(event) => update({ seasonIntensity: event.target.value as SeasonIntensity })} disabled={appearance.seasonMode === 'off'}>
+              {Object.entries(labels.intensityOptions).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+            </select>
+          </div>
+          <label className="admin-check"><input type="checkbox" checked={appearance.seasonPalette} disabled={appearance.seasonMode === 'off'} onChange={(event) => update({ seasonPalette: event.target.checked })} />{labels.seasonPalette}</label>
+        </div>
+        <div className="season-preview seasonal-hero" data-season={activeSeason} data-season-palette={appearance.seasonPalette}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={heroImageUrl || '/images/wedding-hero.webp'} alt="" loading="lazy" />
+          <div className="season-preview-overlay" aria-hidden="true" />
+          <SeasonLayer season={activeSeason} intensity={appearance.seasonIntensity} />
+          <div className="season-preview-copy">
+            <span>{labels.seasonActive}: {labels.seasonOptions[activeSeason]}</span>
+            <h3 className="serif">{labels.previewHeading}</h3>
+            <span className="season-preview-button">{labels.previewButton}</span>
+          </div>
         </div>
       </section>
       <div className="admin-grid">

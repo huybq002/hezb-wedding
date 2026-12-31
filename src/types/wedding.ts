@@ -1,8 +1,9 @@
+import type { SeasonSettings } from '../lib/seasons.ts';
 import type { LocalizedText, Resolved } from '../lib/i18n-content.ts';
 
 export type { LocalizedText };
 
-export type ThemeTokens = {
+export type ThemeTokens = SeasonSettings & {
   primary: string;
   primaryDeep: string;
   accent: string;

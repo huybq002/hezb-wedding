@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { seasonModes, seasonIntensities } from '../seasons.ts';
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit hex colour such as #6D5BF0');
 const localized = z.object({ vi: z.string().max(500), en: z.string().max(500) }).strict();
@@ -7,6 +8,9 @@ const url = z.string().trim().max(500).refine((value) => value === '' || /^https
 export const themeSchema = z.object({
   primary: hex, primaryDeep: hex, accent: hex, ink: hex, muted: hex, bg: hex, surface: hex, ice: hex, mist: hex, blush: hex, onPrimary: hex,
   radius: z.number().int().min(0).max(40),
+  seasonMode: z.enum(seasonModes).optional(),
+  seasonIntensity: z.enum(seasonIntensities).optional(),
+  seasonPalette: z.boolean().optional(),
 }).strict();
 
 export const settingsSchema = z.object({

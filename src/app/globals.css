@@ -370,3 +370,58 @@ dialog.confirm[open] { animation: pop-in .18s ease-out; }
 /* A second full-bleed photo gives the enquiry section its own quieter backdrop. */
 .cta { background: linear-gradient(90deg, #18241dea, #18241db5), url('/images/wedding-garden.webp') center 42% / cover; color: #fff; }
 .cta h2, .cta p { color: #fff; }
+
+/* Seasonal accents are scoped to the banner; brand tokens and content remain unchanged. */
+.seasonal-hero { --season-highlight: #f6e1b7; --season-tint: transparent; }
+.seasonal-hero[data-season="spring"][data-season-palette="true"] { --season-highlight: #fad5df; --season-tint: #743a5429; }
+.seasonal-hero[data-season="summer"][data-season-palette="true"] { --season-highlight: #fff1bb; --season-tint: #6b642c24; }
+.seasonal-hero[data-season="autumn"][data-season-palette="true"] { --season-highlight: #fad1a9; --season-tint: #70412a29; }
+.seasonal-hero[data-season="winter"][data-season-palette="true"] { --season-highlight: #dfedff; --season-tint: #334e7033; }
+.hero.seasonal-hero h1 em, .hero.seasonal-hero .ticks li::before { color: var(--season-highlight); }
+.hero.seasonal-hero .btn.primary { background: var(--season-highlight); }
+.seasonal-hero .hero-overlay::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, var(--season-tint), transparent 72%); }
+.season-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; contain: strict; }
+.season-particle { position: absolute; left: var(--x); top: -16px; width: var(--size); height: var(--size); opacity: .7; animation: seasonal-fall var(--duration) var(--delay) linear infinite; border-radius: 50%; will-change: transform; }
+.season-layer[data-effect="spring"] .season-particle { background: linear-gradient(135deg, #fff0f1, #e995aa); border-radius: 70% 25% 65% 40%; box-shadow: inset 0 0 3px #fff8; }
+.season-layer[data-effect="autumn"] .season-particle { width: calc(var(--size) * 1.3); background: linear-gradient(135deg, #f6bb5d, #9b461c); border-radius: 75% 0 75% 0; }
+.season-layer[data-effect="autumn"] .season-particle:nth-child(3n) { background: linear-gradient(135deg, #f2df9a, #ae642c); }
+.season-layer[data-effect="winter"] .season-particle { width: calc(var(--size) * .52); height: calc(var(--size) * .52); background: #fff; box-shadow: 0 0 5px #d3eaffcf; opacity: .82; }
+.season-layer[data-effect="summer"] .season-particle { top: var(--start); width: calc(var(--size) * .42); height: calc(var(--size) * .42); background: #fff2b2; box-shadow: 0 0 8px 3px #f9d36d99; animation: seasonal-firefly var(--duration) var(--delay) ease-in-out infinite; }
+@keyframes seasonal-fall {
+  0% { transform: translate3d(0,-20px,0) rotate(0); }
+  45% { transform: translate3d(var(--drift),44vh,0) rotate(calc(var(--spin) * .45)); }
+  100% { transform: translate3d(calc(var(--drift) * -.55),115vh,0) rotate(var(--spin)); }
+}
+@keyframes seasonal-firefly {
+  0%, 100% { opacity: 0; transform: translate3d(0,15px,0); }
+  25% { opacity: .8; }
+  50% { opacity: .2; transform: translate3d(var(--drift),-55px,0); }
+  75% { opacity: .9; }
+}
+.season-settings { display: grid; gap: 14px; }
+.season-settings h2, .season-settings p { margin: 0; }
+.season-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); gap: 10px; margin: 0; padding: 0; border: 0; }
+.season-option { position: relative; display: grid; grid-template-columns: 20px 36px 1fr; align-items: center; gap: 9px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 12px; cursor: pointer; }
+.season-option:has(input:checked) { border-color: var(--primary-deep); box-shadow: 0 0 0 1px var(--primary-deep); }
+.season-option input { margin: 0; accent-color: var(--primary-deep); }
+.season-option strong, .season-option small { display: block; line-height: 1.4; }
+.season-option small { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.season-swatch { display: block; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #f9c5d7 0%, #fbdf9f 38%, #e3ab7d 63%, #b2d4ed 100%); }
+.season-swatch[data-mode="off"] { background: linear-gradient(135deg, #edeef1, #a6a9b1); }
+.season-controls { align-items: center; }
+.season-preview { position: relative; isolation: isolate; overflow: hidden; min-height: 240px; height: auto; padding: 30px; display: grid; place-items: center start; border-radius: 18px; background: #242b24; color: white; }
+.season-preview img, .season-preview-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.season-preview img { object-fit: cover; object-position: 65% 42%; }
+.season-preview-overlay { background: linear-gradient(90deg, #121a16d9, #121a1638), var(--season-tint); }
+.season-preview-copy { position: relative; z-index: 2; max-width: min(70%, 380px); }
+.season-preview-copy > span:first-child { color: #fff; font-size: 12px; font-weight: 600; }
+.season-preview-copy h3 { font-size: clamp(24px, 4vw, 37px); line-height: 1.13; margin: 15px 0; color: var(--season-highlight); }
+.season-preview-button { display: inline-block; padding: 8px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; background: var(--season-highlight); color: #302b24; }
+.season-preview .season-particle { animation-name: seasonal-preview-fall; }
+.season-preview .season-layer[data-effect="summer"] .season-particle { animation-name: seasonal-firefly; }
+@keyframes seasonal-preview-fall { from { transform: translateY(-20px) rotate(0); } to { transform: translate(var(--drift),300px) rotate(var(--spin)); } }
+@media (max-width: 600px) {
+  .season-layer .season-particle:nth-child(n+19) { display: none; }
+  .season-preview { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .season-layer { display: none; } }

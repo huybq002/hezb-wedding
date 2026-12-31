@@ -1,6 +1,8 @@
 import type { Locale } from '@/i18n/routing';
 import { getMessages } from '@/lib/i18n';
 import { payloadsOf } from '@/lib/items';
+import { resolveSeason, seasonSettings } from '@/lib/seasons';
+import { SeasonLayer } from '../SeasonLayer';
 import { storageHost } from '@/lib/site-env';
 import type { SiteSection, SiteSettings, TemplateView } from '@/types/wedding';
 import { DeviceFrames } from '../DeviceFrames';
@@ -10,12 +12,15 @@ import { RichTitle } from '../RichTitle';
 export function Hero({ section, settings, locale, featured }: { section: SiteSection; settings: SiteSettings; locale: Locale; featured?: TemplateView }) {
   const messages = getMessages(locale);
   const points = payloadsOf(section, 'hero_point');
+  const appearance = seasonSettings(settings.theme);
+  const season = resolveSeason(appearance.seasonMode);
   return (
-    <header className="hero" id={section.key}>
+    <header className="hero seasonal-hero" id={section.key} data-season={season} data-season-palette={appearance.seasonPalette}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="hero-backdrop" src={settings.heroImageUrl || "/images/wedding-hero.webp"} alt="" fetchPriority="high" />
       <div className="hero-overlay" aria-hidden="true" />
-      {settings.heartsEnabled ? <HeartsLayer /> : null}
+      {season === 'off' && settings.heartsEnabled ? <HeartsLayer /> : null}
+      <SeasonLayer season={season} intensity={appearance.seasonIntensity} />
       <div className="wrap grid">
         <div className="hero-copy">
           {section.eyebrow ? <span className="chip">♥ {section.eyebrow}</span> : null}

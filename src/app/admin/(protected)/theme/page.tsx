@@ -10,7 +10,7 @@ export default async function AdminThemePage() {
   return (
     <>
       <div className="admin-topline"><div><p className="eyebrow">{labels.site}</p><h1>{labels.nav.theme}</h1></div></div>
-      <ThemeEditor initial={settings.theme} labels={labels.themePage} />
+      <ThemeEditor initial={settings.theme} labels={labels.themePage} heroImageUrl={settings.heroImageUrl} />
     </>
   );
 }
