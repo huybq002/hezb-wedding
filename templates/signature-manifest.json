@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "ivory-editorial",
+    "name": {
+      "vi": "Love Issue",
+      "en": "Love Issue"
+    },
+    "category": "wedding",
+    "colorLabel": "white",
+    "photo": "/images/templates/ivory.webp",
+    "thumbnailUrl": "/images/templates/ivory.webp",
+    "theme": "editorial",
+    "style": "fashion magazine",
+    "tags": [
+      "photo",
+      "signature",
+      "editorial"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "crimson-heritage",
+    "name": {
+      "vi": "Hỷ duyên Pop",
+      "en": "Crimson Pop"
+    },
+    "category": "wedding",
+    "colorLabel": "red",
+    "photo": "/images/templates/crimson.webp",
+    "thumbnailUrl": "/images/templates/crimson.webp",
+    "theme": "heritage",
+    "style": "lễ cưới Việt",
+    "tags": [
+      "photo",
+      "signature",
+      "heritage"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "garden-vows",
+    "name": {
+      "vi": "Nhật ký khu vườn",
+      "en": "Garden Journal"
+    },
+    "category": "wedding",
+    "colorLabel": "green",
+    "photo": "/images/templates/garden.webp",
+    "thumbnailUrl": "/images/templates/garden.webp",
+    "theme": "journal",
+    "style": "scrapbook",
+    "tags": [
+      "photo",
+      "signature",
+      "journal"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "coastal-cinema",
+    "name": {
+      "vi": "Chuyện tình điện ảnh",
+      "en": "Coastal Cinema"
+    },
+    "category": "wedding",
+    "colorLabel": "blue",
+    "photo": "/images/templates/coast.webp",
+    "thumbnailUrl": "/images/templates/coast.webp",
+    "theme": "cinema",
+    "style": "film",
+    "tags": [
+      "photo",
+      "signature",
+      "cinema"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "monochrome-muse",
+    "name": {
+      "vi": "Modern Muse",
+      "en": "Modern Muse"
+    },
+    "category": "wedding",
+    "colorLabel": "dark",
+    "photo": "/images/templates/mono.webp",
+    "thumbnailUrl": "/images/templates/mono.webp",
+    "theme": "modern",
+    "style": "typography",
+    "tags": [
+      "photo",
+      "signature",
+      "modern"
+    ],
+    "featured": true
+  },
+  {
+    "slug": "amber-romance",
+    "name": {
+      "vi": "Bưu thiếp tình yêu",
+      "en": "Love Postcard"
+    },
+    "category": "wedding",
+    "colorLabel": "gold",
+    "photo": "/images/templates/amber.webp",
+    "thumbnailUrl": "/images/templates/amber.webp",
+    "theme": "postcard",
+    "style": "travel postcard",
+    "tags": [
+      "photo",
+      "signature",
+      "postcard"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "vinyl-love",
+    "name": {
+      "vi": "Love on Record",
+      "en": "Love on Record"
+    },
+    "category": "wedding",
+    "colorLabel": "purple",
+    "photo": "/images/templates/vinyl.webp",
+    "thumbnailUrl": "/images/templates/vinyl.webp",
+    "theme": "vinyl",
+    "style": "record artwork",
+    "tags": [
+      "photo",
+      "signature",
+      "vinyl"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "passport-to-us",
+    "name": {
+      "vi": "Passport to Us",
+      "en": "Passport to Us"
+    },
+    "category": "wedding",
+    "colorLabel": "teal",
+    "photo": "/images/templates/passport.webp",
+    "thumbnailUrl": "/images/templates/passport.webp",
+    "theme": "passport",
+    "style": "travel passport",
+    "tags": [
+      "photo",
+      "signature",
+      "passport"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "frost-glass",
+    "name": {
+      "vi": "Kính băng",
+      "en": "Frosted Glass"
+    },
+    "category": "wedding",
+    "colorLabel": "blue",
+    "photo": "/images/templates/frost.webp",
+    "thumbnailUrl": "/images/templates/frost.webp",
+    "theme": "frost",
+    "style": "winter glass",
+    "tags": [
+      "photo",
+      "signature",
+      "frost"
+    ],
+    "featured": false
+  },
+  {
+    "slug": "bloom-pop",
+    "name": {
+      "vi": "Hạnh phúc bùng nổ",
+      "en": "Bloom Pop"
+    },
+    "category": "wedding",
+    "colorLabel": "pink",
+    "photo": "/images/templates/pop.webp",
+    "thumbnailUrl": "/images/templates/pop.webp",
+    "theme": "pop",
+    "style": "colourful pop",
+    "tags": [
+      "photo",
+      "signature",
+      "pop"
+    ],
+    "featured": false
+  }
+]
