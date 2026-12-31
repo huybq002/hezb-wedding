@@ -254,7 +254,16 @@
         "subtle": "Nhẹ nhàng",
         "standard": "Nổi bật",
         "none": "Không chuyển động"
-      }
+      },
+      "seasonalImages": "Ảnh nền bốn mùa",
+      "seasonalImagesHint": "Chọn ảnh theo từng mùa, tải trực tiếp hoặc nhập đường dẫn. Để trống sẽ dùng ảnh cưới AI mặc định. Lưu giao diện để áp dụng cho website.",
+      "seasonalUpload": "Tải ảnh nền mùa này",
+      "seasonalUrl": "Hoặc đường dẫn ảnh HTTPS",
+      "seasonalDefault": "Ảnh mặc định",
+      "seasonalCustom": "Ảnh riêng",
+      "seasonalReset": "Khôi phục ảnh mặc định",
+      "seasonalPreviewLink": "Xem trang đã lưu theo mùa",
+      "seasonalImageInvalid": "Đường dẫn ảnh không hợp lệ. Dùng HTTPS hoặc đường dẫn nội bộ."
     },
     "settingsPage": {
       "heroImage": "Ảnh phần đầu trang",

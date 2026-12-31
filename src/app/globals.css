@@ -425,3 +425,13 @@ dialog.confirm[open] { animation: pop-in .18s ease-out; }
   .season-preview { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .season-layer { display: none; } }
+
+/* Four distinct photo choices with one focused uploader. */
+.season-image-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 12px; padding: 0; margin: 0; border: 0; }
+.season-image-card { background: var(--surface); color: var(--ink); font: inherit; text-align: left; border: 1px solid var(--line); border-radius: 13px; padding: 0; overflow: hidden; cursor: pointer; }
+.season-image-card[aria-pressed="true"] { border-color: var(--primary-deep); box-shadow: 0 0 0 2px var(--primary-deep); }
+.season-image-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.season-image-card span { display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 10px; }
+.season-image-card small { font-size: 11px; color: var(--muted); }
+.season-image-editor { display: grid; gap: 14px; border: 1px solid var(--line); padding: 16px; border-radius: 14px; margin: 0; min-width: 0; }
+.season-image-editor legend { font-weight: 700; padding: 0 6px; }
