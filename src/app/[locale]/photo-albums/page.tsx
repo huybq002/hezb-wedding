@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AiAlbumPhotos } from '@/components/site/AiAlbumPhotos';
 import { isLocale } from '@/i18n/routing';
-import { aiAlbums, albumImage } from '@/lib/ai-albums';
+import { aiAlbums, albumImage, totalAiAlbumPhotos } from '@/lib/ai-albums';
 import { getMessages } from '@/lib/i18n';
 import { withLocale } from '@/lib/items';
 import { buildMetadata } from '@/lib/seo';
@@ -36,7 +36,7 @@ export default async function AiAlbumPage({ params }: Props) {
         </div>
       </header>
       <section className="wrap ai-album-collection" id="bo-anh" aria-label={copy.examples}>
-        <p className="ai-sample-label"><Camera size={16} aria-hidden="true" />{copy.samples}</p>
+        <p className="ai-sample-label"><Camera size={16} aria-hidden="true" />{copy.samples.replace('{albums}', String(aiAlbums.length)).replace('{photos}', String(totalAiAlbumPhotos))}</p>
         {aiAlbums.map((album, index) => (
           <article className="ai-collection-item" data-tone={album.tone} key={album.slug} id={album.slug}>
             <div className="ai-collection-heading">
@@ -46,7 +46,7 @@ export default async function AiAlbumPage({ params }: Props) {
               </div>
               <a className="btn ai-style-link" href={`${contact}?album=${album.slug}`}>{copy.choose} <ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
-            <AiAlbumPhotos slug={album.slug} label={album.name[locale]} featured={album.featured} browse={copy.openPhotos} close={copy.closePhotos} previous={copy.previous} next={copy.next} position={copy.position} eager={index === 0} />
+            <AiAlbumPhotos slug={album.slug} label={album.name[locale]} featured={album.featured} photoCount={album.photoCount} browse={copy.openPhotos.replace('{count}', String(album.photoCount))} close={copy.closePhotos} previous={copy.previous} next={copy.next} position={copy.position} eager={index === 0} />
           </article>
         ))}
       </section>

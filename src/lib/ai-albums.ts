@@ -3,6 +3,7 @@ import type { Locale } from '../i18n/routing.ts';
 export const aiAlbums = [
   {
     slug: 'saigon',
+    photoCount: 20,
     featured: [1, 7, 19],
     tone: 'ruby',
     name: { vi: 'Sài Gòn qua cuộn film', en: 'Saigon on Film' },
@@ -13,6 +14,7 @@ export const aiAlbums = [
   },
   {
     slug: 'dalat',
+    photoCount: 20,
     featured: [1, 7, 19],
     tone: 'moss',
     name: { vi: 'Đà Lạt trong sương', en: 'Da Lat in the Mist' },
@@ -23,6 +25,7 @@ export const aiAlbums = [
   },
   {
     slug: 'coast',
+    photoCount: 20,
     featured: [1, 7, 19],
     tone: 'coast',
     name: { vi: 'Biển lúc chạng vạng', en: 'Coast at Blue Hour' },
@@ -33,6 +36,7 @@ export const aiAlbums = [
   },
   {
     slug: 'studio',
+    photoCount: 20,
     featured: [1, 7, 15],
     tone: 'ink',
     name: { vi: 'Studio đen trắng', en: 'Monochrome Studio' },
@@ -43,6 +47,7 @@ export const aiAlbums = [
   },
   {
     slug: 'picnic',
+    photoCount: 20,
     featured: [1, 7, 19],
     tone: 'peach',
     name: { vi: 'Hẹn nhau ở đồng hoa', en: 'Meet Me in the Meadow' },
@@ -51,10 +56,36 @@ export const aiAlbums = [
       en: 'A short bridal dress, pastel suit, and a wildflower picnic. Bright colours frame moments of walking, laughing, and leaning in.',
     },
   },
+  {
+    slug: 'spring-garden', photoCount: 3, featured: [1, 2, 3], tone: 'peach',
+    name: { vi: 'Xuân · Garden Reverie', en: 'Spring · Garden Reverie' },
+    description: { vi: 'Vườn hoa trắng, váy ren và vest màu kem. Ánh sáng trong trẻo, chân dung gần gũi.', en: 'White blossoms, lace and a cream suit. Bright daylight and intimate portraits.' },
+  },
+  {
+    slug: 'summer-villa', photoCount: 5, featured: [1, 4, 5], tone: 'coast',
+    name: { vi: 'Hạ · Riviera Romance', en: 'Summer · Riviera Romance' },
+    description: { vi: 'Bờ biển, kiến trúc Địa Trung Hải và nắng chiều vàng. Không khí nghỉ dưỡng phóng khoáng.', en: 'Seaside architecture, golden-hour light and relaxed Riviera romance.' },
+  },
+  {
+    slug: 'autumn-silk', photoCount: 7, featured: [1, 3, 5], tone: 'ruby',
+    name: { vi: 'Thu · Amber Poetry', en: 'Autumn · Amber Poetry' },
+    description: { vi: 'Ánh đồng hổ phách, lá thu và những khung hình điện ảnh.', en: 'Amber light, autumn leaves, and cinematic portraits.' },
+  },
+  {
+    slug: 'winter-noir', photoCount: 6, featured: [1, 5, 6], tone: 'ink',
+    name: { vi: 'Đông · Snow & Noir', en: 'Winter · Snow & Noir' },
+    description: { vi: 'Tuyết trắng, tuxedo đen và váy cưới ánh ngà. Từ chân dung đến điệu nhảy dưới ánh đèn.', en: 'White snow, black tuxedo and ivory dress. Portraits and dancing beneath winter lights.' },
+  },
+  {
+    slug: 'heritage-crimson', photoCount: 3, featured: [1, 2, 3], tone: 'ruby',
+    name: { vi: 'Hỷ sắc · Áo dài son', en: 'Heritage · Crimson Silk' },
+    description: { vi: 'Áo dài thêu rồng phượng, sắc đỏ son và vàng dưới mái nhà cổ. Vẻ đẹp Việt với chuyển động trẻ trung.', en: 'Dragon and phoenix embroidery, crimson silk and golden lanterns under historic roofs. A joyful Vietnamese heritage story.' },
+  },
 ] as const;
 
 export type AiAlbum = (typeof aiAlbums)[number];
-export const aiAlbumPhotoCount = 20;
+export const totalAiAlbumPhotos = aiAlbums.reduce((sum, album) => sum + album.photoCount, 0);
+export const seasonalGallery = { spring: "picnic", summer: "coast", autumn: "saigon", winter: "dalat" } as const;
 export const albumImage = (slug: AiAlbum['slug'], shot = 1) => `/images/ai-albums/${slug}/${String(shot).padStart(2, '0')}.webp`;
 
 export function albumInquiry(locale: Locale, slug: string | null, service: string | null): string {

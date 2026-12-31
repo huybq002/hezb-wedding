@@ -6,7 +6,7 @@ import { withLocale } from '@/lib/items';
 
 export function AiAlbumPromo({ locale }: { locale: Locale }) {
   const copy = getMessages(locale).aiAlbums;
-  const albums = [aiAlbums[0], aiAlbums[3], aiAlbums[4]];
+  const albums = [aiAlbums[0], aiAlbums[5], aiAlbums[8]];
   return (
     <section className="section ai-promo" aria-labelledby="ai-promo-title">
       <div className="wrap ai-promo-grid">

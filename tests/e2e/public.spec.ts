@@ -86,7 +86,7 @@ test('wedding albums offer 20 photos and carry the chosen style into consultatio
   await expect(page).toHaveURL(/\/vi\/photo-albums$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Album ảnh cưới');
   const albums = page.locator('.ai-collection-item');
-  await expect(albums).toHaveCount(5);
+  await expect(albums).toHaveCount(10);
   const first = albums.first();
   await first.getByRole('button', { name: 'Xem đủ 20 ảnh' }).click();
   const dialog = first.getByRole('dialog');

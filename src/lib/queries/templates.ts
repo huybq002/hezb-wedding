@@ -2,6 +2,8 @@ import type { Locale } from '../../i18n/routing.ts';
 import { fixtureCategories, fixtureTemplates, type RawTemplate } from '../fixtures/templates.ts';
 import { pickLocale, type LocalizedText } from '../i18n-content.ts';
 import { getPublicClient } from '../supabase/public.ts';
+import { getSiteContent } from './site.ts';
+import { setSystemSeason } from '../invitation-season.ts';
 import type { TemplateView } from '../../types/wedding.ts';
 
 export type TemplateFilter = { categorySlug?: string; colorLabel?: string };
@@ -53,19 +55,22 @@ export async function listTemplates(filter: TemplateFilter = {}, locale: Locale 
       return toView(raw, new Map(category ? [[category.slug, category.name]] : []), locale);
     });
   }
-  return (views ?? fixtureViews(locale)).filter((template) =>
+  const site=await getSiteContent(locale);
+  return (views ?? fixtureViews(locale)).map(t=>({...t,htmlPortrait:setSystemSeason(t.htmlPortrait,site.settings.theme.seasonMode),htmlLandscape:setSystemSeason(t.htmlLandscape,site.settings.theme.seasonMode)})).filter((template) =>
     (!filter.categorySlug || template.category?.slug === filter.categorySlug) &&
     (!filter.colorLabel || template.colorLabel === filter.colorLabel));
 }
 
 export async function getTemplate(slug: string, locale: Locale = 'vi'): Promise<TemplateView | null> {
   const client = getPublicClient();
-  if (!client) return fixtureViews(locale).find((template) => template.slug === slug) ?? null;
+  const site=await getSiteContent(locale);
+  const seasonal=(t:TemplateView)=>({...t,htmlPortrait:setSystemSeason(t.htmlPortrait,site.settings.theme.seasonMode),htmlLandscape:setSystemSeason(t.htmlLandscape,site.settings.theme.seasonMode)});
+  if (!client) { const t=fixtureViews(locale).find((template) => template.slug === slug);return t?seasonal(t):null; }
   const { data, error } = await client.from('wedding_templates').select(columns).eq('slug', slug).eq('is_published', true).maybeSingle();
   if (error) throw new Error(`wedding template query failed: ${error.message}`);
   if (!data) return null;
   const { raw, category } = fromRow(data as unknown as TemplateRow);
-  return toView(raw, new Map(category ? [[category.slug, category.name]] : []), locale);
+  return seasonal(toView(raw, new Map(category ? [[category.slug, category.name]] : []), locale));
 }
 
 export async function listCategories(locale: Locale = 'vi'): Promise<{ slug: string; name: string }[]> {
