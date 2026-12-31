@@ -22,3 +22,10 @@ test('a product with an icon outside the fixed list is rejected', () => {
 test('rsvp rows only accept known statuses', () => {
   assert.throws(() => parseItemPayload('rsvp_row', { guest: loc('A'), status: 'maybe', note: loc('') }));
 });
+
+test('numeric VND prices accept whole nonnegative amounts and preserve quote-only plans', () => {
+  const base = { name: loc('Gói'), price: loc('Liên hệ'), duration: loc(''), features: [], highlighted: false, badge: loc('') };
+  assert.equal(parseItemPayload('plan', { ...base, amountVnd: 299000, priceFrom: true }).amountVnd, 299000);
+  assert.equal(parseItemPayload('plan', { ...base, amountVnd: null }).amountVnd, null);
+  for (const amountVnd of [-1, 1.5, '299000']) assert.throws(() => parseItemPayload('plan', { ...base, amountVnd }));
+});

@@ -12,9 +12,12 @@ export function Hero({ section, settings, locale, featured }: { section: SiteSec
   const points = payloadsOf(section, 'hero_point');
   return (
     <header className="hero" id={section.key}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="hero-backdrop" src={settings.heroImageUrl || "/images/wedding-hero.webp"} alt="" fetchPriority="high" />
+      <div className="hero-overlay" aria-hidden="true" />
       {settings.heartsEnabled ? <HeartsLayer /> : null}
       <div className="wrap grid">
-        <div>
+        <div className="hero-copy">
           {section.eyebrow ? <span className="chip">♥ {section.eyebrow}</span> : null}
           <h1 className="serif"><RichTitle text={section.title} /></h1>
           <p className="lead">{section.subtitle}</p>
@@ -25,9 +28,7 @@ export function Hero({ section, settings, locale, featured }: { section: SiteSec
           <ul className="ticks">{points.map((point, index) => <li key={index}>{point.text}</li>)}</ul>
         </div>
         <div className="hero-visual">
-          <div className="hero-photo" aria-hidden="true" />
-          <div className="hero-photo-label" aria-hidden="true">HEZB WEDDING <span>✦</span> A LITTLE LOVE STORY</div>
-          <div className="hero-devices"><DeviceFrames mode="portrait" portrait={featured?.htmlPortrait} landscape={featured?.htmlLandscape} storageHost={storageHost()} locale={locale} showEnvelope={settings.envelopeEnabled} heroImageUrl={settings.heroImageUrl} /></div>
+          <div className="hero-devices"><DeviceFrames mode="portrait" portrait={featured?.htmlPortrait} landscape={featured?.htmlLandscape} storageHost={storageHost()} locale={locale} showEnvelope={settings.envelopeEnabled} /></div>
         </div>
       </div>
     </header>

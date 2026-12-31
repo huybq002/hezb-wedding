@@ -27,13 +27,13 @@ export type ItemIcon =
 
 export type ItemPayloadRaw =
   | { kind: 'hero_point'; text: LocalizedText }
-  | { kind: 'product'; title: LocalizedText; body: LocalizedText; icon: ItemIcon; link: string; badge: LocalizedText }
+  | { kind: 'product'; title: LocalizedText; body: LocalizedText; icon: ItemIcon; link: string; badge: LocalizedText; imageUrl?: string }
   | { kind: 'step'; title: LocalizedText; body: LocalizedText; icon: ItemIcon; tagLabel: LocalizedText }
   | { kind: 'why'; title: LocalizedText; body: LocalizedText; icon: ItemIcon }
   | { kind: 'rsvp_row'; guest: LocalizedText; status: 'ok' | 'wait' | 'no'; note: LocalizedText }
   | { kind: 'testimonial'; name: LocalizedText; quote: LocalizedText; avatarUrl: string }
   | { kind: 'faq'; question: LocalizedText; answer: LocalizedText }
-  | { kind: 'plan'; name: LocalizedText; price: LocalizedText; duration: LocalizedText; features: LocalizedText[]; highlighted: boolean; badge: LocalizedText };
+  | { kind: 'plan'; name: LocalizedText; price: LocalizedText; amountVnd?: number | null; priceFrom?: boolean; duration: LocalizedText; features: LocalizedText[]; highlighted: boolean; badge: LocalizedText };
 
 /** Payload as stored in jsonb: the `kind` discriminator lives on the item, not inside the payload. */
 export type StoredPayload<K extends ItemKind = ItemKind> = K extends ItemKind ? Omit<Extract<ItemPayloadRaw, { kind: K }>, 'kind'> : never;

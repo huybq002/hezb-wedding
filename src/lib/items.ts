@@ -16,3 +16,8 @@ export function withLocale(locale: Locale, href: string): string {
 export function otherLocale(locale: Locale): Locale {
   return locale === 'vi' ? 'en' : 'vi';
 }
+
+/** Global navigation anchors always target the homepage, even on a template detail page. */
+export function withHomeLocale(locale: Locale, href: string): string {
+  return href.startsWith('#') ? `/${locale}${href}` : withLocale(locale, href);
+}
