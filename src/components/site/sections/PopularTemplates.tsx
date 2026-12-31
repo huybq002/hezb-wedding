@@ -11,19 +11,18 @@ export function PopularTemplates({ section, templates, locale }: { section: Site
   const categories = new Map<string, string>();
   for (const template of templates) if (template.category) categories.set(template.category.slug, template.category.name);
   return (
-    <section className="section band" id="templates" aria-labelledby={`${section.key}-title`}>
+    <section className="section featured-templates" id="templates" aria-labelledby={`${section.key}-title`}>
       <div className="wrap">
         <div>
           {section.eyebrow ? <span className="eyebrow">♥ {section.eyebrow}</span> : null}
           <h2 id={`${section.key}-title`} className="serif"><RichTitle text={section.title} /></h2>
-          <p className="sub">{section.subtitle}</p>
         </div>
         <TemplateRail
           locale={locale}
           storageHost={storageHost()}
-          labels={{ portrait: messages.site.portrait, landscape: messages.site.landscape, switchLabel: messages.site.frameSwitch, more: messages.site.moreTemplates, views: messages.site.views }}
+          labels={{ more: messages.site.moreTemplates, views: messages.site.views, previous: messages.site.previousTemplates, next: messages.site.nextTemplates, gallery: messages.site.featuredTemplates, range: messages.site.templateRange }}
           moreHref={withLocale(locale, '/templates')}
-          items={templates.map((template) => ({ slug: template.slug, name: template.name, htmlPortrait: (template.tags.includes('photo') || !template.thumbnailUrl) ? template.htmlPortrait : null, htmlLandscape: (template.tags.includes('photo') || !template.thumbnailUrl) ? template.htmlLandscape : null, thumbnailUrl: template.thumbnailUrl, views: template.views, href: withLocale(locale, `/templates/${template.slug}`) }))}
+          items={templates.map((template) => ({ slug: template.slug, name: template.name, htmlPortrait: (template.tags.includes('photo') || !template.thumbnailUrl) ? template.htmlPortrait : null, thumbnailUrl: template.thumbnailUrl, views: template.views, href: withLocale(locale, `/templates/${template.slug}`) }))}
         />
         <ul className="chips">
           {[...categories].map(([slug, name]) => <li key={slug}><a href={`${withLocale(locale, '/templates')}?category=${slug}`}>{name}</a></li>)}

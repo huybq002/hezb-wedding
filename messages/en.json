@@ -10,6 +10,7 @@
     "description": "Online wedding invitations with an opening envelope, music, countdown and RSVP. Hezb Wedding designs yours from start to finish."
   },
   "nav": {
+    "home": "Home",
     "main": "Main menu",
     "footer": "Footer"
   },
@@ -17,6 +18,10 @@
     "consult": "Get advice",
     "consultFree": "Get free advice",
     "viewTemplates": "Browse templates",
+    "previousTemplates": "Previous templates",
+    "nextTemplates": "Next templates",
+    "featuredTemplates": "Featured invitations",
+    "templateRange": "{visible} of {total} templates",
     "moreTemplates": "More templates",
     "portrait": "Mobile · 9:16",
     "landscape": "Desktop · 16:9",
@@ -47,6 +52,25 @@
     "noPreview": "This template has no preview for this frame.",
     "likeTemplate": "Like this template",
     "allColors": "All colours"
+  },
+  "aiAlbums": {
+    "nav": "Wedding albums",
+    "title": "Wedding photo albums",
+    "intro": "Start with one clear portrait of each of you. Choose the style, outfits and setting for your wedding album.",
+    "promoTitle": "Two faces, five styles",
+    "promoIntro": "From Saigon áo dài to a black-and-white studio, explore five sample wedding albums with 20 photos each.",
+    "browse": "Explore five sample albums",
+    "advice": "Discuss your wedding album",
+    "choose": "Ask about this style",
+    "examples": "Sample albums",
+    "samples": "5 sample albums · 20 photos each",
+    "process": "How do I send photos?",
+    "processBody": "Choose a style and request a consultation. Hezb will contact you to collect two separate, well-lit portraits, one of each person, with both people’s consent.",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "position": "Photo {current} of {total}",
+    "openPhotos": "View all 20 photos",
+    "closePhotos": "Close album"
   },
   "demo": {
     "save": "Wedding invitation",

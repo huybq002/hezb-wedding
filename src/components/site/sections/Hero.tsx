@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import type { Locale } from '@/i18n/routing';
 import { getMessages } from '@/lib/i18n';
 import { payloadsOf } from '@/lib/items';
@@ -28,7 +29,7 @@ export function Hero({ section, settings, locale, featured, previewSeason }: { s
           <h1 className="serif"><RichTitle text={section.title} /></h1>
           <p className="lead">{section.subtitle}</p>
           <div className="ctas">
-            <a className="btn primary" href="#contact">{messages.site.consultFree} →</a>
+            <a className="btn primary" href="#contact">{messages.site.consultFree} <ArrowRight size={17} aria-hidden="true" /></a>
             <a className="btn" href="#templates">{messages.site.viewTemplates}</a>
           </div>
           <ul className="ticks">{points.map((point, index) => <li key={index}>{point.text}</li>)}</ul>

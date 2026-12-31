@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
+import { albumInquiry } from '@/lib/ai-albums';
 import { submitLead } from '@/lib/actions/lead';
 import { getMessages } from '@/lib/i18n';
 import { leadSchema, type LeadInput } from '@/lib/validators/lead';
@@ -26,7 +27,7 @@ export function LeadForm({ locale, templates }: LeadFormProps) {
   const { register, handleSubmit, reset, formState: { errors } } = useForm<LeadInput>({
     resolver: zodResolver(leadSchema),
     defaultValues: {
-      name: '', contact: '', weddingDate: '', message: '', website: '', locale, templateSlug: initialTemplate,
+      name: '', contact: '', weddingDate: '', message: albumInquiry(locale, searchParams.get('album'), searchParams.get('service')), website: '', locale, templateSlug: initialTemplate,
       utmSource: searchParams.get('utm_source') ?? '', utmMedium: searchParams.get('utm_medium') ?? '', utmCampaign: searchParams.get('utm_campaign') ?? '',
     },
   });

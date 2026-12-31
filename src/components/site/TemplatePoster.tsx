@@ -5,7 +5,7 @@ import { buildSrcdoc, FRAMES, scaleToFit, type FrameMode } from '@/lib/template-
 import { siteUrl } from '@/lib/site-env';
 
 /** Non-interactive, lazy preview of the real invitation: no script or navigation. */
-export function TemplatePoster({ html, mode, storageHost }: { html: string; mode: FrameMode; storageHost: string }) {
+export function TemplatePoster({ html, mode, storageHost, thumbnailUrl }: { html: string; mode: FrameMode; storageHost: string; thumbnailUrl?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const frame = FRAMES[mode];
@@ -19,7 +19,9 @@ export function TemplatePoster({ html, mode, storageHost }: { html: string; mode
     return () => observer.disconnect();
   }, [frame.width]);
   return <div ref={box} className="template-poster" aria-hidden="true">
-    {scale > 0 ? <iframe title="Invitation cover" sandbox="" scrolling="no" loading="lazy" tabIndex={-1} srcDoc={buildSrcdoc(html, storageHost, siteUrl())}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    {thumbnailUrl ? <img src={thumbnailUrl} alt="" loading="lazy" /> : null}
+    {scale > 0 ? <iframe title="Invitation cover" sandbox="" loading="lazy" tabIndex={-1} srcDoc={buildSrcdoc(html, storageHost, siteUrl(), 'poster')}
       style={{ width: frame.width, height: frame.height, transform: `scale(${scale})` }} /> : null}
   </div>;
 }

@@ -22,9 +22,12 @@ export function renderAlbumChapters(theme:string, urls:string[], demo:boolean):s
     const title=titles[chapter%titles.length];
     const shots=urls.slice(start,start+3).map((url,j)=>{
       const n=start+j+1;
-      return `<button class="inv-shot" type="button" aria-label="Mở ảnh cưới ${n}"><img loading="lazy" decoding="async" src="${esc(url)}" alt="${demo?'Ảnh cưới minh họa AI':'Ảnh cưới'} ${n}"><span class="inv-shot-caption"><span>${String(n).padStart(2,'0')}</span><span aria-hidden="true">↗</span></span></button>`;
+      return `<button class="inv-shot" type="button" aria-label="Mở ảnh cưới ${n}"><img loading="lazy" decoding="async" src="${esc(url)}" alt="${demo?'Ảnh cưới minh họa':'Ảnh cưới'} ${n}"><span class="inv-shot-caption"><span>${String(n).padStart(2,'0')}</span><span class="inv-icon inv-icon-expand" aria-hidden="true"></span></span></button>`;
     }).join('');
-    groups.push(`<div class="inv-album-chapter" data-chapter="${chapter+1}"><div class="inv-chapter-title"><h3>${esc(title)}</h3><small>${String(start+1).padStart(2,'0')}–${String(Math.min(start+3,urls.length)).padStart(2,'0')}</small></div><div class="inv-chapter-photos">${shots}</div></div>`);
+    const railControls = theme === 'cinema' && urls.length - start > 1
+      ? `<div class="inv-film-controls" role="group" aria-label="Điều khiển dải ảnh"><button type="button" aria-label="Ảnh trước" aria-controls="inv-film-${chapter}" data-inv-film-step="-1"><span class="inv-icon inv-icon-prev" aria-hidden="true"></span></button><output>1 / ${Math.min(3, urls.length - start)}</output><button type="button" aria-label="Ảnh tiếp theo" aria-controls="inv-film-${chapter}" data-inv-film-step="1"><span class="inv-icon inv-icon-next" aria-hidden="true"></span></button></div>`
+      : '';
+    groups.push(`<div class="inv-album-chapter" data-chapter="${chapter+1}"><div class="inv-chapter-title"><h3>${esc(title)}</h3><small>${String(start+1).padStart(2,'0')}–${String(Math.min(start+3,urls.length)).padStart(2,'0')}</small></div><div class="inv-chapter-photos" id="inv-film-${chapter}">${shots}</div>${railControls}</div>`);
   }
   return groups.join('');
 }
@@ -144,7 +147,11 @@ export const designerCss=`
  .cover{padding:20px 16px;min-height:100svh}
  .post,.passport{padding:15px 13px}
  .movie,.frost{min-height:100svh}
- .inv-album-filmstrip .inv-chapter-photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:6px}.inv-album-filmstrip .inv-chapter-photos .inv-shot{flex:0 0 78%;scroll-snap-align:start}
+ .inv-album-filmstrip .inv-album-chapter:has(.inv-film-controls) .inv-chapter-photos{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:0;overscroll-behavior-x:contain}
+ .inv-album-filmstrip .inv-chapter-photos::-webkit-scrollbar{display:none}
+ .inv-album-filmstrip .inv-album-chapter:has(.inv-film-controls) .inv-shot{flex:0 0 100%;max-width:none;scroll-snap-align:start}
+ .inv-album-filmstrip .inv-album-chapter:has(.inv-film-controls) .inv-shot:focus-visible{outline-offset:-4px}
+ .inv-album-filmstrip .inv-film-controls[data-ready]{display:flex}
  .inv-album-contact .inv-chapter-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
  .inv-album-contact .inv-album-chapter:nth-child(even) .inv-chapter-photos .inv-shot:first-child{grid-column:auto!important}
  .inv-album-contact .inv-album-chapter:nth-child(even) .inv-chapter-photos .inv-shot:last-child{grid-column:1/-1!important}
@@ -197,5 +204,60 @@ export const designerCss=`
  .frost .frost-image{height:clamp(220px,37svh,275px)}
  .magazine .feature-photo img{height:clamp(225px,42svh,295px)}
 }
+.inv-icon{display:inline-block;position:relative;flex:none;width:15px;height:15px;color:inherit}
+.inv-icon-next::before,.inv-icon-prev::before,.inv-icon-expand::before{content:"";position:absolute;top:4px;right:3px;width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.inv-icon-prev{transform:rotate(180deg)}
+.inv-icon-expand::before{top:2px;right:2px;transform:none}
+.inv-icon-expand::after{content:"";position:absolute;inset:6px 1px auto 3px;border-top:1.5px solid currentColor;transform:rotate(-45deg)}
+.cover .go [aria-hidden="true"]{display:inline-block;position:relative;width:12px;height:12px;font-size:0;vertical-align:middle}
+.cover .go [aria-hidden="true"]::before{content:"";position:absolute;top:1px;right:1px;width:7px;height:7px;border:solid currentColor;border-width:1.5px 1.5px 0 0}
+.cover .go [aria-hidden="true"]::after{content:"";position:absolute;inset:5px 1px auto 1px;border-top:1.5px solid currentColor;transform:rotate(-45deg)}
+.inv-film-controls{display:none;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.inv-film-controls button,.inv-controls button{display:inline-grid;place-items:center;min-width:44px;min-height:44px;border-radius:999px;border:1px solid color-mix(in srgb,currentColor 40%,transparent);background:var(--button);color:var(--buttonText);padding:0 13px}
+.inv-film-controls button[aria-disabled=true]{opacity:.6;cursor:default}
+.inv-film-controls output,.inv-controls strong{font:600 12px/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.inv-lightbox{width:min(calc(100% - 20px),860px);max-height:calc(100% - 16px);background:#241e2c;border:1px solid #f8ede96e;border-radius:18px;padding:8px;scrollbar-width:none;touch-action:pan-y}
+.inv-lightbox img{max-height:min(72dvh,710px);border-radius:9px}
+.inv-lightbox::backdrop{background:#16121be6;backdrop-filter:blur(5px)}
+.inv-controls{justify-content:center;gap:10px}
+.inv-controls button{background:#f4e9e4;color:#30243b}
+.inv-controls .inv-close{margin-left:0}
+.inv-controls button:focus-visible{outline-color:#fff}
+.inv-extra-nav button,.inv-venue button,.inv-form button{border-radius:100px}
+.inv-extra-nav button:hover,.inv-extra-nav button:focus-visible{background:var(--button);color:var(--buttonText)}
+.inv-extra .inv-extras-title{position:relative}
+.inv-extra .inv-extras-title::after{content:"";display:block;position:absolute;bottom:-4px;left:0;width:7px;height:7px;border:1px solid currentColor;background:var(--bg);transform:rotate(45deg)}
+#inv-story,#inv-venue,#inv-gifts,#inv-guestbook{background:radial-gradient(ellipse at 92% 2%,color-mix(in srgb,var(--ink) 9%,transparent),transparent 62%);border-radius:12px}
+.inv-thanks::before{content:"";display:block;width:30px;height:30px;margin:0 auto 18px;border:4px double currentColor;border-radius:50%;opacity:.65}
 @media(prefers-reduced-motion:reduce){.inv-chapter-photos{scroll-behavior:auto!important}}
+`;
+
+export const stationeryCss = `
+:root { --inv-detail: color-mix(in srgb, var(--ink) 44%, transparent); }
+.cover { isolation: isolate; }
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: clamp(6px, 1.2vw, 16px);
+  z-index: 5;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor,currentColor) left top/20px 1px,
+    linear-gradient(currentColor,currentColor) left top/1px 20px,
+    linear-gradient(currentColor,currentColor) right bottom/20px 1px,
+    linear-gradient(currentColor,currentColor) right bottom/1px 20px;
+  background-repeat: no-repeat;
+  opacity: .36;
+}
+.cover .go { box-shadow: 0 4px 0 color-mix(in srgb, var(--ink) 16%, transparent); transition: box-shadow .2s, translate .2s; }
+.cover .go:hover { translate: 0 -2px; box-shadow: 0 6px 0 color-mix(in srgb, var(--ink) 20%, transparent); }
+#inv-story .inv-milestone, #inv-venue .inv-venue, #inv-gifts .inv-venue {
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--ink) 8%, transparent), transparent 65%);
+}
+#inv-story .inv-milestone::before { content:""; display:block; width:19px; height:5px; margin-bottom:9px; border-block:1px solid var(--inv-detail); }
+#inv-guestbook .inv-form { border-top: 1px solid var(--inv-detail); padding-top: 14px; }
+.inv-thanks { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ink) 9%, transparent), transparent 67%); }
+.inv-thanks::before { width:34px; height:34px; border-radius:44% 44% 50% 50%; transform:rotate(-12deg); }
+@media(prefers-reduced-motion:reduce){.cover .go{transition:none}.cover .go:hover{translate:none}}
 `;
