@@ -25,7 +25,7 @@ function cspMeta(storageHost: string, siteOrigin?: string): string {
   let assets = '';
   try {
     const url = new URL(siteOrigin ?? '');
-    if (url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))) assets = ` ${url.origin}/images/templates/`;
+    if (url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))) assets = ` ${url.origin}/images/templates/ ${url.origin}/images/ai-albums/`;
   } catch { /* No site assets when the origin is missing. */ }
   const policy = [
     "default-src 'none'",
@@ -42,9 +42,9 @@ function cspMeta(storageHost: string, siteOrigin?: string): string {
 }
 
 /** Builds the iframe srcdoc: sanitised HTML with the CSP meta as the first element of head. */
-export function buildSrcdoc(html: string, storageHost: string, siteOrigin?: string, presentation: 'interactive' | 'poster' = 'interactive'): string {
+export function buildSrcdoc(html: string, storageHost: string, siteOrigin?: string, presentation: 'interactive' | 'poster' = 'interactive', options:{opening?:boolean}={}): string {
   // Drop comments first so a commented-out <head> cannot capture the CSP; match <head> exactly, never <header>.
-  const clean = sanitizeTemplateHtml(enrichSignatureInvitation(html, presentation === 'poster')).replace(/<!--[\s\S]*?-->/g, '');
+  const clean = sanitizeTemplateHtml(enrichSignatureInvitation(html, presentation === 'poster',options)).replace(/<!--[\s\S]*?-->/g, '');
   const meta = cspMeta(storageHost, siteOrigin);
   const styles = '<style>html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}'
     + (presentation === 'poster' ? 'html,body{overflow:hidden!important}' : '')

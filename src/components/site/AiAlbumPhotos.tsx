@@ -2,11 +2,12 @@
 
 import { ArrowLeft, ArrowRight, Images, Maximize2, X } from 'lucide-react';
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
-import { aiAlbumPhotoCount, albumImage, type AiAlbum } from '@/lib/ai-albums';
+import { albumImage, type AiAlbum } from '@/lib/ai-albums';
 
 type Props = {
   slug: AiAlbum['slug'];
   label: string;
+  photoCount: number;
   featured: readonly number[];
   previous: string;
   next: string;
@@ -16,12 +17,12 @@ type Props = {
   eager?: boolean;
 };
 
-export function AiAlbumPhotos({ slug, label, featured, previous, next, position, browse, close, eager }: Props) {
+export function AiAlbumPhotos({ slug, label, photoCount, featured, previous, next, position, browse, close, eager }: Props) {
   const [active, setActive] = useState(1);
   const dialog = useRef<HTMLDialogElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const dialogId = useId();
-  const imageLabel = (shot: number) => `${label} · ${position.replace('{current}', String(shot)).replace('{total}', String(aiAlbumPhotoCount))}`;
+  const imageLabel = (shot: number) => `${label} · ${position.replace('{current}', String(shot)).replace('{total}', String(photoCount))}`;
 
   function open(shot: number) {
     setActive(shot);
@@ -29,7 +30,7 @@ export function AiAlbumPhotos({ slug, label, featured, previous, next, position,
   }
 
   function move(direction: -1 | 1) {
-    setActive((shot) => (shot - 1 + direction + aiAlbumPhotoCount) % aiAlbumPhotoCount + 1);
+    setActive((shot) => (shot - 1 + direction + photoCount) % photoCount + 1);
   }
 
   function keys(event: KeyboardEvent) {
@@ -38,7 +39,8 @@ export function AiAlbumPhotos({ slug, label, featured, previous, next, position,
     move(event.key === 'ArrowRight' ? 1 : -1);
   }
 
-  const thumbnailStart = Math.max(1, Math.min(active - 2, aiAlbumPhotoCount - 4));
+  const thumbnailCount = Math.min(5, photoCount);
+  const thumbnailStart = Math.max(1, Math.min(active - 2, photoCount - thumbnailCount + 1));
   return (
     <div className="ai-album-gallery">
       <div className="ai-album-photos">
@@ -75,11 +77,11 @@ export function AiAlbumPhotos({ slug, label, featured, previous, next, position,
           </div>
           <div className="ai-lightbox-controls">
             <button className="slider-button" type="button" onClick={() => move(-1)} aria-label={previous}><ArrowLeft aria-hidden="true" /></button>
-            <span role="status">{position.replace('{current}', String(active)).replace('{total}', String(aiAlbumPhotoCount))}</span>
+            <span role="status">{position.replace('{current}', String(active)).replace('{total}', String(photoCount))}</span>
             <button className="slider-button" type="button" onClick={() => move(1)} aria-label={next}><ArrowRight aria-hidden="true" /></button>
           </div>
           <div className="ai-lightbox-thumbs">
-            {Array.from({ length: 5 }, (_, index) => thumbnailStart + index).map((shot) => (
+            {Array.from({ length: thumbnailCount }, (_, index) => thumbnailStart + index).map((shot) => (
               <button className="ai-lightbox-thumb" key={shot} type="button" aria-label={imageLabel(shot)} aria-pressed={shot === active} onClick={() => setActive(shot)}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={albumImage(slug, shot)} alt="" loading="lazy" decoding="async" />

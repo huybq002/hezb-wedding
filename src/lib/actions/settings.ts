@@ -10,6 +10,7 @@ export type MutationResult = { ok: true } | { ok: false; message: string };
 
 function revalidateSite() {
   revalidatePath('/[locale]', 'layout');
+  revalidatePath('/preview/[slug]', 'page');
   revalidatePath('/admin/theme');
   revalidatePath('/admin/settings');
 }

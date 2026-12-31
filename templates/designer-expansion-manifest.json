@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "noir-luxe",
+    "name": {
+      "vi": "Noir Luxe · Tiệc cưới thượng lưu",
+      "en": "Noir Luxe"
+    },
+    "theme": "luxury",
+    "colorLabel": "gold",
+    "photo": "/images/templates/mono.webp"
+  },
+  {
+    "slug": "seoul-white",
+    "name": {
+      "vi": "Seoul White · Hàn Quốc tối giản",
+      "en": "Seoul White"
+    },
+    "theme": "korean",
+    "colorLabel": "white",
+    "photo": "/images/templates/garden.webp"
+  },
+  {
+    "slug": "son-mai",
+    "name": {
+      "vi": "Sơn Mai · Hỷ sự Việt",
+      "en": "Son Mai"
+    },
+    "theme": "vietnamese",
+    "colorLabel": "red",
+    "photo": "/images/templates/crimson.webp"
+  }
+]

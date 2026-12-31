@@ -22,7 +22,7 @@ export default async function InvitationPreview({ params, searchParams }: Props)
         <a className="invitation-back" href={withLocale(locale, `/templates/${template.slug}`)}><ArrowLeft size={17} aria-hidden="true" />{locale === 'vi' ? 'Quay lại mẫu' : 'Back to template'}</a>
         <span>{template.name}</span>
       </div>
-      <InvitationFullFrame slug={template.slug} name={template.name} srcDoc={buildSrcdoc(html, storageHost(), siteUrl())} />
+      <InvitationFullFrame slug={template.slug} name={template.name} srcDoc={buildSrcdoc(html, storageHost(), siteUrl(),'interactive',{opening:true})} />
     </main>
   );
 }

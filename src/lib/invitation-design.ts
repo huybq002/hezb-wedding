@@ -9,6 +9,9 @@ const chapterTitles: Record<string, [string, string, string, string, string]> = 
   vinyl: ['Album cover', 'Side A · Track 01–03', 'Side A · Encore', 'Side B · Track 01–03', 'Bonus tracks'],
   passport: ['Điểm khởi hành', 'Destination 01 · Together', 'Destination 02 · Love', 'Destination 03 · Forever', 'Souvenirs'],
   frost: ['Ánh sáng đầu tiên', 'Trong veo', 'Một khoảnh khắc', 'Dịu dàng bên nhau', 'Lưu giữ mãi'],
+  luxury: ['Cover story','The first look','A private moment','The fine details','Final portrait'],
+  korean: ['Một ngày dịu dàng','Ánh sáng trắng','Bên cạnh nhau','Những điều nhỏ bé','Khép lại'],
+  vietnamese: ['Trăm năm','Duyên lành','Hỷ phục','Hai ta','Viên mãn'],
   pop: ['The big reveal!', 'Hey, love!', 'Better together', 'Party of two', 'Happy ending!'],
 };
 const esc=(s:string)=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');

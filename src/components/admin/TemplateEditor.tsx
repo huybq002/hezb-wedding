@@ -8,8 +8,11 @@ import { TemplateFrame } from '@/components/site/TemplateFrame';
 import { uploadOptimizedImage } from './use-inline-images';
 import { ImageUploader } from './ImageUploader';
 import { replaceTemplateCover, templateCover } from '@/lib/template-cover';
-import { readInvitationOptions, writeInvitationOptions, type InvitationOptions, type InvitationSeason, type InvitationProfile } from '@/lib/invitation-options';
+import { readInvitationOptions, writeInvitationOptions, type InvitationOptions, type InvitationSeason, type InvitationProfile, type InvitationFont, type AlbumLayout } from '@/lib/invitation-options';
 import { signatureDirection } from '@/lib/invitation-extras';
+import { aiAlbums, type AiAlbum } from '@/lib/ai-albums';
+import { setSystemSeason } from '@/lib/invitation-season';
+import type { SeasonMode } from '@/lib/seasons';
 import { useFormGuard } from './use-form-guard';
 
 type Labels = {
@@ -18,12 +21,13 @@ type Labels = {
   published: string; featured: string; sortOrder: string; save: string; saving: string; saved: string; unsaved: string; cancel: string; noPreview: string;
 };
 
-type Props = { template: AdminTemplate | null; categories: AdminCategory[]; colors: Record<string, string>; storageHost: string; labels: Labels };
+type Props = { template: AdminTemplate | null; categories: AdminCategory[]; colors: Record<string, string>; storageHost: string; labels: Labels; systemSeason?: SeasonMode };
 
-export function TemplateEditor({ template, categories, colors, storageHost, labels }: Props) {
+export function TemplateEditor({ template, categories, colors, storageHost, labels, systemSeason='auto' }: Props) {
   const router = useRouter();
   const guard = useFormGuard();
   const [pending, startTransition] = useTransition();
+  const [dragIndex,setDragIndex]=useState<number|null>(null);
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState('');
   const [failed, setFailed] = useState(false);
@@ -45,6 +49,14 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
   function updateOptions(patch:Partial<InvitationOptions>){
     const next={...options,...patch};
     setPortrait(html=>writeInvitationOptions(html,next));setLandscape(html=>writeInvitationOptions(html,next));guard.markDirty();
+  }
+  function reorderAlbum(from:number,to:number){
+    if(from===to||from<0||to<0||from>=options.albumUrls.length||to>=options.albumUrls.length)return;
+    const urls=[...options.albumUrls];const [photo]=urls.splice(from,1);urls.splice(to,0,photo);updateOptions({albumUrls:urls});
+  }
+  function focusCover(e:React.PointerEvent<HTMLDivElement>){
+    const rect=e.currentTarget.getBoundingClientRect();
+    updateOptions({coverX:Math.max(0,Math.min(100,Math.round((e.clientX-rect.left)/rect.width*100))),coverY:Math.max(0,Math.min(100,Math.round((e.clientY-rect.top)/rect.height*100)))});
   }
   async function uploadAlbum(files:FileList|null){
     if(!files?.length||uploading)return;
@@ -120,10 +132,14 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
         <div className="form-field"><label htmlFor="profile-thanks">Lời cảm ơn</label><textarea id="profile-thanks" rows={3} value={options.profile.thanks} onChange={e=>updateOptions({profile:{...options.profile,thanks:e.target.value}})}/></div>
         <h2>Ảnh cưới &amp; mừng cưới</h2>
         <div className="admin-grid">
-          <div className="form-field"><label htmlFor="album-season">Bộ album 4 mùa</label><select id="album-season" value={options.season} onChange={e=>updateOptions({season:e.target.value as InvitationSeason|'',albumUrls:[],useAlbumCover:!!e.target.value})}><option value="">Tự chọn theo phong cách</option><option value="spring">Xuân</option><option value="summer">Hạ</option><option value="autumn">Thu</option><option value="winter">Đông</option></select></div>
+          <div className="form-field"><label htmlFor="gallery-album">Bộ ảnh thư viện</label><select id="gallery-album" value={options.galleryAlbum??""} onChange={e=>updateOptions({galleryAlbum:(e.target.value||undefined) as AiAlbum["slug"]|undefined,albumUrls:[]})}><option value="">Tự động theo mùa hệ thống</option>{aiAlbums.map(a=><option key={a.slug} value={a.slug}>{a.name.vi} · {a.photoCount} ảnh</option>)}</select><small>Chọn một concept ảnh riêng để dùng ảnh bìa và album đồng nhất.</small></div><div className="form-field"><label htmlFor="album-season">Bộ album 4 mùa</label><select id="album-season" value={options.season} onChange={e=>updateOptions({season:e.target.value as InvitationSeason|'',galleryAlbum:undefined,albumUrls:[]})}><option value="">Theo mùa hệ thống</option><option value="spring">Xuân (khi hệ thống tắt mùa)</option><option value="summer">Hạ (khi hệ thống tắt mùa)</option><option value="autumn">Thu (khi hệ thống tắt mùa)</option><option value="winter">Đông (khi hệ thống tắt mùa)</option></select><small>Album AI ưu tiên mùa đang bật tại Cài đặt giao diện. Album khách hàng không bị thay đổi.</small></div>
+          <div className="form-field"><label htmlFor="album-layout">Bố cục album</label><select id="album-layout" value={options.albumLayout??'concept'} onChange={e=>updateOptions({albumLayout:e.target.value as AlbumLayout})}><option value="concept">Theo concept</option><option value="feature">Ảnh chủ đạo / editorial</option><option value="mosaic">Mosaic</option><option value="filmstrip">Thước phim</option><option value="polaroids">Polaroid</option><option value="contact">Contact sheet</option></select></div>
+          <div className="form-field"><label htmlFor="inv-font">Phong cách font chữ</label><select id="inv-font" value={options.fontStyle??'concept'} onChange={e=>updateOptions({fontStyle:e.target.value as InvitationFont})}><option value="concept">Nguyên bản concept</option><option value="serif">Serif thanh lịch</option><option value="sans">Sans hiện đại</option><option value="mono">Monospace sáng tạo</option></select></div>
+          <label className="admin-check"><input type="checkbox" checked={options.openingEffect!==false} onChange={e=>updateOptions({openingEffect:e.target.checked})}/>Hiệu ứng mở thiệp theo concept</label>
           <div className="form-field"><label htmlFor="cover-x">Căn ngang ảnh bìa · {options.coverX}%</label><input id="cover-x" type="range" min="0" max="100" value={options.coverX} onChange={e=>updateOptions({coverX:Number(e.target.value)})}/><label htmlFor="cover-y">Căn dọc · {options.coverY}%</label><input id="cover-y" type="range" min="0" max="100" value={options.coverY} onChange={e=>updateOptions({coverY:Number(e.target.value)})}/></div>
         </div>
-        <div className="form-field"><label htmlFor="custom-album">Hoặc tải album ảnh khách hàng (tối đa 30 ảnh, thay bộ mẫu)</label><input id="custom-album" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple disabled={uploading} onChange={e=>void uploadAlbum(e.target.files)}/>{options.albumUrls.length>0?<><p>{options.albumUrls.length} ảnh đã chọn</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(70px,1fr))',gap:6}}>{options.albumUrls.map((url,i)=><div key={url}><div style={{aspectRatio:'1',backgroundImage:`url(${url})`,backgroundSize:'contain',backgroundPosition:'center',backgroundRepeat:'no-repeat'}}/><button className="btn" type="button" onClick={()=>updateOptions({albumUrls:options.albumUrls.filter((_,idx)=>idx!==i)})}>Xóa</button></div>)}</div><button className="btn" type="button" onClick={()=>updateOptions({albumUrls:[]})}>Dùng album AI</button></>:null}</div>
+        {cover?<div className="form-field"><label>Chạm hoặc kéo điểm lấy nét trên ảnh bìa</label><div role="img" aria-label="Vùng điều chỉnh điểm lấy nét ảnh bìa" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);focusCover(e)}} onPointerMove={e=>{if(e.buttons===1)focusCover(e)}} style={{position:'relative',width:'min(100%,320px)',aspectRatio:'4/3',backgroundImage:`url(${cover})`,backgroundSize:'cover',backgroundPosition:'center',touchAction:'none',cursor:'crosshair',borderRadius:10}}><span aria-hidden="true" style={{position:'absolute',left:options.coverX+'%',top:options.coverY+'%',transform:'translate(-50%,-50%)',width:24,height:24,border:'3px solid white',borderRadius:'50%',boxShadow:'0 0 0 2px #111'}}/></div></div>:null}
+        <div className="form-field"><label htmlFor="custom-album">Hoặc tải album ảnh khách hàng (tối đa 30 ảnh, thay bộ mẫu)</label><input id="custom-album" type="file" accept="image/png,image/jpeg,image/webp,image/avif" multiple disabled={uploading} onChange={e=>void uploadAlbum(e.target.files)}/>{options.albumUrls.length>0?<><p>{options.albumUrls.length} ảnh đã chọn</p><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(70px,1fr))',gap:6}}>{options.albumUrls.map((url,i)=><div key={url+'-'+i} draggable onDragStart={()=>setDragIndex(i)} onDragOver={e=>e.preventDefault()} onDragEnd={()=>setDragIndex(null)} onDrop={e=>{e.preventDefault();if(dragIndex!==null)reorderAlbum(dragIndex,i);setDragIndex(null)}} style={{cursor:'grab'}}><div style={{aspectRatio:'1',backgroundImage:`url(${url})`,backgroundSize:'contain',backgroundPosition:'center',backgroundRepeat:'no-repeat'}}/><button className="btn" type="button" onClick={()=>updateOptions({albumUrls:options.albumUrls.filter((_,idx)=>idx!==i)})}>Xóa</button><div style={{display:'flex',gap:4}}><button className="btn" type="button" aria-label={'Đưa ảnh '+(i+1)+' lên trước'} disabled={i===0} onClick={()=>reorderAlbum(i,i-1)}>←</button><button className="btn" type="button" aria-label={'Đưa ảnh '+(i+1)+' xuống sau'} disabled={i===options.albumUrls.length-1} onClick={()=>reorderAlbum(i,i+1)}>→</button></div></div>)}</div><button className="btn" type="button" onClick={()=>updateOptions({albumUrls:[]})}>Dùng album AI</button></>:null}</div>
         <label className="admin-check"><input type="checkbox" checked={options.useAlbumCover} onChange={e=>updateOptions({useAlbumCover:e.target.checked})}/>Dùng ảnh đầu album làm ảnh bìa thiệp</label>
         <p>Chỉ tải mã QR nhận tiền đã được cô dâu/chú rể xác nhận. Thiệp mẫu chưa có tài khoản mặc định.</p>
         <div className="admin-grid">
@@ -137,12 +153,12 @@ export function TemplateEditor({ template, categories, colors, storageHost, labe
         <div>
           <div className="form-field"><label htmlFor="tpl-portrait">{labels.htmlPortrait}</label><textarea id="tpl-portrait" rows={14} spellCheck={false} value={portrait} onChange={(event) => change(setPortrait)(event.target.value)} /></div>
           <p className="eyebrow">{labels.previewPortrait}</p>
-          <div className="ft-phone"><TemplateFrame html={portrait.trim() === '' ? null : portrait} mode="portrait" storageHost={storageHost} title={labels.previewPortrait} noPreviewLabel={labels.noPreview} /></div>
+          <div className="ft-phone"><TemplateFrame html={setSystemSeason(portrait.trim() === '' ? null : portrait,systemSeason)} mode="portrait" storageHost={storageHost} title={labels.previewPortrait} noPreviewLabel={labels.noPreview} /></div>
         </div>
         <div>
           <div className="form-field"><label htmlFor="tpl-landscape">{labels.htmlLandscape}</label><textarea id="tpl-landscape" rows={14} spellCheck={false} value={landscape} onChange={(event) => change(setLandscape)(event.target.value)} /></div>
           <p className="eyebrow">{labels.previewLandscape}</p>
-          <div className="ft-laptop"><TemplateFrame html={landscape.trim() === '' ? null : landscape} mode="landscape" storageHost={storageHost} title={labels.previewLandscape} noPreviewLabel={labels.noPreview} /></div>
+          <div className="ft-laptop"><TemplateFrame html={setSystemSeason(landscape.trim() === '' ? null : landscape,systemSeason)} mode="landscape" storageHost={storageHost} title={labels.previewLandscape} noPreviewLabel={labels.noPreview} /></div>
         </div>
       </div>
       <div className="admin-checks">
