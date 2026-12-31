@@ -39,11 +39,12 @@ export default async function TemplatePage({ params }: Props) {
         </div>
         <div className="td-info">
           <div className="ctas">
+            <a className="btn" href={`/preview/${template.slug}`}>{locale === 'vi' ? 'Xem toàn màn hình' : 'Full-screen preview'}</a>
             <a className="btn primary" href={`${withLocale(locale, '/')}?template=${template.slug}#contact`}>{messages.site.consultThis}</a>
           </div>
           <CounterButtons slug={template.slug} views={template.views} likes={template.likes} locale={locale} labels={{ views: messages.site.views, likes: messages.site.likes, like: messages.site.likeTemplate }} />
           <div className="qrbox">
-            <QrPreview url={`${siteUrl()}${withLocale(locale, `/templates/${template.slug}`)}`} label={messages.site.scanToOpen} />
+            <QrPreview url={`${siteUrl()}/preview/${template.slug}`} label={messages.site.scanToOpen} />
             <p>{messages.site.scanToOpen}</p>
           </div>
         </div>
