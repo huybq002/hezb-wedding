@@ -110,7 +110,7 @@
       "templates": "Mẫu thiệp",
       "categories": "Danh mục",
       "content": "Nội dung trang",
-      "theme": "Màu sắc",
+      "theme": "Giao diện & hiệu ứng",
       "navigation": "Menu",
       "settings": "Cài đặt",
       "website": "Xem website",
@@ -218,7 +218,7 @@
       "previewButton": "Nhận tư vấn",
       "contrastTitle": "Độ tương phản chưa đạt chuẩn AA (4.5:1)",
       "acknowledge": "Tôi hiểu chữ có thể khó đọc và vẫn muốn lưu",
-      "save": "Lưu màu sắc",
+      "save": "Lưu giao diện",
       "saving": "Đang lưu…",
       "saved": "Đã lưu. Website cập nhật ngay.",
       "unsaved": "Có thay đổi chưa lưu. Nhấn Ctrl+S để lưu.",
@@ -227,6 +227,33 @@
         "text-surface": "Chữ trên nền thẻ",
         "onPrimary-primary": "Chữ trên nút màu chính",
         "link-bg": "Liên kết trên nền trang"
+      },
+      "seasonTitle": "Hiệu ứng theo mùa",
+      "seasonHint": "Chọn mùa theo lịch Việt Nam hoặc một mùa cố định. Màu chủ đạo của thương hiệu vẫn được giữ; chỉ thay đổi lớp trang trí trên banner.",
+      "seasonMode": "Chế độ mùa",
+      "seasonIntensity": "Mật độ hiệu ứng",
+      "seasonPalette": "Đổi sắc độ banner theo mùa",
+      "seasonActive": "Đang xem trước",
+      "seasonOptions": {
+        "auto": "Tự động",
+        "spring": "Mùa xuân",
+        "summer": "Mùa hè",
+        "autumn": "Mùa thu",
+        "winter": "Mùa đông",
+        "off": "Tắt theo mùa"
+      },
+      "seasonDescriptions": {
+        "auto": "Đổi theo tháng",
+        "spring": "Cánh hoa hồng nhẹ",
+        "summer": "Đom đóm ánh vàng",
+        "autumn": "Lá thu bay nhẹ",
+        "winter": "Tuyết trắng dịu",
+        "off": "Giữ giao diện thường"
+      },
+      "intensityOptions": {
+        "subtle": "Nhẹ nhàng",
+        "standard": "Nổi bật",
+        "none": "Không chuyển động"
       }
     },
     "settingsPage": {

@@ -110,7 +110,7 @@
       "templates": "Templates",
       "categories": "Categories",
       "content": "Page content",
-      "theme": "Colours",
+      "theme": "Appearance & effects",
       "navigation": "Menu",
       "settings": "Settings",
       "website": "View website",
@@ -218,7 +218,7 @@
       "previewButton": "Get advice",
       "contrastTitle": "Contrast is below the AA standard (4.5:1)",
       "acknowledge": "I understand text may be hard to read and still want to save",
-      "save": "Save colours",
+      "save": "Save appearance",
       "saving": "Saving…",
       "saved": "Saved. The website updates right away.",
       "unsaved": "You have unsaved changes. Press Ctrl+S to save.",
@@ -227,6 +227,33 @@
         "text-surface": "Text on card background",
         "onPrimary-primary": "Text on primary button",
         "link-bg": "Link on page background"
+      },
+      "seasonTitle": "Seasonal appearance",
+      "seasonHint": "Follow the Vietnam calendar or choose a fixed season. Your brand colours are preserved; only the banner decoration changes.",
+      "seasonMode": "Season mode",
+      "seasonIntensity": "Effect density",
+      "seasonPalette": "Tint banner by season",
+      "seasonActive": "Previewing",
+      "seasonOptions": {
+        "auto": "Automatic",
+        "spring": "Spring",
+        "summer": "Summer",
+        "autumn": "Autumn",
+        "winter": "Winter",
+        "off": "Seasonal off"
+      },
+      "seasonDescriptions": {
+        "auto": "Changes by month",
+        "spring": "Soft pink petals",
+        "summer": "Golden fireflies",
+        "autumn": "Falling autumn leaves",
+        "winter": "Gentle white snow",
+        "off": "Standard appearance"
+      },
+      "intensityOptions": {
+        "subtle": "Subtle",
+        "standard": "More visible",
+        "none": "No motion"
       }
     },
     "settingsPage": {
