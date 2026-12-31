@@ -20,3 +20,11 @@ Deployment steps are in `docs/DEPLOY.md`.
 
 
 Schema migrations live in the main Hezb repository (shared Supabase project).
+
+
+### Signature wedding templates
+- Ten distinct invitation layouts use four seasonal AI illustration albums (15 WebP photos per season).
+- In Admin → Mẫu thiệp, select a seasonal album or upload the customer's album, adjust the cover focus, edit the sample wedding details and upload verified payment QR images.
+- QR images are stored as provided; no default bank account or actual payment destination is included. Confirm the recipient before transferring.
+- Full-page invitation guestbook uses the moderated database in `supabase/0010_wedding_guestbook.sql`. Run that migration in Supabase SQL Editor; until then public submissions are disabled. Admin → Lời chúc approves, hides or deletes submissions.
+- The current guestbook is scoped to each public catalogue template; customer-specific invitations need a separate instance/ownership model before real customer use.

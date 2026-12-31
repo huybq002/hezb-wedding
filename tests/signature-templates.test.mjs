@@ -31,7 +31,7 @@ test('signature collection contains 10 distinct art directions with local cover 
 });
 test('full-page preview preserves sandbox and gallery has a link',()=>{
   const preview=read('src/app/preview/[slug]/page.tsx');
-  assert.match(preview,/sandbox="allow-scripts"/);
+  assert.match(read('src/components/site/InvitationFullFrame.tsx'),/sandbox="allow-scripts"/);
   assert.match(preview,/buildSrcdoc/);
   assert.match(read('src/app/[locale]/templates/[slug]/page.tsx'),/Xem toàn màn hình/);
 });

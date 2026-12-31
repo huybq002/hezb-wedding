@@ -1,6 +1,6 @@
 'use client';
 
-import { ExternalLink, FileText, Images, Inbox, LayoutDashboard, LogOut, Menu, Palette, Receipt, Settings, Tags } from 'lucide-react';
+import { ExternalLink, FileText, Images, Inbox, LayoutDashboard, LogOut, Menu, MessageCircle, Palette, Receipt, Settings, Tags } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { logoutAdmin } from '@/lib/actions/auth';
@@ -12,7 +12,7 @@ export function Sidebar({ labels }: { labels: Labels }) {
   const router = useRouter();
   const items = [
     ['/admin', labels.dashboard, LayoutDashboard], ['/admin/leads', labels.leads, Inbox], ['/admin/templates', labels.templates, Images],
-    ['/admin/categories', labels.categories, Tags], ['/admin/content', labels.content, FileText], ['/admin/plans', labels.plans, Receipt], ['/admin/theme', labels.theme, Palette],
+    ['/admin/wishes', 'Lời chúc', MessageCircle], ['/admin/categories', labels.categories, Tags], ['/admin/content', labels.content, FileText], ['/admin/plans', labels.plans, Receipt], ['/admin/theme', labels.theme, Palette],
     ['/admin/navigation', labels.navigation, Menu], ['/admin/settings', labels.settings, Settings],
   ] as const;
   return (

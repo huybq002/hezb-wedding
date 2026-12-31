@@ -11,7 +11,7 @@ declare global {
   }
 }
 
-export type RateLimitScope = 'lead' | 'login' | 'view' | 'like';
+export type RateLimitScope = 'lead' | 'login' | 'view' | 'like' | 'wish';
 
 function firstForwardedIp(value: string | null): string {
   return value?.split(',')[0]?.trim() || '';

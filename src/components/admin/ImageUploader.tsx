@@ -12,7 +12,7 @@ function isEditable(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 }
 
-export function ImageUploader({ bucket, label = 'Image', value = '', persistedValue = '', onUploaded, onBusyChange, cleanupUnsaved = true, pasteAnywhere = true, allowRemove = true }: { bucket: Bucket; label?: string; value?: string; persistedValue?: string; onUploaded: (url: string) => void; onBusyChange?: (busy: boolean) => void; cleanupUnsaved?: boolean; pasteAnywhere?: boolean; allowRemove?: boolean }) {
+export function ImageUploader({ bucket, label = 'Image', value = '', persistedValue = '', onUploaded, onBusyChange, cleanupUnsaved = true, pasteAnywhere = true, allowRemove = true, preserveOriginal = false }: { bucket: Bucket; label?: string; value?: string; persistedValue?: string; onUploaded: (url: string) => void; onBusyChange?: (busy: boolean) => void; cleanupUnsaved?: boolean; pasteAnywhere?: boolean; allowRemove?: boolean; preserveOriginal?: boolean }) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
@@ -28,7 +28,7 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
     setBusy(true); onBusyChange?.(true);
     try {
       const previous = valueRef.current;
-      const url = await uploadOptimizedImage(bucket, file);
+      const url = await uploadOptimizedImage(bucket, file, '', preserveOriginal);
       onUploaded(url);
       const client = getBrowserClient();
       if (client && cleanupUnsaved && previous && previous !== persistedValue) {
@@ -104,6 +104,6 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
     </div>
     <input id={inputId} ref={inputRef} type="file" accept={acceptedImageTypes.join(',')} hidden disabled={busy} onChange={(event) => { pick(event.target.files); event.currentTarget.value = ''; }} />
     {error ? <p className="field-error" role="alert">{error}</p> : null}
-    <small>JPEG, PNG, WebP hoặc AVIF, tối đa 20 MB; ảnh được nén còn dưới 5 MB.</small>
+    <small>{preserveOriginal ? 'PNG hoặc ảnh QR gốc, tối đa 5 MB; giữ nguyên chất lượng để quét mã.' : 'JPEG, PNG, WebP hoặc AVIF, tối đa 20 MB; ảnh được nén còn dưới 5 MB.'}</small>
   </div>;
 }
