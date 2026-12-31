@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();
   const templates = await listTemplates({}, 'vi');
-  const paths = ['', '/templates', '/contact', ...templates.map((template) => `/templates/${template.slug}`)];
+  const paths = ['', '/templates', '/photo-albums', '/contact', ...templates.map((template) => `/templates/${template.slug}`)];
   return paths.flatMap((path) =>
     locales.map((locale) => ({
       url: `${base}/${locale}${path}`,

@@ -1,4 +1,4 @@
-import {designerCss, renderAlbumChapters} from './invitation-design.ts';
+import {designerCss, renderAlbumChapters, stationeryCss} from './invitation-design.ts';
 import { replaceTemplateCover } from './template-cover.ts';
 import { readInvitationOptions, type InvitationProfile } from './invitation-options.ts';
 // Signature-template chapters are composed at render time, preserving stored customer edits.
@@ -50,30 +50,84 @@ const css=`
 @media(max-width:699px){.magazine{height:100svh;min-height:560px;gap:7px}.magazine .feature-photo{min-height:0;height:0;max-height:none;flex:1 1 0}.magazine .headline h1{font-size:clamp(32px,10vw,43px);line-height:.92}.magazine .giant{font-size:clamp(65px,23vw,150px)}.magazine .headline .go{padding:7px}.redpop .inkphoto{border-radius:125px 125px 10px 10px}.redpop .inkphoto img{object-position:50% 16%}}
 @media(prefers-reduced-motion:reduce){.inv-shot img{transition:none}}
 `;
-const script=`(()=>{const d=document,all=[...d.querySelectorAll('.inv-shot')],box=d.querySelector('.inv-lightbox');let index=0;function show(i){index=(i+all.length)%all.length;box.querySelector('img').src=all[index].querySelector('img').src;box.querySelector('.inv-index').textContent=(index+1)+' / '+all.length}all.forEach((b,i)=>b.addEventListener('click',()=>{show(i);box.showModal()}));box.querySelector('.inv-prev').addEventListener('click',()=>show(index-1));box.querySelector('.inv-next').addEventListener('click',()=>show(index+1));box.querySelector('.inv-close').addEventListener('click',()=>box.close());box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)});let x=0;box.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX},{passive:true});box.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-x;if(Math.abs(delta)>40)show(index+(delta<0?1:-1))},{passive:true});d.querySelectorAll('[data-inv-section]').forEach(b=>b.addEventListener('click',()=>d.getElementById(b.dataset.invSection)?.scrollIntoView({behavior:'smooth'})));
+const script=`(()=>{
+const d=document,all=[...d.querySelectorAll('.inv-shot')],box=d.querySelector('.inv-lightbox');
+const fullImage=box.querySelector('img'),photoNumber=box.querySelector('.inv-index');
+let index=0;
+function show(i){
+ index=(i+all.length)%all.length;
+ const image=all[index].querySelector('img');
+ fullImage.src=image.src;
+ fullImage.alt=image.alt;
+ photoNumber.textContent=(index+1)+' / '+all.length;
+}
+all.forEach((button,i)=>button.addEventListener('click',()=>{show(i);box.showModal()}));
+box.querySelector('.inv-prev').addEventListener('click',()=>show(index-1));
+box.querySelector('.inv-next').addEventListener('click',()=>show(index+1));
+box.querySelector('.inv-close').addEventListener('click',()=>box.close());
+box.addEventListener('keydown',event=>{
+ if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+ event.preventDefault();
+ show(index+(event.key==='ArrowLeft'?-1:1));
+});
+let touchStart;
+box.addEventListener('touchstart',event=>{touchStart=event.changedTouches[0]},{passive:true});
+box.addEventListener('touchcancel',()=>{touchStart=null});
+box.addEventListener('touchend',event=>{
+ if(!touchStart)return;
+ const touch=event.changedTouches[0],dx=touch.clientX-touchStart.clientX,dy=touch.clientY-touchStart.clientY;
+ touchStart=null;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1));
+},{passive:true});
+d.querySelectorAll('.inv-film-controls').forEach(controls=>{
+ const rail=controls.previousElementSibling,buttons=[...controls.querySelectorAll('button')],count=controls.querySelector('output');
+ const position=()=>Math.round(rail.scrollLeft/(rail.clientWidth||1));
+ function update(){
+  const current=position(),last=rail.children.length-1;
+  count.textContent=(current+1)+' / '+(last+1);
+  buttons[0].setAttribute('aria-disabled',String(current===0));
+  buttons[1].setAttribute('aria-disabled',String(current===last));
+ }
+ buttons.forEach(button=>button.addEventListener('click',()=>{
+  if(button.getAttribute('aria-disabled')==='true')return;
+  rail.scrollTo({left:(position()+Number(button.dataset.invFilmStep))*rail.clientWidth});
+ }));
+ rail.addEventListener('scroll',update,{passive:true});
+ new ResizeObserver(update).observe(rail);
+ controls.dataset.ready='';
+ update();
+});
+d.querySelectorAll('[data-inv-section]').forEach(button=>button.addEventListener('click',()=>d.getElementById(button.dataset.invSection)?.scrollIntoView()));
 d.querySelectorAll('[data-inv-season]').forEach(b=>b.addEventListener('click',()=>{const season=b.dataset.invSeason;if(!['spring','summer','autumn','winter'].includes(season))return;d.querySelectorAll('[data-inv-season]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));all.forEach((shot,i)=>{shot.querySelector('img').src='/images/templates/seasons/'+season+'/'+String(i+1).padStart(2,'0')+'.webp'})}));
 const form=d.querySelector('.inv-form'),status=d.querySelector('.inv-status'),list=d.querySelector('.inv-wishes'),send=form.querySelector('button');let ready=false;
 function post(type,payload){parent.postMessage({channel:'hezb-invitation',type,...payload},'*')}
 function showWishes(rows){list.replaceChildren();if(!rows.length){list.textContent='Chưa có lời chúc được duyệt. Hãy là người đầu tiên!';return}rows.slice(0,30).forEach(row=>{const a=d.createElement('article');a.className='inv-wish';const n=d.createElement('strong'),p=d.createElement('p');n.textContent=String(row.name||'');p.textContent=String(row.message||'');a.append(n,p);list.append(a)})}
 window.addEventListener('message',e=>{if(e.source!==parent||e.data?.channel!=='hezb-invitation')return;const m=e.data;if(m.type==='wishes'){ready=m.available===true;send.disabled=!ready;showWishes(ready&&Array.isArray(m.rows)?m.rows:[]);if(!ready)list.textContent='Sổ lưu bút đang chờ kích hoạt. Lời chúc thật chưa được lưu.';status.textContent=ready?'':'Sổ lời chúc đang được thiết lập. Vui lòng thử lại sau.'}if(m.type==='result'){send.disabled=!ready;status.textContent=m.ok?'Cảm ơn bạn! Lời chúc đã được gửi và đang chờ duyệt.':String(m.message||'Chưa gửi được. Vui lòng thử lại.');if(m.ok)form.reset()}});
 function submitWish(){if(!ready||!form.reportValidity())return;const n=form.querySelector('[name=name]').value.trim(),m=form.querySelector('[name=message]').value.trim();if(!n||!m||!form.querySelector('[name=consent]').checked){status.textContent='Vui lòng nhập đủ thông tin và đồng ý công khai lời chúc.';return}send.disabled=true;status.textContent='Đang gửi…';post('submit',{name:n,message:m,consent:true});}send.addEventListener('click',submitWish);form.addEventListener('submit',e=>{e.preventDefault();submitWish()});d.querySelectorAll('.inv-map').forEach(b=>b.addEventListener('click',()=>post('map',{query:b.dataset.query})));post('ready',{});})();`;
-export function enrichSignatureInvitation(html:string):string {
+export function enrichSignatureInvitation(html:string, coverOnly = false):string {
   const theme=signatureDirection(html); if(!theme||html.includes('id="inv-album"'))return html;
+  html=html.replaceAll('alt="Ảnh cưới minh họa AI của cô dâu chú rể"','alt="Ảnh cưới minh họa của cô dâu chú rể"');
   const spec=directions[theme]; const options=readInvitationOptions(html);const profile=options.profile; const ceremony=dateParts(profile.ceremonyDate); const brideDay=dateParts(profile.brideDate);
   if(html.includes('name="hezb-invitation-options"'))html=personalizeStoredSample(html,profile);
   const defaultSeasons:Record<string,string>={editorial:'spring',heritage:'autumn',journal:'spring',cinema:'summer',modern:'winter',postcard:'autumn',vinyl:'winter',passport:'summer',frost:'winter',pop:'spring'};
   const season=options.season||defaultSeasons[theme];
   const urls=options.albumUrls.length?options.albumUrls:Array.from({length:15},(_,i)=>'/images/templates/seasons/'+season+'/'+String(i+1).padStart(2,'0')+'.webp');
   if(options.useAlbumCover&&urls[0])html=replaceTemplateCover(html,urls[0]);
+  const position = html.includes('name="hezb-invitation-options"')
+    ? `.cover img[data-template-cover]{object-position:${options.coverX}% ${options.coverY}%!important}`
+    : '';
+  if (coverOnly) {
+    return html.replace('</head>', () => `<style>${designerCss}${stationeryCss}${position}.cover ~ *{display:none!important}</style></head>`);
+  }
   const photos=renderAlbumChapters(theme,urls,!options.albumUrls.length);
   const gift=(label:string,url:string,account:string)=>`<article class="inv-venue"><strong>${label}</strong>${url?`<img class="inv-qr" src="${escapeAttr(url)}" alt="Mã QR mừng cưới ${label}"><p>${escapeAttr(account)}</p><small>Kiểm tra tên người nhận trên ứng dụng ngân hàng trước khi chuyển khoản.</small>`:'<div class="inv-qr-empty" aria-label="Chưa có mã QR">QR<br><small>Chưa cấu hình</small></div><p>Chưa có thông tin tài khoản · Không chuyển tiền vào thiệp mẫu.</p>'}</article>`;
   const sections=`<section class="inv-extra" id="inv-story"><div class="inv-extras-title"><div class="inv-extra-eyebrow">Our story</div><h2>Chuyện của hai chúng mình</h2><p>${escapeAttr(profile.story)}</p></div><div class="inv-milestones"><div class="inv-milestone"><span>GẶP NHAU</span><p>Một lời chào mở đầu câu chuyện.</p></div><div class="inv-milestone"><span>CẦU HÔN</span><p>Chúng mình chọn đi cùng nhau.</p></div><div class="inv-milestone"><span>${ceremony.year} · VỀ CHUNG NHÀ</span><p>Một ngày mới, một chặng đường mới.</p></div></div><h2>Hai gia đình</h2><div class="inv-families"><div class="inv-family"><strong>Nhà gái · ${escapeAttr(profile.bride)}</strong><p>Ông bà: ${escapeAttr(profile.brideParents)}</p></div><div class="inv-family"><strong>Nhà trai · ${escapeAttr(profile.groom)}</strong><p>Ông bà: ${escapeAttr(profile.groomParents)}</p></div></div></section>
-<section class="inv-extra ${spec.layout}" id="inv-album"><div class="inv-extras-title"><div class="inv-extra-eyebrow">${spec.label}</div><h2>${spec.album}</h2><p>Một bộ ảnh, nhiều khoảnh khắc. Chạm vào ảnh để xem trọn khung hình.</p></div>${options.albumUrls.length?'':`<div class="inv-extra-nav inv-season-choice" aria-label="Chọn mùa cho album">${[['spring','Xuân'],['summer','Hạ'],['autumn','Thu'],['winter','Đông']].map(([key,label])=>`<button type="button" data-inv-season="${key}" aria-pressed="${key===season}">${label}</button>`).join('')}</div>`}<div class="inv-extra-grid">${photos}</div><small>${options.albumUrls.length?'Album ảnh cưới':'Album ảnh minh họa AI'} · Nhấn vào ảnh để xem toàn màn hình, vuốt hoặc bấm mũi tên để chuyển ảnh.</small></section>
+<section class="inv-extra ${spec.layout}" id="inv-album"><div class="inv-extras-title"><div class="inv-extra-eyebrow">${spec.label}</div><h2>${spec.album}</h2><p>Một bộ ảnh, nhiều khoảnh khắc. Chạm vào ảnh để xem trọn khung hình.</p></div>${options.albumUrls.length?'':`<div class="inv-extra-nav inv-season-choice" aria-label="Chọn mùa cho album">${[['spring','Xuân'],['summer','Hạ'],['autumn','Thu'],['winter','Đông']].map(([key,label])=>`<button type="button" data-inv-season="${key}" aria-pressed="${key===season}">${label}</button>`).join('')}</div>`}<div class="inv-extra-grid">${photos}</div><small>${options.albumUrls.length?'Album ảnh cưới':'Album ảnh minh họa'} · Nhấn vào ảnh để xem toàn màn hình, vuốt hoặc bấm mũi tên để chuyển ảnh.</small></section>
 <section class="inv-extra" id="inv-venue"><div class="inv-extras-title"><div class="inv-extra-eyebrow">Wedding events</div><h2>Nơi chúng mình đón bạn</h2></div><div class="inv-locations"><article class="inv-venue"><strong>Lễ vu quy</strong><p>${profile.brideTime} · ${brideDay.weekday}, ${brideDay.vi}</p><p>${escapeAttr(profile.brideVenue)}</p><p>Thông tin mẫu có thể thay đổi trong trang quản trị.</p></article><article class="inv-venue"><strong>Lễ thành hôn &amp; tiệc cưới</strong><p>${profile.ceremonyTime} · ${ceremony.weekday}, ${ceremony.vi}</p><p>${escapeAttr(profile.venue)} · ${escapeAttr(profile.address)}</p><button type="button" class="inv-map" data-query="${escapeAttr(profile.address==='TP. Hồ Chí Minh'?profile.address:profile.venue+', '+profile.address)}">Xem khu vực trên bản đồ</button><p class="inv-map-label">Địa điểm minh họa, bản đồ mở ở chế độ toàn màn hình.</p></article></div><small>Thông tin mẫu; ngày giờ, gia đình và địa chỉ được thay đổi khi làm thiệp thực tế.</small></section>
 <section class="inv-extra" id="inv-gifts"><div class="inv-extras-title"><div class="inv-extra-eyebrow">Wedding gifts</div><h2>Mừng cưới online</h2><p>Sự có mặt của bạn là món quà quý nhất. Nếu muốn, bạn có thể gửi một chút yêu thương qua mã QR của cô dâu hoặc chú rể.</p></div><div class="inv-locations">${gift("Cô dâu",options.brideQr,options.brideAccount)}${gift("Chú rể",options.groomQr,options.groomAccount)}</div></section><section class="inv-extra" id="inv-guestbook"><div class="inv-extras-title"><div class="inv-extra-eyebrow">Guestbook · Sổ lưu bút</div><h2>Gửi lời chúc đến hai bạn</h2><p>Một lời chúc nhỏ cũng là món quà lớn đối với chúng mình.</p></div><form class="inv-form"><label>Tên của bạn<input name="name" autocomplete="name" maxlength="60" required placeholder="Tên hiển thị"></label><label>Lời chúc<textarea name="message" maxlength="500" required placeholder="Viết lời chúc chân thành của bạn…"></textarea></label><label class="inv-consent"><input type="checkbox" name="consent" required><span>Tôi đồng ý tên và lời chúc sẽ được hiển thị công khai sau khi quản trị viên duyệt. Không nhập số điện thoại hoặc thông tin riêng tư.</span></label><button type="button" disabled>Gửi lời chúc</button><p class="inv-status" role="status">Mở thiệp toàn màn hình để gửi lời chúc.</p></form><h3>Lời chúc từ bạn bè</h3><div class="inv-wishes" aria-live="polite">Lời chúc đã duyệt sẽ xuất hiện tại đây.</div></section>
 <section class="inv-extra inv-thanks"><div class="inv-extra-eyebrow">THANK YOU</div><h2>Cảm ơn vì đã đến</h2><p>${escapeAttr(profile.thanks)}</p><strong>${escapeAttr(profile.bride)} &amp; ${escapeAttr(profile.groom)}</strong></section>`;
   // Replace the original mock wish widget; its listener tolerates an empty list.
   const clean=html.replace(/<div class="wish">[\s\S]*?<\/div>/gi,'');
   const nav='<nav class="inv-extra inv-extra-nav" aria-label="Các phần của thiệp"><button type="button" data-inv-section="inv-story">Chuyện tình</button><button type="button" data-inv-section="inv-album">Album ảnh</button><button type="button" data-inv-section="inv-venue">Địa điểm</button><button type="button" data-inv-section="inv-gifts">Mừng cưới</button><button type="button" data-inv-section="inv-guestbook">Lời chúc</button></nav>';
-  return clean.replace('</head>',()=>`<style>${css}${designerCss}.inv-qr,.inv-qr-empty{display:block;width:min(220px,100%);aspect-ratio:1;margin:15px auto;object-fit:contain;background:#fff;padding:10px;color:#222}.inv-qr-empty{border:2px dashed #888;display:grid;place-content:center;text-align:center;font-weight:900;font-size:28px}.inv-qr-empty small{font-size:11px}${html.includes('name="hezb-invitation-options"')?`.cover img[data-template-cover]{object-position:${options.coverX}% ${options.coverY}%!important}`:''}</style></head>`).replace(/(<section class="cover[\s\S]*?<\/section>)/i,'$1'+nav).replace(/<footer class="ending">/,()=>sections+'<footer class="ending">').replace('</body>',()=>`<dialog class="inv-lightbox" aria-label="Album ảnh cưới"><img alt="Ảnh cưới phóng lớn"><div class="inv-controls"><button class="inv-prev" type="button" aria-label="Ảnh trước">‹</button><strong class="inv-index"></strong><button class="inv-next" type="button" aria-label="Ảnh tiếp theo">›</button><button class="inv-close" type="button">Đóng</button></div></dialog><script>${script}</script></body>`);
+  return clean.replace('</head>',()=>`<style>${css}${designerCss}${stationeryCss}.inv-qr,.inv-qr-empty{display:block;width:min(220px,100%);aspect-ratio:1;margin:15px auto;object-fit:contain;background:#fff;padding:10px;color:#222}.inv-qr-empty{border:2px dashed #888;display:grid;place-content:center;text-align:center;font-weight:900;font-size:28px}.inv-qr-empty small{font-size:11px}${position}</style></head>`).replace(/(<section class="cover[\s\S]*?<\/section>)/i,'$1'+nav).replace(/<footer class="ending">/,()=>sections+'<footer class="ending">').replace('</body>',()=>`<dialog class="inv-lightbox" aria-label="Album ảnh cưới"><img alt="Ảnh cưới phóng lớn"><div class="inv-controls"><button class="inv-prev" type="button" aria-label="Ảnh trước"><span class="inv-icon inv-icon-prev" aria-hidden="true"></span></button><strong class="inv-index" role="status"></strong><button class="inv-next" type="button" aria-label="Ảnh tiếp theo"><span class="inv-icon inv-icon-next" aria-hidden="true"></span></button><button class="inv-close" type="button">Đóng</button></div></dialog><script>${script}</script></body>`);
 }

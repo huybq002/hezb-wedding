@@ -1,3 +1,4 @@
+import { ArrowLeft, Maximize2 } from 'lucide-react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CounterButtons } from '@/components/site/CounterButtons';
@@ -33,13 +34,13 @@ export default async function TemplatePage({ params }: Props) {
     <section className="section template-detail">
       <div className="wrap td">
         <div className="td-heading">
-          <a className="more" href={withLocale(locale, '/templates')}>← {messages.site.backToGallery}</a>
+          <a className="detail-back" href={withLocale(locale, '/templates')}><ArrowLeft size={17} aria-hidden="true" />{messages.site.backToGallery}</a>
           <h1 className="serif">{template.name}</h1>
           <p className="sub">{[template.category?.name, template.colorLabel ? (colorNames[template.colorLabel] ?? template.colorLabel) : ''].filter(Boolean).join(' · ')}</p>
         </div>
         <div className="td-info">
           <div className="ctas">
-            <a className="btn" href={`/preview/${template.slug}`}>{locale === 'vi' ? 'Xem toàn màn hình' : 'Full-screen preview'}</a>
+            <a className="btn" href={`/preview/${template.slug}${locale === 'en' ? '?lang=en' : ''}`}><Maximize2 size={16} aria-hidden="true" />{locale === 'vi' ? 'Xem toàn màn hình' : 'Full-screen preview'}</a>
             <a className="btn primary" href={`${withLocale(locale, '/')}?template=${template.slug}#contact`}>{messages.site.consultThis}</a>
           </div>
           <CounterButtons slug={template.slug} views={template.views} likes={template.likes} locale={locale} labels={{ views: messages.site.views, likes: messages.site.likes, like: messages.site.likeTemplate }} />

@@ -10,6 +10,7 @@
     "description": "Thiệp cưới online với phong thư, nhạc nền, đếm ngược và xác nhận tham dự. Hezb Wedding thiết kế riêng cho hai bạn."
   },
   "nav": {
+    "home": "Trang chủ",
     "main": "Menu chính",
     "footer": "Chân trang"
   },
@@ -17,6 +18,10 @@
     "consult": "Nhận tư vấn",
     "consultFree": "Nhận tư vấn miễn phí",
     "viewTemplates": "Xem mẫu thiệp",
+    "previousTemplates": "Mẫu trước",
+    "nextTemplates": "Mẫu tiếp theo",
+    "featuredTemplates": "Mẫu thiệp nổi bật",
+    "templateRange": "{visible} / {total} mẫu",
     "moreTemplates": "Xem thêm mẫu",
     "portrait": "Điện thoại · 9:16",
     "landscape": "Máy tính · 16:9",
@@ -47,6 +52,25 @@
     "noPreview": "Mẫu này chưa có bản xem trước cho khung này.",
     "likeTemplate": "Thích mẫu này",
     "allColors": "Tất cả màu"
+  },
+  "aiAlbums": {
+    "nav": "Album ảnh cưới",
+    "title": "Album ảnh cưới",
+    "intro": "Một ảnh chân dung rõ mặt của mỗi người là đủ để bắt đầu. Chọn phong cách, trang phục và bối cảnh cho bộ ảnh của hai bạn.",
+    "promoTitle": "Hai khuôn mặt, năm phong cách",
+    "promoIntro": "Từ áo dài Sài Gòn đến studio đen trắng, khám phá năm bộ ảnh cưới mẫu, mỗi bộ 20 ảnh.",
+    "browse": "Xem 5 bộ ảnh mẫu",
+    "advice": "Tư vấn album ảnh cưới",
+    "choose": "Tư vấn phong cách này",
+    "examples": "Bộ ảnh mẫu",
+    "samples": "5 bộ mẫu · 20 ảnh mỗi bộ",
+    "process": "Gửi ảnh thế nào?",
+    "processBody": "Chọn bộ bạn thích và gửi yêu cầu tư vấn. Hezb sẽ liên hệ để nhận hai ảnh chân dung riêng, mỗi người một ảnh rõ mặt, đủ sáng và có sự đồng ý của cả hai.",
+    "previous": "Ảnh trước",
+    "next": "Ảnh tiếp theo",
+    "position": "Ảnh {current} / {total}",
+    "openPhotos": "Xem đủ 20 ảnh",
+    "closePhotos": "Đóng album"
   },
   "demo": {
     "save": "Thư mời cưới",

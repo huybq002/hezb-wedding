@@ -42,13 +42,17 @@ function cspMeta(storageHost: string, siteOrigin?: string): string {
 }
 
 /** Builds the iframe srcdoc: sanitised HTML with the CSP meta as the first element of head. */
-export function buildSrcdoc(html: string, storageHost: string, siteOrigin?: string): string {
+export function buildSrcdoc(html: string, storageHost: string, siteOrigin?: string, presentation: 'interactive' | 'poster' = 'interactive'): string {
   // Drop comments first so a commented-out <head> cannot capture the CSP; match <head> exactly, never <header>.
-  const clean = sanitizeTemplateHtml(enrichSignatureInvitation(html)).replace(/<!--[\s\S]*?-->/g, '');
+  const clean = sanitizeTemplateHtml(enrichSignatureInvitation(html, presentation === 'poster')).replace(/<!--[\s\S]*?-->/g, '');
   const meta = cspMeta(storageHost, siteOrigin);
-  if (/<head(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<head(?=[\s>/])[^>]*>/i, (open) => `${open}${meta}`);
-  if (/<html(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<html(?=[\s>/])[^>]*>/i, (open) => `${open}<head>${meta}</head>`);
-  return `<!doctype html><html><head>${meta}</head><body>${clean}</body></html>`;
+  const styles = '<style>html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}'
+    + (presentation === 'poster' ? 'html,body{overflow:hidden!important}' : '')
+    + '</style>';
+  const headContent = meta + styles;
+  if (/<head(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<head(?=[\s>/])[^>]*>/i, (open) => `${open}${headContent}`);
+  if (/<html(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<html(?=[\s>/])[^>]*>/i, (open) => `${open}<head>${headContent}</head>`);
+  return `<!doctype html><html><head>${headContent}</head><body>${clean}</body></html>`;
 }
 
 /** Scale that fits a frame of frameWidth into boxWidth; never above 1. */
