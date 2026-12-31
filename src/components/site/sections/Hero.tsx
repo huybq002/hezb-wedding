@@ -24,7 +24,11 @@ export function Hero({ section, settings, locale, featured }: { section: SiteSec
           </div>
           <ul className="ticks">{points.map((point, index) => <li key={index}>{point.text}</li>)}</ul>
         </div>
-        <DeviceFrames mode="portrait" portrait={featured?.htmlPortrait} landscape={featured?.htmlLandscape} storageHost={storageHost()} locale={locale} showEnvelope={settings.envelopeEnabled} heroImageUrl={settings.heroImageUrl} />
+        <div className="hero-visual">
+          <div className="hero-photo" aria-hidden="true" />
+          <div className="hero-photo-label" aria-hidden="true">HEZB WEDDING <span>✦</span> A LITTLE LOVE STORY</div>
+          <div className="hero-devices"><DeviceFrames mode="portrait" portrait={featured?.htmlPortrait} landscape={featured?.htmlLandscape} storageHost={storageHost()} locale={locale} showEnvelope={settings.envelopeEnabled} heroImageUrl={settings.heroImageUrl} /></div>
+        </div>
       </div>
     </header>
   );

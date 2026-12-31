@@ -25,11 +25,14 @@ export function Why({ section, locale }: { section: SiteSection; locale: Locale 
             ))}
           </ul>
         </div>
-        <div className="rsvp" aria-hidden="true">
+        <div className="why-visual" aria-hidden="true">
+        <div className="why-photo" />
+        <div className="rsvp">
           <div style={{ fontWeight: 800, marginBottom: 6 }}>{messages.site.rsvpTitle}</div>
           {(rows.length > 0 ? rows : [{ guest: messages.demo.guestOne, status: 'ok' as const, note: '' }, { guest: messages.demo.guestTwo, status: 'no' as const, note: '' }]).map((row, index) => (
             <div className="row" key={index}><span>{row.guest}</span><span className={`pill ${statusClass[row.status]}`}>{statusLabel[row.status]}</span></div>
           ))}
+        </div>
         </div>
       </div>
     </section>
