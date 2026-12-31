@@ -18,8 +18,8 @@
     "consultFree": "Get free advice",
     "viewTemplates": "Browse templates",
     "moreTemplates": "More templates",
-    "portrait": "9:16",
-    "landscape": "16:9",
+    "portrait": "Mobile · 9:16",
+    "landscape": "Desktop · 16:9",
     "frameSwitch": "Choose preview frame",
     "allCategories": "All",
     "explore": "Explore",
@@ -42,10 +42,11 @@
     "filterColor": "Filter by colour",
     "noTemplates": "No templates match this filter yet.",
     "backToGallery": "All templates",
-    "consultThis": "Ask about this template",
+    "consultThis": "Choose this design",
     "scanToOpen": "Scan to open the preview on your phone",
     "noPreview": "This template has no preview for this frame.",
-    "likeTemplate": "Like this template"
+    "likeTemplate": "Like this template",
+    "allColors": "All colours"
   },
   "demo": {
     "save": "Wedding invitation",
@@ -61,7 +62,12 @@
     "gold": "Gold",
     "purple": "Purple",
     "dark": "Dark",
-    "white": "White"
+    "white": "White",
+    "red": "Red",
+    "navy": "Navy",
+    "teal": "Teal",
+    "brown": "Brown",
+    "multi": "Multicolour"
   },
   "lead": {
     "pageTitle": "Get free advice",

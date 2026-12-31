@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { siteUrl } from '@/lib/site-env';
 import { FRAMES, buildSrcdoc, scaleToFit, type FrameMode } from '@/lib/template-frame';
 
 type TemplateFrameProps = { html: string | null; mode: FrameMode; storageHost: string; title?: string; noPreviewLabel?: string };
@@ -27,7 +28,7 @@ export function TemplateFrame({ html, mode, storageHost, title = '', noPreviewLa
       <iframe
         title={title}
         sandbox="allow-scripts"
-        srcDoc={buildSrcdoc(html, storageHost)}
+        srcDoc={buildSrcdoc(html, storageHost, siteUrl())}
         loading="lazy"
         style={{ width: frame.width, height: frame.height, transform: `scale(${scale})` }}
       />

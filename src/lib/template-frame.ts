@@ -19,12 +19,17 @@ export function sanitizeTemplateHtml(html: string): string {
   return html.replace(/<base[^>]*>/gi, '').replace(/<meta[^>]*http-equiv\s*=\s*["']?\s*refresh["']?[^>]*>/gi, '');
 }
 
-function cspMeta(storageHost: string): string {
+function cspMeta(storageHost: string, siteOrigin?: string): string {
   const host = `https://${storageHost}`;
+  let assets = '';
+  try {
+    const url = new URL(siteOrigin ?? '');
+    if (url.protocol === 'https:' || (url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname))) assets = ` ${url.origin}/images/templates/`;
+  } catch { /* No site assets when the origin is missing. */ }
   const policy = [
     "default-src 'none'",
     "connect-src 'none'",
-    `img-src data: blob: ${host}`,
+    `img-src data: blob: ${host}${assets}`,
     `media-src data: blob: ${host}`,
     'font-src data:',
     "style-src 'unsafe-inline'",
@@ -36,10 +41,10 @@ function cspMeta(storageHost: string): string {
 }
 
 /** Builds the iframe srcdoc: sanitised HTML with the CSP meta as the first element of head. */
-export function buildSrcdoc(html: string, storageHost: string): string {
+export function buildSrcdoc(html: string, storageHost: string, siteOrigin?: string): string {
   // Drop comments first so a commented-out <head> cannot capture the CSP; match <head> exactly, never <header>.
   const clean = sanitizeTemplateHtml(html).replace(/<!--[\s\S]*?-->/g, '');
-  const meta = cspMeta(storageHost);
+  const meta = cspMeta(storageHost, siteOrigin);
   if (/<head(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<head(?=[\s>/])[^>]*>/i, (open) => `${open}${meta}`);
   if (/<html(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<html(?=[\s>/])[^>]*>/i, (open) => `${open}<head>${meta}</head>`);
   return `<!doctype html><html><head>${meta}</head><body>${clean}</body></html>`;

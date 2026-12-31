@@ -25,9 +25,9 @@ export function CounterButtons({ slug, views, likes, locale, labels }: Props) {
 
   return (
     <div className="counters">
-      <span>{formatCount(views, locale)} {labels.views}</span>
+      <span>{views < 10 ? views : formatCount(views, locale)} {labels.views}</span>
       <button type="button" className="btn sm" aria-pressed={liked} aria-label={labels.like} onClick={onLike}>
-        <Heart size={14} fill={liked ? 'currentColor' : 'none'} aria-hidden="true" /> {formatCount(likeCount, locale)} {labels.likes}
+        <Heart size={14} fill={liked ? 'currentColor' : 'none'} aria-hidden="true" /> {likeCount < 10 ? likeCount : formatCount(likeCount, locale)} {labels.likes}
       </button>
     </div>
   );

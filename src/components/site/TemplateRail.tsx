@@ -1,17 +1,19 @@
 'use client';
 
+import { TemplatePoster } from './TemplatePoster';
 import { useState } from 'react';
 import type { Locale } from '@/i18n/routing';
 
-type RailItem = { slug: string; name: string; thumbnailUrl: string; views: number; href: string };
+type RailItem = { htmlPortrait?: string | null; htmlLandscape?: string | null; slug: string; name: string; thumbnailUrl: string; views: number; href: string };
 type RailProps = {
   locale: Locale;
   items: RailItem[];
   moreHref: string;
+  storageHost: string;
   labels: { portrait: string; landscape: string; switchLabel: string; more: string; views: string };
 };
 
-export function TemplateRail({ locale, items, moreHref, labels }: RailProps) {
+export function TemplateRail({ locale, items, moreHref, labels, storageHost }: RailProps) {
   const [mode, setMode] = useState<'portrait' | 'landscape'>('portrait');
   const number = new Intl.NumberFormat(locale === 'vi' ? 'vi-VN' : 'en-US', { notation: 'compact' });
   return (
@@ -26,7 +28,9 @@ export function TemplateRail({ locale, items, moreHref, labels }: RailProps) {
           <li className="tpl" key={item.slug}>
             <a href={item.href}>
               <div className="shot">
-                {item.thumbnailUrl ? (
+                {(mode === 'portrait' ? item.htmlPortrait : item.htmlLandscape) ? (
+                  <TemplatePoster html={(mode === 'portrait' ? item.htmlPortrait : item.htmlLandscape)!} mode={mode} storageHost={storageHost} />
+                ) : item.thumbnailUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={item.thumbnailUrl} alt="" loading="lazy" />
                 ) : (

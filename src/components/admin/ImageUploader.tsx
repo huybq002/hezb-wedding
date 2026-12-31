@@ -12,7 +12,7 @@ function isEditable(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
 }
 
-export function ImageUploader({ bucket, label = 'Image', value = '', persistedValue = '', onUploaded, onBusyChange, cleanupUnsaved = true, pasteAnywhere = true }: { bucket: Bucket; label?: string; value?: string; persistedValue?: string; onUploaded: (url: string) => void; onBusyChange?: (busy: boolean) => void; cleanupUnsaved?: boolean; pasteAnywhere?: boolean }) {
+export function ImageUploader({ bucket, label = 'Image', value = '', persistedValue = '', onUploaded, onBusyChange, cleanupUnsaved = true, pasteAnywhere = true, allowRemove = true }: { bucket: Bucket; label?: string; value?: string; persistedValue?: string; onUploaded: (url: string) => void; onBusyChange?: (busy: boolean) => void; cleanupUnsaved?: boolean; pasteAnywhere?: boolean; allowRemove?: boolean }) {
   const inputId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
@@ -86,7 +86,7 @@ export function ImageUploader({ bucket, label = 'Image', value = '', persistedVa
 
   return <div className="image-uploader">
     {value ? <div className="image-uploader-preview" style={{ backgroundImage: `url(${value})` }} aria-label="Current uploaded image" role="img" /> : null}
-    <div className="image-uploader-actions"><label htmlFor={inputId}>{label}</label>{value ? <button className="icon-button" type="button" disabled={busy} onClick={() => { void remove(); }} aria-label="Remove image" title="Remove image"><Trash2 size={15} /></button> : null}</div>
+    <div className="image-uploader-actions"><label htmlFor={inputId}>{label}</label>{value && allowRemove ? <button className="icon-button" type="button" disabled={busy} onClick={() => { void remove(); }} aria-label="Remove image" title="Remove image"><Trash2 size={15} /></button> : null}</div>
     <div
       className={`image-dropzone${dragging ? ' is-dragging' : ''}${busy ? ' is-busy' : ''}`}
       role="button"
