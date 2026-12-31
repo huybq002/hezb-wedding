@@ -43,7 +43,7 @@ export function AiAlbumPhotos({ slug, label, photoCount, featured, previous, nex
   const thumbnailStart = Math.max(1, Math.min(active - 2, photoCount - thumbnailCount + 1));
   return (
     <div className="ai-album-gallery">
-      <div className="ai-album-photos">
+      <div className="ai-album-photos" style={{ gridTemplateColumns: `repeat(${Math.min(3, featured.length)}, minmax(0, 1fr))` }}>
         {featured.map((shot, index) => (
           <button className="ai-photo" type="button" key={shot} onClick={() => open(shot)} aria-haspopup="dialog" aria-controls={dialogId} aria-label={imageLabel(shot)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
