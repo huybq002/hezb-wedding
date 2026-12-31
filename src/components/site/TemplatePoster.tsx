@@ -19,7 +19,7 @@ export function TemplatePoster({ html, mode, storageHost }: { html: string; mode
     return () => observer.disconnect();
   }, [frame.width]);
   return <div ref={box} className="template-poster" aria-hidden="true">
-    {scale > 0 ? <iframe title="Invitation cover" sandbox="" loading="lazy" tabIndex={-1} srcDoc={buildSrcdoc(html, storageHost, siteUrl())}
+    {scale > 0 ? <iframe title="Invitation cover" sandbox="" scrolling="no" loading="lazy" tabIndex={-1} srcDoc={buildSrcdoc(html, storageHost, siteUrl())}
       style={{ width: frame.width, height: frame.height, transform: `scale(${scale})` }} /> : null}
   </div>;
 }

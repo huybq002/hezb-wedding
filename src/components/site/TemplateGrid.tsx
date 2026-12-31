@@ -14,7 +14,7 @@ export function TemplateGrid({ templates, locale }: { templates: TemplateView[];
         <li key={template.slug} className="tpl">
           <a href={withLocale(locale, `/templates/${template.slug}`)}>
             <div className="shot">
-              {template.tags.includes('photo') && template.htmlPortrait ? (
+              {(template.tags.includes('photo') || !template.thumbnailUrl) && template.htmlPortrait ? (
                 <TemplatePoster html={template.htmlPortrait} mode="portrait" storageHost={storageHost()} />
               ) : template.thumbnailUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -23,7 +23,7 @@ export function TemplateGrid({ templates, locale }: { templates: TemplateView[];
                 <span className="n">{template.name}</span>
               )}
             </div>
-            <div className="meta"><b>{template.name}</b><span>{formatCount(template.views, locale)} {messages.site.views}</span></div>
+            <div className="meta"><b>{template.name}</b><span>{template.views < 10 ? template.views : formatCount(template.views, locale)} {messages.site.views}</span></div>
             <span className="template-open">{messages.site.openTemplate} <span aria-hidden="true">→</span></span>
           </a>
         </li>
