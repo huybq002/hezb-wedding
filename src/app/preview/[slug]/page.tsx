@@ -1,3 +1,4 @@
+import { InvitationFullFrame } from '@/components/site/InvitationFullFrame';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getTemplate } from '@/lib/queries/templates';
@@ -13,7 +14,7 @@ export default async function InvitationPreview({ params }: Props) {
   const html = template?.htmlPortrait || template?.htmlLandscape;
   if (!template || !html) notFound();
   return <main className="invitation-full-preview">
-    <iframe title={template.name} sandbox="allow-scripts" srcDoc={buildSrcdoc(html, storageHost(), siteUrl())}/>
+    <InvitationFullFrame slug={template.slug} name={template.name} srcDoc={buildSrcdoc(html, storageHost(), siteUrl())}/>
     <a href={`/vi/templates/${template.slug}`} aria-label="Quay lại trang mẫu thiệp" className="invitation-back">‹</a>
   </main>;
 }

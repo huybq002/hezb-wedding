@@ -1,3 +1,4 @@
+import { enrichSignatureInvitation } from './invitation-extras.ts';
 export const FRAMES = {
   portrait: { width: 360, height: 640 },
   landscape: { width: 1280, height: 720 },
@@ -43,7 +44,7 @@ function cspMeta(storageHost: string, siteOrigin?: string): string {
 /** Builds the iframe srcdoc: sanitised HTML with the CSP meta as the first element of head. */
 export function buildSrcdoc(html: string, storageHost: string, siteOrigin?: string): string {
   // Drop comments first so a commented-out <head> cannot capture the CSP; match <head> exactly, never <header>.
-  const clean = sanitizeTemplateHtml(html).replace(/<!--[\s\S]*?-->/g, '');
+  const clean = sanitizeTemplateHtml(enrichSignatureInvitation(html)).replace(/<!--[\s\S]*?-->/g, '');
   const meta = cspMeta(storageHost, siteOrigin);
   if (/<head(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<head(?=[\s>/])[^>]*>/i, (open) => `${open}${meta}`);
   if (/<html(?=[\s>/])[^>]*>/i.test(clean)) return clean.replace(/<html(?=[\s>/])[^>]*>/i, (open) => `${open}<head>${meta}</head>`);

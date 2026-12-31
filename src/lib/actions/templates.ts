@@ -16,6 +16,7 @@ function revalidatePublic() {
   revalidatePath('/[locale]/templates', 'page');
   revalidatePath('/[locale]/templates/[slug]', 'page');
   revalidatePath('/admin/templates');
+  revalidatePath('/preview/[slug]', 'page');
 }
 
 export async function saveTemplate(input: unknown, id?: string): Promise<MutationResult> {

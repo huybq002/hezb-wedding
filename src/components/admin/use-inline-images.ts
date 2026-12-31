@@ -10,10 +10,10 @@ export const acceptedImageTypes = ['image/jpeg', 'image/png', 'image/webp', 'ima
 const folders: Record<MediaBucket, string> = { 'wedding-media': 'media' };
 
 /** Optimizes an image and uploads it to a public bucket; returns the public URL. */
-export async function uploadOptimizedImage(bucket: MediaBucket, file: File, prefix = ''): Promise<string> {
+export async function uploadOptimizedImage(bucket: MediaBucket, file: File, prefix = '', preserveOriginal = false): Promise<string> {
   if (!acceptedImageTypes.includes(file.type)) throw new Error('Use JPEG, PNG, WebP or AVIF.');
   if (file.size > maxImageSourceBytes) throw new Error('Images must be 20 MB or smaller before optimization.');
-  const optimized = await optimizeImage(file);
+  const optimized = preserveOriginal ? file : await optimizeImage(file);
   if (optimized.size > maxImageStoredBytes) throw new Error('This image is still larger than 5 MB after optimization.');
   const client = getBrowserClient();
   if (!client) return URL.createObjectURL(optimized);
