@@ -57,9 +57,13 @@ test('social card is a 1200x630 JPEG', () => {
   assert.fail('no frame header found');
 });
 
-test('deploy is manual-only and uses the Cloudflare secrets', () => {
+test('production deploy follows successful CI on main and keeps manual dispatch', () => {
+  const ci = read('.github/workflows/ci.yml');
   const deploy = read('.github/workflows/deploy.yml');
-  assert.ok(deploy.includes('workflow_dispatch'));
+  assert.match(ci, /deploy:\s+needs: check\s+if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'/);
+  assert.ok(ci.includes('uses: ./.github/workflows/deploy.yml'));
+  assert.ok(deploy.includes('workflow_call') && deploy.includes('workflow_dispatch'));
+  assert.ok(deploy.includes("if: github.ref == 'refs/heads/main'"));
   assert.equal(deploy.includes('pull_request'), false);
   assert.ok(deploy.includes('CLOUDFLARE_API_TOKEN') && deploy.includes('CLOUDFLARE_ACCOUNT_ID'));
 });
