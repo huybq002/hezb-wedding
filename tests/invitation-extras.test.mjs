@@ -43,3 +43,23 @@ test('custom wedding names, address, schedule and countdown match personal detai
  assert.ok(doc.includes('17:30'));assert.ok(doc.includes('Sảnh Hoa Hồng'));assert.ok(doc.includes('123 Đường Mẫu'));
  for(const match of doc.matchAll(/<script>([\s\S]*?)<\/script>/g))assert.doesNotThrow(()=>new Function(match[1]));
 });
+
+test('designer albums preserve every photo, group each set and keep the crop-safe styles in both orientations',()=>{
+ for(const t of manifest)for(const mode of ['portrait','landscape']){
+  const doc=enrichSignatureInvitation(read('templates/'+t.slug+'.'+mode+'.html'));
+  assert.equal((doc.match(/class="inv-album-chapter"/g)||[]).length,5);
+  assert.equal((doc.match(/class="inv-shot"/g)||[]).length,15);
+  assert.match(doc,/\.inv-chapter-photos \.inv-shot img\{[^}]*object-fit:contain/);
+  assert.match(doc,/\.redpop \.inkphoto\{[^}]*border-radius:12px/);
+  assert.match(doc,/\.cover h1\{[^}]*overflow-wrap:anywhere/);
+  for(let n=1;n<=15;n++)assert.ok(doc.includes('aria-label="Mở ảnh cưới '+n+'"'));
+ }
+ const src=read('templates/crimson-heritage.portrait.html');
+ const opts=readInvitationOptions(src);
+ const photos=Array.from({length:7},(_,i)=>'https://abc.supabase.co/storage/v1/object/public/wedding-media/photo-'+i+'.jpg');
+ const doc=enrichSignatureInvitation(writeInvitationOptions(src,{...opts,albumUrls:photos}));
+ assert.equal((doc.match(/class="inv-album-chapter"/g)||[]).length,3);
+ assert.equal((doc.match(/class="inv-shot"/g)||[]).length,7);
+ assert.doesNotMatch(doc,/alt="Ảnh cưới minh họa AI [0-9]/);
+ for(const url of photos)assert.ok(doc.includes(url));
+});
