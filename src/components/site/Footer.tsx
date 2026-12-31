@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/routing';
 import { getMessages } from '@/lib/i18n';
-import { withLocale } from '@/lib/items';
+import { withHomeLocale } from '@/lib/items';
 import type { NavGroup, NavLink, SiteSettings } from '@/types/wedding';
 import { Logo } from './Logo';
 
@@ -19,7 +19,7 @@ export function Footer({ locale, nav, settings }: { locale: Locale; nav: NavLink
           {columns.map((column) => (
             <div key={column.group}>
               <h3>{column.title}</h3>
-              {nav.filter((link) => link.group === column.group).map((link) => <a key={link.id} href={withLocale(locale, link.href)}>{link.label}</a>)}
+              {nav.filter((link) => link.group === column.group).map((link) => <a key={link.id} href={withHomeLocale(locale, link.href)}>{link.label}</a>)}
             </div>
           ))}
         </div>

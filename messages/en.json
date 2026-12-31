@@ -296,7 +296,10 @@
             "avatarUrl": "Avatar (link)",
             "question": "Question",
             "answer": "Answer",
-            "price": "Price",
+            "price": "Price label when no amount (e.g. Contact us)",
+            "amountVnd": "Price (VND, blank for a quote)",
+            "priceFrom": "Show starting price",
+            "imageUrl": "Image URL",
             "duration": "Duration",
             "features": "Features",
             "highlighted": "Highlighted plan"

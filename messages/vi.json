@@ -296,7 +296,10 @@
             "avatarUrl": "Ảnh đại diện (link)",
             "question": "Câu hỏi",
             "answer": "Trả lời",
-            "price": "Giá",
+            "price": "Nhãn giá khi không nhập số (VD: Liên hệ)",
+            "amountVnd": "Giá (VND, bỏ trống nếu cần báo giá)",
+            "priceFrom": "Hiển thị giá từ",
+            "imageUrl": "Đường dẫn ảnh minh họa",
             "duration": "Thời hạn",
             "features": "Tính năng",
             "highlighted": "Gói nổi bật"

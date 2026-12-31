@@ -10,19 +10,19 @@ import type { ItemKind } from '@/types/wedding';
 import { LocalizedField } from './LocalizedField';
 import { confirmDialog } from '@/lib/confirm-dialog';
 
-type FieldKind = 'text' | 'long' | 'icon' | 'link' | 'url' | 'status' | 'bool' | 'list';
+type FieldKind = 'text' | 'long' | 'icon' | 'link' | 'url' | 'status' | 'bool' | 'list' | 'number';
 type Field = { name: string; kind: FieldKind; localized?: boolean };
 
 /** One form definition per item kind. The same shapes are validated server-side by parseItemPayload. */
 export const itemSpecs: Record<ItemKind, Field[]> = {
   hero_point: [{ name: 'text', kind: 'text', localized: true }],
-  product: [{ name: 'title', kind: 'text', localized: true }, { name: 'body', kind: 'long', localized: true }, { name: 'icon', kind: 'icon' }, { name: 'link', kind: 'link' }, { name: 'badge', kind: 'text', localized: true }],
+  product: [{ name: 'title', kind: 'text', localized: true }, { name: 'body', kind: 'long', localized: true }, { name: 'icon', kind: 'icon' }, { name: 'link', kind: 'link' }, { name: 'imageUrl', kind: 'url' }, { name: 'badge', kind: 'text', localized: true }],
   step: [{ name: 'title', kind: 'text', localized: true }, { name: 'body', kind: 'long', localized: true }, { name: 'icon', kind: 'icon' }, { name: 'tagLabel', kind: 'text', localized: true }],
   why: [{ name: 'title', kind: 'text', localized: true }, { name: 'body', kind: 'long', localized: true }, { name: 'icon', kind: 'icon' }],
   rsvp_row: [{ name: 'guest', kind: 'text', localized: true }, { name: 'status', kind: 'status' }, { name: 'note', kind: 'text', localized: true }],
   testimonial: [{ name: 'name', kind: 'text', localized: true }, { name: 'quote', kind: 'long', localized: true }, { name: 'avatarUrl', kind: 'url' }],
   faq: [{ name: 'question', kind: 'text', localized: true }, { name: 'answer', kind: 'long', localized: true }],
-  plan: [{ name: 'name', kind: 'text', localized: true }, { name: 'price', kind: 'text', localized: true }, { name: 'duration', kind: 'text', localized: true }, { name: 'features', kind: 'list', localized: true }, { name: 'highlighted', kind: 'bool' }, { name: 'badge', kind: 'text', localized: true }],
+  plan: [{ name: 'name', kind: 'text', localized: true }, { name: 'amountVnd', kind: 'number' }, { name: 'priceFrom', kind: 'bool' }, { name: 'price', kind: 'text', localized: true }, { name: 'duration', kind: 'text', localized: true }, { name: 'features', kind: 'list', localized: true }, { name: 'highlighted', kind: 'bool' }, { name: 'badge', kind: 'text', localized: true }],
 };
 
 type Loc = { vi: string; en: string };
@@ -35,6 +35,7 @@ function emptyPayload(kind: ItemKind): Payload {
     else if (field.kind === 'status') payload[field.name] = 'ok';
     else if (field.kind === 'bool') payload[field.name] = false;
     else if (field.kind === 'list') payload[field.name] = [];
+    else if (field.kind === 'number') payload[field.name] = null;
     else if (field.localized) payload[field.name] = { vi: '', en: '' };
     else payload[field.name] = '';
   }
@@ -107,6 +108,7 @@ function ItemForm({ sectionId, kind, item, nextOrder, labels, onDone }: { sectio
             <select id={`f-${field.name}`} value={String(value)} onChange={(event) => set(field.name, event.target.value)}>{['ok', 'wait', 'no'].map((status) => <option key={status} value={status}>{labels.statuses[status]}</option>)}</select></div>
         );
         if (field.kind === 'bool') return <label className="admin-check" key={field.name}><input type="checkbox" checked={Boolean(value)} onChange={(event) => set(field.name, event.target.checked)} />{label}</label>;
+        if (field.kind === 'number') return <div className="form-field" key={field.name}><label htmlFor={`f-${field.name}`}>{label}</label><input id={`f-${field.name}`} type="number" min={0} max={999999999999} step={1} value={typeof value === 'number' ? value : ''} onChange={(event) => set(field.name, event.target.value === '' ? null : event.target.valueAsNumber)} /></div>;
         return <div className="form-field" key={field.name}><label htmlFor={`f-${field.name}`}>{label}</label><input id={`f-${field.name}`} value={String(value ?? '')} onChange={(event) => set(field.name, event.target.value)} /></div>;
       })}
       <label className="admin-check"><input type="checkbox" checked={published} onChange={(event) => setPublished(event.target.checked)} />{labels.published}</label>

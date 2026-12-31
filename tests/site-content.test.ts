@@ -23,5 +23,5 @@ test('English resolves where present and falls back to Vietnamese per field', ()
   input.sections = input.sections.map((section) => (section.key === 'why' ? { ...section, title: { vi: 'Tiêu đề', en: '' } } : section));
   const content = buildSiteContent(input, 'en');
   assert.equal(content.sections.find((section) => section.key === 'why')?.title, 'Tiêu đề');
-  assert.equal(content.sections.find((section) => section.key === 'plans')?.title, 'Pick the plan that fits');
+  assert.equal(content.sections.find((section) => section.key === 'plans')?.title, 'Online wedding invitation pricing');
 });

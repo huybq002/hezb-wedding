@@ -86,7 +86,7 @@ export function SectionManager({ sections, labels, only }: { sections: AdminSect
               </>
             )}
           </div>
-          {only ? null : <SectionForm section={section} labels={labels} />}
+          <SectionForm section={section} labels={labels} />
           {sectionItemKinds[section.kind].length > 0 ? <ItemEditor sectionId={section.id} kinds={sectionItemKinds[section.kind]} items={section.items} labels={labels.items} /> : null}
         </details>
       ))}

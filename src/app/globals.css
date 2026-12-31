@@ -302,31 +302,71 @@ dialog.confirm[open] { animation: pop-in .18s ease-out; }
 @media (max-width: 680px) { .admin-shell { grid-template-columns: minmax(0, 1fr); } .admin-sidebar { min-width: 0; } }
 .nav .btn { white-space: nowrap; }
 
-/* Editorial wedding photography */
-.hero { padding-top: 145px; padding-bottom: 100px; background: radial-gradient(ellipse at 8% 15%, rgba(225, 216, 255, .65), transparent 42%), linear-gradient(125deg, #f9f7f5 0%, #f7f4fb 55%, #efedf8 100%); }
-.hero .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; }
-.hero h1 { letter-spacing: -.035em; }
-.hero .chip { background: rgba(255,255,255,.7); }
-.hero-visual { position: relative; min-width: 0; height: 520px; }
-.hero-photo { position: absolute; inset: 0 0 35px 35px; border-radius: 220px 220px 16px 16px; background: #e7dfd3 url('/images/wedding-garden.webp') 66% center / cover; box-shadow: 0 22px 60px rgba(65, 54, 58, .18); }
-.hero-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.55); }
-.hero-photo-label { position: absolute; top: 24px; left: 0; z-index: 2; padding: 11px 15px; background: rgba(255,255,255,.93); color: #60556c; font-size: 9px; font-weight: 700; letter-spacing: .13em; box-shadow: 0 8px 30px rgba(50,40,50,.1); }
-.hero-photo-label span { margin: 0 5px; color: var(--primary-deep); }
-.hero-devices { position: absolute; z-index: 2; right: -15px; bottom: 0; width: 430px; transform: scale(.58); transform-origin: bottom right; }
+/* Editorial landing: full-bleed photography, restrained translucent layers and an overlapping content sheet. */
+.hero { isolation: isolate; min-height: 760px; min-height: min(920px, max(730px, 96svh)); color: #fff; display: grid; align-items: center; padding: 130px 0 115px; background: #242b24; }
+.hero-backdrop, .hero-overlay { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.hero-backdrop { object-fit: cover; object-position: 65% 47%; }
+.hero-overlay { z-index: -1; background: linear-gradient(90deg, rgba(20,25,20,.76) 0%, rgba(20,25,20,.53) 36%, rgba(20,25,20,.08) 69%, transparent 100%), linear-gradient(0deg, rgba(18,24,20,.35), transparent 25%); }
+.hero .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0,.9fr); gap: 30px; width: 100%; max-width: 1280px; align-items: center; }
+.hero-copy { position: relative; z-index: 2; max-width: 570px; }
+.hero h1 { font-size: clamp(44px, 5.3vw, 76px); line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+.hero h1 em { color: #f6e1b7; background: none; }
+.hero .lead { color: rgba(255,255,255,.92); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.75; }
+.hero .chip { color: #fff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.38); backdrop-filter: blur(12px); }
+.hero .ticks { display: grid; gap: 8px; color: #fff; }
+.hero .ticks li::before { color: #f6e1b7; }
+.hero .btn.primary { background: #f6e1b7; color: #302b24; box-shadow: 0 12px 28px #15191135; }
+.hero .btn:not(.primary) { border-color: #ffffff69; background: #ffffff12; color: white; backdrop-filter: blur(10px); }
+.hero .hero-visual { position: relative; align-self: end; height: 290px; pointer-events: none; }
+.hero-devices { position: absolute; bottom: -20px; left: -60px; width: 430px; transform: scale(.65); transform-origin: bottom left; filter: drop-shadow(0 12px 28px #171b1880); }
 .hero-devices .stage { width: 430px; }
+.hero-devices .laptop { width: 430px; }
+.hero-devices .laptop .screen { height: 268px; }
+.hero + .editorial-products { margin-top: -58px; border-radius: 36px 36px 0 0; z-index: 3; position: relative; }
+.editorial-products { background: var(--bg); padding-top: 76px; }
+.editorial-products .wrap { max-width: 1240px; }
+.editorial-cards { gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); margin-top: 42px; }
+.editorial-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; border-radius: 20px; box-shadow: 0 12px 40px #3b2d2010; }
+.editorial-photo { position: relative; aspect-ratio: 1.12; overflow: hidden; background: var(--mist); }
+.editorial-photo img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s; }
+.editorial-card:hover .editorial-photo img { transform: scale(1.035); }
+.editorial-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #21181025, transparent 40%); pointer-events: none; }
+.editorial-card-copy { padding: 22px 24px 26px; position: relative; flex: 1; display: flex; align-items: flex-start; flex-direction: column; }
+.editorial-photo + .editorial-card-copy .ico { margin-top: -46px; position: relative; border: 3px solid var(--surface); box-shadow: 0 6px 18px #302a2430; }
+.editorial-card-copy h3 { font-size: 20px; }
+.editorial-card-copy .more { margin-top: auto; }
 .why-visual { position: relative; min-height: 470px; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 0 25px 75px; }
 .why-photo { position: absolute; inset: 0 45px 0 0; border-radius: 200px 200px 20px 20px; background: #e6d1ca url('/images/wedding-coast.webp') center 40% / cover; box-shadow: 0 20px 50px rgba(65,54,58,.14); }
-.why-visual .rsvp { position: relative; width: min(100%, 300px); background: rgba(255,255,255,.96); }
+.why-visual .rsvp { position: relative; width: min(100%, 300px); background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+.plan { display: flex; flex-direction: column; min-width: 0; padding: 28px; }
+.plan .price { font-size: clamp(24px, 2.65vw, 36px); font-family: var(--font-serif); line-height: 1.2; font-weight: 600; margin: 18px 0 9px; overflow-wrap: anywhere; }
+.plan ul { list-style: none; padding: 0; display: grid; gap: 12px; margin: 22px 0 30px; }
+.plan li::before { content: '✓'; color: var(--primary-deep); margin-right: 10px; font-weight: 700; }
+.plan .btn { margin-top: auto; justify-content: center; }
+.plan.hl .btn { background: var(--primary-deep); color: var(--on-primary); }
+.section[id] { scroll-margin-top: 90px; }
 @media (max-width: 860px) {
-  .hero .grid { grid-template-columns: 1fr; gap: 42px; }
-  .hero-visual { width: min(100%, 560px); margin: 0 auto; }
+  .hero { min-height: 770px; align-items: end; padding: 120px 0 100px; }
+  .hero-backdrop { object-position: 80% 35%; }
+  .hero-overlay { background: linear-gradient(0deg, #152018ed 0%, #152018b0 42%, #15201815 83%), linear-gradient(90deg, #15201840, transparent); }
+  .hero .grid { grid-template-columns: 1fr; gap: 0; }
+  .hero-copy { max-width: 620px; }
+  .hero .hero-visual { display: none; }
+  .hero + .editorial-products { margin-top: -35px; border-radius: 28px 28px 0 0; }
+  .editorial-products { padding-top: 55px; }
   .why-visual { width: min(100%, 520px); margin: 0 auto; }
 }
 @media (max-width: 480px) {
-  .hero { padding: 125px 0 70px; }
-  .hero-visual { height: 400px; }
-  .hero-photo { inset: 0 0 30px 20px; }
-  .hero-devices { right: -6px; transform: scale(.46); }
+  .hero { min-height: 780px; min-height: max(745px, 96svh); padding: 100px 0 72px; }
+  .hero-backdrop { object-position: 81% center; }
+  .hero h1 { font-size: clamp(38px, 10vw, 48px); margin-top: 10px; }
+  .hero .lead { font-size: 15px; }
+  .hero .ctas { margin: 18px 0; }
+  .hero .ticks { font-size: 12px; gap: 5px; }
+  .editorial-card-copy { padding-inline: 20px; }
   .why-visual { min-height: 400px; padding-left: 45px; }
   .why-photo { right: 25px; }
 }
+/* A second full-bleed photo gives the enquiry section its own quieter backdrop. */
+.cta { background: linear-gradient(90deg, #18241dea, #18241db5), url('/images/wedding-garden.webp') center 42% / cover; color: #fff; }
+.cta h2, .cta p { color: #fff; }
