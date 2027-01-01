@@ -3,8 +3,8 @@ import type { Locale } from '../i18n/routing.ts';
 export const aiAlbums = [
   {
     slug: 'saigon',
-    photoCount: 20,
-    featured: [1, 7, 19],
+    photoCount: 15,
+    featured: [1, 7, 15],
     tone: 'ruby',
     name: { vi: 'Sài Gòn qua cuộn film', en: 'Saigon on Film' },
     description: {
@@ -14,8 +14,8 @@ export const aiAlbums = [
   },
   {
     slug: 'dalat',
-    photoCount: 20,
-    featured: [1, 7, 19],
+    photoCount: 15,
+    featured: [1, 7, 15],
     tone: 'moss',
     name: { vi: 'Đà Lạt trong sương', en: 'Da Lat in the Mist' },
     description: {
@@ -25,8 +25,8 @@ export const aiAlbums = [
   },
   {
     slug: 'coast',
-    photoCount: 20,
-    featured: [1, 7, 19],
+    photoCount: 15,
+    featured: [1, 7, 15],
     tone: 'coast',
     name: { vi: 'Biển lúc chạng vạng', en: 'Coast at Blue Hour' },
     description: {
@@ -36,19 +36,19 @@ export const aiAlbums = [
   },
   {
     slug: 'studio',
-    photoCount: 20,
+    photoCount: 15,
     featured: [1, 7, 15],
     tone: 'ink',
     name: { vi: 'Studio đen trắng', en: 'Monochrome Studio' },
     description: {
-      vi: 'Váy satin dáng điêu khắc, găng tay dài và tuxedo. Ánh sáng cứng và bóng đổ tạo ba khung hình mang chất tạp chí thời trang.',
-      en: 'Sculptural satin, opera gloves, and a tuxedo. Hard light and shadows give three portraits the look of a fashion editorial.',
+      vi: 'Váy satin dáng điêu khắc, găng tay dài và tuxedo. Ánh sáng cứng và bóng đổ tạo những khung hình mang chất tạp chí thời trang.',
+      en: 'Sculptural satin, opera gloves, and a tuxedo. Hard light and shadows give the portraits the look of a fashion editorial.',
     },
   },
   {
     slug: 'picnic',
-    photoCount: 20,
-    featured: [1, 7, 19],
+    photoCount: 15,
+    featured: [1, 7, 15],
     tone: 'peach',
     name: { vi: 'Hẹn nhau ở đồng hoa', en: 'Meet Me in the Meadow' },
     description: {
@@ -57,42 +57,42 @@ export const aiAlbums = [
     },
   },
   {
-    slug: 'spring-garden', photoCount: 3, featured: [1, 2, 3], tone: 'peach',
+    slug: 'spring-garden', photoCount: 15, featured: [1, 2, 15], tone: 'peach',
     name: { vi: 'Xuân · Garden Reverie', en: 'Spring · Garden Reverie' },
     description: { vi: 'Vườn hoa trắng, váy ren và vest màu kem. Ánh sáng trong trẻo, chân dung gần gũi.', en: 'White blossoms, lace and a cream suit. Bright daylight and intimate portraits.' },
   },
   {
-    slug: 'summer-villa', photoCount: 5, featured: [1, 4, 5], tone: 'coast',
+    slug: 'summer-villa', photoCount: 15, featured: [1, 2, 15], tone: 'coast',
     name: { vi: 'Hạ · Riviera Romance', en: 'Summer · Riviera Romance' },
     description: { vi: 'Bờ biển, kiến trúc Địa Trung Hải và nắng chiều vàng. Không khí nghỉ dưỡng phóng khoáng.', en: 'Seaside architecture, golden-hour light and relaxed Riviera romance.' },
   },
   {
-    slug: 'autumn-silk', photoCount: 7, featured: [1, 3, 5], tone: 'ruby',
+    slug: 'autumn-silk', photoCount: 15, featured: [1, 2, 15], tone: 'ruby',
     name: { vi: 'Thu · Amber Poetry', en: 'Autumn · Amber Poetry' },
     description: { vi: 'Ánh đồng hổ phách, lá thu và những khung hình điện ảnh.', en: 'Amber light, autumn leaves, and cinematic portraits.' },
   },
   {
-    slug: 'winter-noir', photoCount: 6, featured: [1, 5, 6], tone: 'ink',
+    slug: 'winter-noir', photoCount: 15, featured: [1, 2, 15], tone: 'ink',
     name: { vi: 'Đông · Snow & Noir', en: 'Winter · Snow & Noir' },
     description: { vi: 'Tuyết trắng, tuxedo đen và váy cưới ánh ngà. Từ chân dung đến điệu nhảy dưới ánh đèn.', en: 'White snow, black tuxedo and ivory dress. Portraits and dancing beneath winter lights.' },
   },
   {
-    slug: 'heritage-crimson', photoCount: 3, featured: [1, 2, 3], tone: 'ruby',
+    slug: 'heritage-crimson', photoCount: 15, featured: [1, 2, 15], tone: 'ruby',
     name: { vi: 'Hỷ sắc · Áo dài son', en: 'Heritage · Crimson Silk' },
     description: { vi: 'Áo dài thêu rồng phượng, sắc đỏ son và vàng dưới mái nhà cổ. Vẻ đẹp Việt với chuyển động trẻ trung.', en: 'Dragon and phoenix embroidery, crimson silk and golden lanterns under historic roofs. A joyful Vietnamese heritage story.' },
   },
   {
-    slug: 'scottish-highland', photoCount: 2, featured: [1, 2], tone: 'moss',
+    slug: 'scottish-highland', photoCount: 15, featured: [1, 2, 15], tone: 'moss',
     name: { vi: 'Scotland · Lời thề vùng cao', en: 'Scotland · Highland Vows' },
     description: { vi: 'Kilt tartan, áo khoác lễ Highland và váy cưới ren trắng. Khoảnh khắc tự nhiên tại nhà nguyện đá giữa vùng cao Scotland.', en: 'Tartan kilt, Highland formal jacket, and ivory lace wedding dress. Candid moments near a Scottish Highland stone chapel.' },
   },
   {
-    slug: 'korean-hanbok', photoCount: 2, featured: [1, 2], tone: 'ruby',
+    slug: 'korean-hanbok', photoCount: 15, featured: [1, 2, 15], tone: 'ruby',
     name: { vi: 'Hàn Quốc · Hanbok ngày cưới', en: 'Korea · Hanbok Ceremony' },
     description: { vi: 'Hanbok cưới truyền thống với hwarot thêu hoa và lễ phục chú rể, dưới mái nhà hanok. Chất ảnh phóng sự nhẹ nhàng.', en: 'Traditional embroidered bridal hwarot and groom’s ceremonial attire in a hanok courtyard, captured in a gentle documentary style.' },
   },
   {
-    slug: 'japanese-shiromuku', photoCount: 2, featured: [1, 2], tone: 'ink',
+    slug: 'japanese-shiromuku', photoCount: 15, featured: [1, 2, 15], tone: 'ink',
     name: { vi: 'Nhật Bản · Shiromuku', en: 'Japan · Shiromuku Vows' },
     description: { vi: 'Kimono cưới shiromuku màu trắng ngà và montsuki hakama, giữa khoảng sân đền gỗ mộc mạc. Ánh sáng tự nhiên và khoảnh khắc sâu lắng.', en: 'Ivory shiromuku and montsuki hakama in a quiet wooden shrine courtyard, with subtle natural light and intimate moments.' },
   },
@@ -106,7 +106,19 @@ export const aiAlbums = [
 export type AiAlbum = (typeof aiAlbums)[number];
 export const totalAiAlbumPhotos = aiAlbums.reduce((sum, album) => sum + album.photoCount, 0);
 export const seasonalGallery = { spring: "picnic", summer: "coast", autumn: "saigon", winter: "dalat" } as const;
-export const albumImage = (slug: AiAlbum['slug'], shot = 1) => `/images/ai-albums/${slug}/${String(shot).padStart(2, '0')}.webp`;
+// Curated selections preserve the original uploaded files and their public URLs.
+// Display positions are stable for the gallery, invitation and seasonal preview.
+const curatedShotOrder: Partial<Record<AiAlbum['slug'], readonly number[]>> = {
+  saigon: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
+  dalat: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
+  coast: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
+  studio: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 15],
+  picnic: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
+};
+export const albumImage = (slug: AiAlbum['slug'], shot = 1) => {
+  const originalShot = curatedShotOrder[slug]?.[shot - 1] ?? shot;
+  return `/images/ai-albums/${slug}/${String(originalShot).padStart(2, '0')}.webp`;
+};
 
 export function albumInquiry(locale: Locale, slug: string | null, service: string | null): string {
   const album = aiAlbums.find((item) => item.slug === slug);

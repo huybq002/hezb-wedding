@@ -44,9 +44,17 @@ test('all 13 concepts have their own opening, opt-out, and safe custom typograph
  }
 });
 test('every catalog photo exists and explicit album is persisted without replacing client uploads',async()=>{
- const {aiAlbums,albumImage}=await import('../src/lib/ai-albums.ts');
+ const {aiAlbums,albumImage,totalAiAlbumPhotos}=await import('../src/lib/ai-albums.ts');
+ const {createHash}=await import('node:crypto');
+ assert.equal(aiAlbums.length,14);
+ assert.equal(totalAiAlbumPhotos,210);
  const {existsSync}=await import('node:fs');
  for(const album of aiAlbums){
+  assert.equal(album.photoCount,15,album.slug+' photo count');
+  const hashes=Array.from({length:album.photoCount},(_,i)=>createHash('sha256').update(readFileSync(new URL('../public'+albumImage(album.slug,i+1),import.meta.url))).digest('hex'));
+  assert.equal(new Set(hashes).size,15,album.slug+' unique photo files');
+  assert.equal(new Set(Array.from({length:album.photoCount},(_,i)=>albumImage(album.slug,i+1))).size,album.photoCount,album.slug+' unique paths');
+  assert.ok(album.featured.every(i=>i>=1&&i<=album.photoCount),album.slug+' featured range');
   for(let i=1;i<=album.photoCount;i++)assert.ok(existsSync(new URL('../public'+albumImage(album.slug,i),import.meta.url)),album.slug+' '+i);
   const src=read('templates/garden-vows.portrait.html');
   const html=writeInvitationOptions(src,{...readInvitationOptions(src),galleryAlbum:album.slug});

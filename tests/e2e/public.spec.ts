@@ -77,7 +77,7 @@ test('mobile template carousel has a Home link and operable controls', async ({ 
   await expect(previous).toHaveAttribute('aria-disabled', 'true');
 });
 
-test('wedding albums offer 20 photos and carry the chosen style into consultation', async ({ page }) => {
+test('wedding albums offer 15 photos and carry the chosen style into consultation', async ({ page }) => {
   await page.goto('/vi');
   const featured = page.locator('#templates');
   await expect(featured.getByRole('button', { name: 'Điện thoại · 9:16' })).toHaveCount(0);
@@ -87,17 +87,18 @@ test('wedding albums offer 20 photos and carry the chosen style into consultatio
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Album ảnh cưới');
   const albums = page.locator('.ai-collection-item');
   await expect(albums).toHaveCount(14);
+  await expect(albums.getByRole('button', { name: 'Xem đủ 15 ảnh' })).toHaveCount(14);
   const swiss = page.locator('#swiss-alpine');
   await expect(swiss.getByRole('heading')).toHaveText('Thụy Sĩ · Lời thề giữa Alps');
   await expect(swiss.getByRole('button', { name: 'Xem đủ 15 ảnh' })).toBeVisible();
   const first = albums.first();
-  await first.getByRole('button', { name: 'Xem đủ 20 ảnh' }).click();
+  await first.getByRole('button', { name: 'Xem đủ 15 ảnh' }).click();
   const dialog = first.getByRole('dialog');
-  await expect(dialog.getByRole('status')).toHaveText('Ảnh 1 / 20');
+  await expect(dialog.getByRole('status')).toHaveText('Ảnh 1 / 15');
   await page.keyboard.press('ArrowLeft');
-  await expect(dialog.getByRole('status')).toHaveText('Ảnh 20 / 20');
+  await expect(dialog.getByRole('status')).toHaveText('Ảnh 15 / 15');
   await dialog.getByRole('button', { name: 'Ảnh tiếp theo' }).click();
-  await expect(dialog.getByRole('status')).toHaveText('Ảnh 1 / 20');
+  await expect(dialog.getByRole('status')).toHaveText('Ảnh 1 / 15');
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
   await first.getByRole('link', { name: 'Tư vấn phong cách này' }).click();
