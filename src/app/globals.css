@@ -662,7 +662,7 @@ dialog.confirm[open] { animation: pop-in .18s ease-out; }
   min-height: 345px;
   border-radius: 4px 15px 15px 4px;
   border: 1px solid #ad788592;
-  background: #a26767 url('/images/ai-albums/saigon/01.webp') center 39% / cover;
+  background: #a26767 center 39% / cover;
   position: relative;
 }
 .ai-album-hero-image::after { content: ''; position: absolute; inset: 8px; border: 1px solid #fff3da9e; pointer-events: none; border-radius: 3px 9px 9px 3px; }

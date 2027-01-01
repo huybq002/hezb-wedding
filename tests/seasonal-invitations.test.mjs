@@ -64,3 +64,27 @@ test('every catalog photo exists and explicit album is persisted without replaci
   assert.equal((rendered.match(/class="inv-shot"/g)||[]).length,album.photoCount);
  }
 });
+
+test('luxury Saigon refresh uses 15 distinct native-resolution standalone WebP files',async()=>{
+ const {albumImage}=await import('../src/lib/ai-albums.ts');
+ const paths=Array.from({length:15},(_,i)=>albumImage('saigon',i+1));
+ assert.deepEqual(paths.map(path=>Number(path.match(/(\d+)\.webp$/)[1])).sort((a,b)=>a-b),Array.from({length:15},(_,i)=>41+i));
+ let portraits=0,landscapes=0;
+ for(const path of paths){
+  const bytes=readFileSync(new URL('../public'+path,import.meta.url));
+  assert.equal(bytes.toString('ascii',0,4),'RIFF',path);
+  assert.equal(bytes.toString('ascii',8,12),'WEBP',path);
+  let width=0,height=0;
+  for(let i=12;i+8<=bytes.length;){
+   const kind=bytes.toString('ascii',i,i+4),length=bytes.readUInt32LE(i+4),offset=i+8;
+   if(kind==='VP8X'&&length>=10){width=1+bytes.readUIntLE(offset+4,3);height=1+bytes.readUIntLE(offset+7,3);break;}
+   if(kind==='VP8 '&&length>=10){width=bytes.readUInt16LE(offset+6)&0x3fff;height=bytes.readUInt16LE(offset+8)&0x3fff;break;}
+   if(kind==='VP8L'&&length>=5){const packed=bytes.readUInt32LE(offset+1);width=1+(packed&0x3fff);height=1+((packed>>>14)&0x3fff);break;}
+   i=offset+length+(length%2);
+  }
+  assert.ok(Math.min(width,height)>=1024,path+' native dimensions '+width+'×'+height);
+  if(width<height)portraits++;
+  if(width>height)landscapes++;
+ }
+ assert.ok(portraits>=4 && landscapes>=4,'editorial mix of portrait and landscape');
+});
