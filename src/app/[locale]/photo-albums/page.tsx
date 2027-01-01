@@ -32,7 +32,7 @@ export default async function AiAlbumPage({ params }: Props) {
             <p>{copy.intro}</p>
             <a className="btn ai-album-cta" href="#bo-anh">{copy.browse} <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
-          <div className="ai-album-hero-image" aria-hidden="true" />
+          <div className="ai-album-hero-image" style={{ backgroundImage: `url("${albumImage('saigon', 3)}")` }} aria-hidden="true" />
         </div>
       </header>
       <section className="wrap ai-album-collection" id="bo-anh" aria-label={copy.examples}>

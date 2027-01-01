@@ -4,7 +4,7 @@ export const aiAlbums = [
   {
     slug: 'saigon',
     photoCount: 15,
-    featured: [1, 7, 15],
+    featured: [1, 4, 13],
     tone: 'ruby',
     name: { vi: 'Sài Gòn qua cuộn film', en: 'Saigon on Film' },
     description: {
@@ -109,7 +109,7 @@ export const seasonalGallery = { spring: "picnic", summer: "coast", autumn: "sai
 // Curated selections preserve the original uploaded files and their public URLs.
 // Display positions are stable for the gallery, invitation and seasonal preview.
 const curatedShotOrder: Partial<Record<AiAlbum['slug'], readonly number[]>> = {
-  saigon: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
+  saigon: [42, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   dalat: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
   coast: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
   studio: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 15],
