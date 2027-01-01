@@ -15,7 +15,7 @@ export const aiAlbums = [
   {
     slug: 'dalat',
     photoCount: 15,
-    featured: [1, 7, 15],
+    featured: [1, 4, 13],
     tone: 'moss',
     name: { vi: 'Đà Lạt trong sương', en: 'Da Lat in the Mist' },
     description: {
@@ -110,7 +110,7 @@ export const seasonalGallery = { spring: "picnic", summer: "coast", autumn: "sai
 // Display positions are stable for the gallery, invitation and seasonal preview.
 const curatedShotOrder: Partial<Record<AiAlbum['slug'], readonly number[]>> = {
   saigon: [42, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
-  dalat: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
+  dalat: [42, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   coast: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
   studio: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 15],
   picnic: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
