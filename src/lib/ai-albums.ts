@@ -62,7 +62,7 @@ export const aiAlbums = [
     description: { vi: 'Vườn hoa trắng, váy ren và vest màu kem. Ánh sáng trong trẻo, chân dung gần gũi.', en: 'White blossoms, lace and a cream suit. Bright daylight and intimate portraits.' },
   },
   {
-    slug: 'summer-villa', photoCount: 15, featured: [1, 2, 15], tone: 'coast',
+    slug: 'summer-villa', photoCount: 15, featured: [1, 7, 11], tone: 'coast',
     name: { vi: 'Hạ · Riviera Romance', en: 'Summer · Riviera Romance' },
     description: { vi: 'Bờ biển, kiến trúc Địa Trung Hải và nắng chiều vàng. Không khí nghỉ dưỡng phóng khoáng.', en: 'Seaside architecture, golden-hour light and relaxed Riviera romance.' },
   },
@@ -109,6 +109,7 @@ export const seasonalGallery = { spring: "picnic", summer: "coast", autumn: "sai
 // Curated selections preserve the original uploaded files and their public URLs.
 // Display positions are stable for the gallery, invitation and seasonal preview.
 const curatedShotOrder: Partial<Record<AiAlbum['slug'], readonly number[]>> = {
+  'summer-villa': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   'spring-garden': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   'picnic': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   'studio': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
