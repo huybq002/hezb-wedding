@@ -26,7 +26,7 @@ export const aiAlbums = [
   {
     slug: 'coast',
     photoCount: 15,
-    featured: [1, 7, 15],
+    featured: [1, 7, 11],
     tone: 'coast',
     name: { vi: 'Biển lúc chạng vạng', en: 'Coast at Blue Hour' },
     description: {
@@ -109,9 +109,9 @@ export const seasonalGallery = { spring: "picnic", summer: "coast", autumn: "sai
 // Curated selections preserve the original uploaded files and their public URLs.
 // Display positions are stable for the gallery, invitation and seasonal preview.
 const curatedShotOrder: Partial<Record<AiAlbum['slug'], readonly number[]>> = {
+  'coast': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   saigon: [42, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   dalat: [42, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
-  coast: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
   studio: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 15],
   picnic: [1, 21, 22, 23, 24, 25, 7, 26, 27, 28, 29, 30, 31, 32, 19],
 };
