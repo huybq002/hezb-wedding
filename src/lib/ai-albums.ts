@@ -67,7 +67,7 @@ export const aiAlbums = [
     description: { vi: 'Bờ biển, kiến trúc Địa Trung Hải và nắng chiều vàng. Không khí nghỉ dưỡng phóng khoáng.', en: 'Seaside architecture, golden-hour light and relaxed Riviera romance.' },
   },
   {
-    slug: 'autumn-silk', photoCount: 15, featured: [1, 2, 15], tone: 'ruby',
+    slug: 'autumn-silk', photoCount: 15, featured: [1, 7, 11], tone: 'ruby',
     name: { vi: 'Thu · Amber Poetry', en: 'Autumn · Amber Poetry' },
     description: { vi: 'Ánh đồng hổ phách, lá thu và những khung hình điện ảnh.', en: 'Amber light, autumn leaves, and cinematic portraits.' },
   },
@@ -109,6 +109,7 @@ export const seasonalGallery = { spring: "picnic", summer: "coast", autumn: "sai
 // Curated selections preserve the original uploaded files and their public URLs.
 // Display positions are stable for the gallery, invitation and seasonal preview.
 const curatedShotOrder: Partial<Record<AiAlbum['slug'], readonly number[]>> = {
+  'autumn-silk': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   'summer-villa': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   'spring-garden': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
   'picnic': [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
