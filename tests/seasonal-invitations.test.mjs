@@ -65,7 +65,7 @@ test('every catalog photo exists and explicit album is persisted without replaci
  }
 });
 
-for(const slug of ['saigon','dalat','coast'])test('luxury '+slug+' refresh uses 15 distinct native-resolution standalone WebP files',async()=>{
+for(const slug of ['saigon','dalat','coast','studio'])test('luxury '+slug+' refresh uses 15 distinct native-resolution standalone WebP files',async()=>{
  const {albumImage}=await import('../src/lib/ai-albums.ts');
  const paths=Array.from({length:15},(_,i)=>albumImage(slug,i+1));
  assert.deepEqual(paths.map(path=>Number(path.match(/(\d+)\.webp$/)[1])).sort((a,b)=>a-b),Array.from({length:15},(_,i)=>41+i));
